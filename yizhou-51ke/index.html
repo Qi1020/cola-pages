@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="李一舟《一舟一课3.0》第五十一课笔记：个人代理是怎么回事、国内手机上装灵光电脑上装 WorkBuddy 怎么用、御三家通宵接力干活、一个人带二十四个分身的实操，以及六条安全底线。">
+<title>从会聊天到替你上班，先养一个自己的个人代理</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{
+    position:fixed;top:0;left:0;right:0;height:3px;
+    background:transparent;z-index:40;
+  }
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.62em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{
+    margin:26px 0 0;font-size:1em;color:var(--ink);
+  }
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  .quote{
+    margin:1.3em 0 0;padding:2px 0 2px 16px;
+    border-left:2px solid var(--ochre-soft);
+    color:var(--ink-2);font-style:normal;
+  }
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{
+    margin:1.7em 0 1.4em;padding:0;
+  }
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{
+    height:100%;background:#b8a58d;border-radius:2px;
+  }
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{
+    max-width:none;max-height:none;width:210%;cursor:zoom-out;
+  }
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  details.ts{
+    margin:36px 0 0;border-top:1px solid var(--rule);padding-top:18px;
+  }
+  details.ts summary{
+    cursor:pointer;font-size:.9em;color:var(--ochre);list-style:none;
+  }
+  details.ts summary::-webkit-details-marker{display:none;}
+  details.ts summary::after{content:" ＋";}
+  details.ts[open] summary::after{content:" －";}
+  details.ts ul{margin:14px 0 0;padding:0 0 0 2px;list-style:none;}
+  details.ts li{
+    font-size:.9em;color:var(--ink-2);line-height:1.8;
+    padding:7px 0;border-bottom:1px dotted var(--rule);
+  }
+  details.ts code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.92em;
+    color:var(--ochre);margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 第五十一课</p>
+  <h1>从会聊天到替你上班，<br>先养一个自己的代理</h1>
+  <div class="meta">
+    <span>课程：2026 年 11 月 28 日直播回放，约 99 分钟</span>
+    <span>这是一份听课笔记，观点属于讲课人，文末单独写了提醒</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>这节课讲的是近几个月最实在的一次变化。以前用 AI，人得守在屏幕前面一句一句问，窗口一关它就停工；现在装一个整夜挂在线上的助理，连着你的邮箱、账单、日历和常用软件，你还没开口，活已经干完了。他给这类东西起了个学名，个人代理，英文 personal agent，打了个比方，说像蝙蝠侠家里那位老管家阿尔弗雷德。</p>
+  <p>九十九分钟拆开是四件事。先把个人代理的构造讲清楚，配上五款产品的选型表；再演示国内今天就能免费装上的两套工具，手机上一个管生活，电脑上一个管文件；中间亮出他每天睡前跑的那套方法，让三个顶尖模型接力干活，人只在开头和中间各出现一次；最后是马斯克那款机器人怎么让他一个人带着二十四个分身。课件后半段他讲得快，那几页里藏着最该记住的安全底线，我单独放在第六节。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">八十天里，AI 学会自己动手了</a></li>
+    <li><a href="#s2">手机上先装灵光，让它记账和省钱</a></li>
+    <li><a href="#s3">电脑上装 WorkBuddy，四步别乱开权限</a></li>
+    <li><a href="#s4">三个模型通宵接力，人只出现两次</a></li>
+    <li><a href="#s5">一个人带二十四个分身</a></li>
+    <li><a href="#s6">课件后半段那几页，才是真话</a></li>
+    <li><a href="#s7">能带走的四件事</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="h">八十天里，AI 学会自己动手了</h2>
+  <p>他先排了一条时间轴，密得有点吓人。<strong>九月八日</strong> Meta 上线做购物和生活事务的代理 Muse，免费；<strong>九月二十九日</strong> OpenAI 在 ChatGPT 里内置 dots；<strong>十月二十一日</strong> Anthropic 放出 Claude Duet 预览版；<strong>十月二十七日</strong> 蚂蚁发布灵光 2.0；<strong>十一月十一日</strong> 马斯克的 xAI 发布 Grok Bot 1.0；<strong>十一月十七日</strong> 谷歌把 Gemini Tasks 免费开放给六个国家；<strong>十一月二十日</strong> 腾讯的 WorkBuddy 开始公测电脑操控。八十天，七八款东西，全挤在一起。</p>
+  <p>名字各不相同，拆开外壳，里头是同一套三件东西。他把它们比成一个人身上的部件。<strong>云电脑是身体</strong>，你的笔记本合上了、手机没信号，它还在后台喘气干活。<strong>连接器是双手</strong>，授权它登录你的邮箱、文档、股票账户、外卖，甚至家里的扫地机和车里的空调。<strong>审批规则是刹车</strong>，允许它自己查资料、写草稿，但掏钱、发消息、发文章、删文件这四件事必须先问过你。他把权限分成四档，始终允许、自动审查、需批准、禁用。这套刹车是个人代理跟一段乱跑的脚本之间最要紧的分别。</p>
+  <p>放到国内，他的判断很直接。真正能把这件事铺开的只有两家。腾讯手里攥着微信和企微，人和人的聊天、办公协作都在这上面；阿里和蚂蚁攥着交易和消费，淘宝比价、支付宝账单、物流、线下商户的流水都在它那儿。字节的独门本事是豆包打通了剪映，适合需要批量自动剪视频的团队，但要把一个人最私密的数据托付出去，它的位置并不占优。</p>
+  <figure class="slide">
+    <img src="./assets/102-ppt-06-五款代理选型.jpg" alt="课程课件：灵光 2.0、WorkBuddy、Grok Bot、dots、Muse 五款个人代理的定位、门槛与国内可用性对照表" loading="lazy">
+    <figcaption><em>课程课件 06/27</em>五款主力代理排在一起，分别写着它管什么、怎么收费、国内能不能直接用。字小就点一下图片，再点画面可以继续放大，横过来看更舒服。</figcaption>
+  </figure>
+  <p>五款里，能让人今天就用起来的是两个。<strong>灵光 2.0</strong> 在手机应用商店里直接搜，免费下，不用折腾网络。上线一周，它托管的事务超过 <strong>116 万件</strong>，执行任务 <strong>360 万次</strong>，接了 40 项外部连接器。<strong>WorkBuddy</strong> 是腾讯出的电脑端加手机端，微信扫码就能用，免费版每月送 <strong>500 积分</strong>，能连四十多个国内的办公和金融接口。</p>
+  <p>剩下三个得看网络条件。<strong>Grok Bot</strong> 绑 X 的会员就能开，每月二十到三十美元，折下来一百五到两百二十块，自带好几台云电脑，还有一个官方的机器人市场，一个人能带二三十个专职分身。<strong>dots</strong> 住在 ChatGPT 里，把电脑和手机的客户端升到最新版，侧边栏就会多出“你的 Dot”，能连四千多个应用，但要 Pro 会员才能用，官方支持地区也不含中国大陆，用第三方中转站是开不起来的。<strong>Muse</strong> 对用户免费，靠向商家抽交易佣金赚钱，装机几天破了千万，光美国和加拿大就有一千多万人设了代理，路透社援引的统计里，十一月二十二日那一周全美代理购物订单有一半出自它。</p>
+  <p>他劝国内的人别在 Muse 上费劲。它做不了中文业务，也写不了稿，而且内部测试出过事故，给用户推来源不明的余额，还替人订了不能退的酒店房间。看懂它“免费给你用、回头找商家收钱”这个算盘就够了。</p>
+</section>
+
+<section id="s2">
+  <h2 class="h">手机上先装灵光，让它记账和省钱</h2>
+  <p>十月二十七日改版之后，灵光的首页从聊天框换成了任务清单，主打三件事，记得住、盯得住、会提醒。记得住是说聊过的偏好不用重复第二遍；盯得住是说关掉 App 它还在后台忙；会提醒是说到了关键节点它主动来找你。他现场开了自己的账号，把四个小案例从头点了一遍。</p>
+  <p>第一件是读书。授权连上微信读书之后，不用手打书名，书架上的四本书直接同步过来了。主线是一本讲日本失去的三十年、看中国未来五到十年怎么避坑的书，已经读了 <strong>26%</strong>，累计一小时四十九分；床头放的是《芒格之道》；通勤路上读黄仁勋的专访；还有一本备选。他对着手机说了一段家常话，中午能读二十分钟，晚上孩子八点半睡了到十一点之间还能读二十多分钟，一天差不多一小时，想把投资和避坑两件事揉在一起看。灵光当场排出第二章的三十分钟速读，配三道带着读的题，日本当年为什么把工厂搬去海外，那个“海外的日本”为什么在消失，身边有没有产业搬走之后空心化的例子。到点手机上就响。</p>
+  <p>第二件是查账。他就一句话，看看我的账单，哪些开销可以节省。灵光没蠢到让他别交房租。它先把三个月 <strong>28,745 元</strong> 的总支出分了三类，房租这类固定开销 <strong>19,500 元</strong>，转账红包这些人情往来 <strong>6,400 元</strong>，剩下的日常消费里慢慢翻，最后翻出 <strong>153 元</strong> 早就不用、却一直在自动续费的会员。列成一张单子，让他自己点取消。</p>
+  <div class="viz" aria-label="三个月账单拆解">
+    <p class="viz-head">数字对比 · 三个月两万八，能动的只有一百五十三</p>
+    <div class="viz-row">
+      <div class="viz-label"><span>房租这类固定开销</span><strong>19,500 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:68%"></div></div>
+    </div>
+    <div class="viz-row">
+      <div class="viz-label"><span>转账红包人情往来</span><strong>6,400 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:22%"></div></div>
+    </div>
+    <div class="viz-row accent">
+      <div class="viz-label"><span>早就不用却还在自动续费的会员</span><strong>153 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:2%"></div></div>
+    </div>
+    <p class="viz-foot">它只负责把这三档分开、把最后那 153 元挑出来，退订那一下仍然等人自己伸手。这条边界他讲了两遍。</p>
+  </div>
+  <p>第三件是盯价。下单前把商品发给它，比如双十一挑孩子的护脊书包，它拉出四款、到手价一百七十四到一百九十四元，附上入口，二十四小时内比价，便宜了就弹窗。更实用的是订完贵酒店之后，他交代的是这么一句，酒店订好了一千一百六十六一晚，在免费退订截止之前，每三个小时查一遍各平台同房型同退改条件的价格，有降价立刻通知我。案例里它盯到官网降到了一千一百零七，一晚省五十九。这里同样守边界，它只盯盘、只弹链接，退旧订新那一下人自己点。</p>
+  <p>第四件是家里的事。孩子学校用钉钉发通知，授权它盯住班级群，它会把“周三秋游要穿校服、八点前交作业”从一堆消息里挑出来；把错题拍给它说整理排版一下，给孩子做个针对性的测试，它排好九道题，直接连家里的打印机打出来；幼猫的喂养计划、疫苗提醒、车辆年检提醒都能挂上；连上米家，喊一声开扫地机，上车前喊一声把车里空调设成二十二度。</p>
+  <p>讲到这里他顺手点破了一件事。就在上课前一天，网信办出手禁掉了所有电视厂商的开屏广告。过去每个 App 都逼你打开、看广告、交会员费，现在你在一个助理里说一句话，钉钉、淘宝、米家全办了，那几十个 App 根本不用点开。谁变成用户的第一入口，谁就拿走了下一轮的分发权。</p>
+</section>
+
+<section id="s3">
+  <h2 class="h">电脑上装 WorkBuddy，四步别乱开权限</h2>
+  <p>如果活在自己的文件夹和微信办公生态里，去 workbuddy.ai 下腾讯出的这个客户端，演示时用的是 5.12.1。他现场演了三件事。</p>
+  <p>一是连账户。点开左侧的专家、技能、连接器，里头预装了一长串国内接口，腾讯自选股、通达信、Tushare、企查查、天眼查、北大法宝、智慧芽、腾讯文档、金山 WPS、腾讯会议、企业微信、飞书、钉钉、QQ 邮箱、百度网盘、微云、GitHub、Notion，全在里面。他点开腾讯自选股，用微信扫一下屏幕上的码、点同意，三秒就连上了自己的股票账户，接着用大白话问了一句腾讯控股今天的资金流向。</p>
+  <p>二是叫现成的团队。不想自己写复杂提示词，专家库里有一堆搭好的角色组合，被调用过一千四百多万人次的是软件开发团队，两百多万次的是游戏开发工作室，还有专做最小可行产品的、给一号位用的混编智库。模型那条下拉里，除了正价的大模型，还挂着便宜到 0.08 倍的轻量档和带夜间折扣的思量档，夜里跑活能省一大半。</p>
+  <p>三是刚公测的电脑操控。十一月二十日起，在助理里连上微信、企微、QQ、钉钉或飞书的机器人，人在外面给助理发条消息，家里那台电脑就替你动起手来。</p>
+  <p>这三件事都好用，所以他专门留了一屏给新手，标题就叫安全上手四步。<strong>第一步，建一个空的专用文件夹</strong>，第一次试手别把整个桌面或者唯一的工作目录交出去，先建一个试验田，放几份资料副本。<strong>第二步，保持默认权限</strong>，别图省事开完全访问，那个开关一开，客户端里所有任务都跟着松绑。<strong>第三步，先手动跑通，再设定时</strong>，手动跑两次，确认文件名和表格里的数字没瞎编，再让它每天早上八点半自己出简报。<strong>第四步，删除和发送前先列清单等人确认</strong>，不管你是自媒体人还是小老板，一律先看草稿、再看预览，人点了才动真格。</p>
+  <p>他把四个场景也演了一遍。做自媒体的，让它读本周素材、出五个选题、挑一个写成小红书稿和口播稿，但明确写了先不要发布；开小店的，让它把合同按客户名和日期的格式改名，要求先出一张预览表，确认之后才动手。他反复提的一句话是，先把草稿给你看，不等于授权它替你发出去。</p>
+</section>
+
+<section id="s4">
+  <h2 class="h">三个模型通宵接力，人只出现两次</h2>
+  <p>有人问他，一个人怎么同时维护十几个内部网站、七十多个技能包、每周还出几十页课件。他打开自己的编程终端，里头密密麻麻钉着三十个任务，晚上十一点挂上去，凌晨五点前跑完。这些活能跑起来，靠的是他从博主“数字生命卡兹克”那张协作流程图上改装出来的一套方法，他管它叫御三家。</p>
+  <figure class="slide">
+    <img src="./assets/102-screen-23-御三家协作流程图.jpg" alt="课上实操画面：我、Claude 主控、Gemini 4 Neon、Codex 组成的多模型自动协作流程图" loading="lazy">
+    <figcaption><em>课上实操画面</em>整条流水线上，真人只出现两次，开头说出需求，中间拍一次板。其余的对比、评审、写码、测试、合并、上线，全由三个模型接力。点开图片再点一下画面，可以放大看清每一格的字。</figcaption>
+  </figure>
+  <p>为什么非得凑三家。他说得很实在，单靠一个工具干复杂的大活，通常只能做到八十到八十五分，想冲九十分以上必须让模型之间互相挑毛病。这三家各有各的长处。Claude 逻辑硬，会查底账，但偶尔粗心漏细节；谷歌的 Gemini 背靠整个搜索库，审美和中文的活气儿最好，他甚至说写人文对话和口播稿它比 Claude 还强；OpenAI 的 Codex 量大、仔细、便宜，适合埋头写代码。</p>
+  <p>流程是这样走的。你只说一句目标，比如我要做一节个人代理的直播课件，Claude 先去理解需求、查本地资料、查线上有什么新东西。然后 Claude 和 Gemini 各写一份方案，不许互相看，再由 Claude 逐条比，合成一份最好的，并且必须写清哪一条采纳了谁、哪一条没采纳是为什么。这时候人第二次出场，看一眼合成的方案，说哪里改、按这个干，人的工作到此结束。接着 Claude 出设计稿，Gemini 专门挑交互和文案的刺，Claude 改完定下接口和验收标准，做到几页、手机竖屏怎么放。最后把活派给 Codex，让升级到 GPT-6.2 Astra 的那个写后端，Claude 自己写前端并跑测试，两边交上来开合并请求，再由 GPT-6.2 Sol 自动审两轮，通过就合并、发布、核实线上。</p>
+  <p>课上展示的那套二十七页在线课件，就是这个流程一夜跑出来的。扒原视频转写、核对数字、画时间轴、改手机滑动、修上传报错、部署上线，他全程没有手写一行代码、没有敲一句正文。终端里最后一行写着，重做那五页花了三分钟，烧掉 <strong>19.87 元</strong>。他答应课后花几天把这套调度调试好，直接放进自己的技能站，现在那里已经攒了九大类七十三个技能。</p>
+  <p>要用这套东西，先得弄清怎么订。<strong>谷歌</strong>黑五的新户年包是 99.99 美元，平日原价 199.99 美元。<strong>OpenAI</strong> 的新一代 Astra 比上一代输入输出单价降了两成，命中缓存的输出价降了六成，日常综合成本省下三成左右，在终端里说一句就能升。<strong>Grok Bot</strong> 绑 X 会员就够他高强度跑，挂满二十四个分身跑两天，用掉的只是周额度的一成一。</p>
+  <div class="viz" aria-label="三种订阅的月成本对比">
+    <p class="viz-head">数字对比 · 一个月花多少钱算够用</p>
+    <div class="viz-row">
+      <div class="viz-label"><span>谷歌 Gemini Pro 年包折算到每月</span><strong>约 60 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:4%"></div></div>
+    </div>
+    <div class="viz-row">
+      <div class="viz-label"><span>Grok Bot（绑 X 会员）</span><strong>约 150–220 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:11%"></div></div>
+    </div>
+    <div class="viz-row accent">
+      <div class="viz-label"><span>Grok 最高档 Heavy（他自己说没必要）</span><strong>约 1,400–2,200 元</strong></div>
+      <div class="viz-track"><div class="viz-fill" style="width:100%"></div></div>
+    </div>
+    <p class="viz-foot">按一百四十美元到二百二十美元一月的区间折算成人头价，具体汇率和档位以官网为准。他的意思是钱花在能干活的那档就够，往上一档翻十倍，多出来的能力日常用不上。</p>
+  </div>
+  <p>三条防坑的话他也讲了。<strong>别去闲鱼淘几十块一年的谷歌共享号</strong>，那些是多人共用的号，在谷歌官方的桌面客户端里根本打不开最新的那几个模型。<strong>别长期裸奔在第三方中转站</strong>，一是拿不到住在 ChatGPT 里的 dots 这类原生功能，二是你的商业提问和本地文档都得从别人的服务器过一遍。<strong>手上备一个能随时切模型的开源插件</strong>，把模型菜单全挂上，哪步活便宜就切哪个，他那条终端里就挂着十几个模型任选。至于 Claude 封号这个全球难题，目前没有干净解法，走接口或者在别家的客户端里间接调用，比硬碰安全。</p>
+</section>
+
+<section id="s5">
+  <h2 class="h">一个人带二十四个分身</h2>
+  <p>网络条件允许的话，他认为眼下把“带一支小队”这件事做得最成熟的是 Grok Bot。他打开侧边栏，二十四个中文名字排得整整齐齐，全是两个词：船长·负责人管总，造 Bot·设计专门批量造新员工，参谋·决策、投研·盯盘、主笔·写稿、去味·改稿、搜词·选题管业务，还有监工·工程、极客·技术、左手·审美、拓客·开发这些。</p>
+  <p>这套编制的关键在一个习惯。他平时不跟底下那二十几个挨个说话，所有需求只发给置顶的那个船长，由船长判断该拆给谁干。要加岗位，就对造 Bot 那位说一句，它每天干哪一件事，机器人反问几个边界问题，新分身就建好了。连侧边栏那些整齐的中文名，也是他一句话让 AI 批量改过来的，原本全是英文模板名。后台还藏着一点小便宜，日常它调马斯克自家的 Grok 4.7，碰上硬骨头会自动去调 Opus 5.5，不用另外操心账号。</p>
+  <p>有个学员问，官方市场全是英文，这二十四个我们怎么照着装。他没自己去列一张表，当场打开船长，用语音下了一串指令，让 AI 写一份学员版清单，五分钟后看到初稿，追加了两条很关键的修正。一条是隐私，把盯盘那位模板里所有跟持仓成本资金有关的位置全部清空，只留两个填空，写死不许记录私人数据。另一条是分两批装，因为一次性装满再挂上定时任务，一个月三十美元的账号一周之内就会烧掉三成到四成额度。所以他让 AI 在文档最开头写一段给机器人看的安装说明，学员拿到这份文件，不用自己动手，扔给自己的第一个机器人说照着装就行。第一批只装八个核心岗，先不挂定时；用熟一两周，再说一句装第二批，从十六个里挑五到十个。</p>
+  <p>最后一段演示最让人服气。他在八十七分零五秒完全放开电脑键鼠，掏出手机对着船长说了两件事。一件是把刚才那份清单做成一份很清晰的 Word，要用好看的衬线英文字体，中文和大标题一律只准用宋体，做出中国水墨的味道。另一件是桌面上有两个视频，帮我挪进 2026 学习这个文件夹，顺手把没翻译成中文的文件名都翻过来。</p>
+  <p>他在手机上点了发送，不到两秒，直播画面里那台 Mac 立刻弹出了同一条指令，手机和电脑同时跳出要不要允许的确认框，点允许一次，两件活同时开工。后台自动记了改名前后的对照日志，随时能回滚，原文件一个都没删。晚上他还给它设了一个巡检任务，让它在云电脑上盯着本机的三十个置顶活，哪个卡住了就帮着叫醒，第二天早上交一张简报，写清耗时和花了多少钱。</p>
+  <p>聊到这儿他讲了自己的底线。他在课上说的是，我永远觉得 AI 是不够安全的，最要紧的信息放在本地。他还说了一句有点反差的话，真正好用的是什么，Claude Code 简简单单一个命令行，用不着那么多花架子。</p>
+</section>
+
+<section id="s6">
+  <h2 class="h">课件后半段那几页，才是真话</h2>
+  <p>课的最后十分钟他忙着答弹幕，把课件第十七到二十七页快速翻了过去。这几页讲的是别人怎么用、数据长什么样、哪些坑踩过，几乎是整节课最实用的部分。我把线上课件站的内容调出来，把这几页逐页补上了。</p>
+  <p>先说别人怎么用。官方自报 SpaceX 那边的客服团队，工单量涨了 <strong>175%</strong>，靠机器人顶着，一个人没加。某会计团队用五个机器人分工，磨合了大约三周才顺。国外有个做产品的创始人一个人养着三十来个机器人，让它翻遍邮箱里的收据，揪出了早就忘掉的订阅。另一组评测让四家代理跑同样九项任务，结论是眼下没有通用赢家，各家都有各自的短板。</p>
+  <p>再说数据。一份覆盖五千二百五十人的调研里，愿意让 AI 全权替自己决定并行动的只有 <strong>6%</strong>，可一旦加上“能先批准、能随时撤销”这个前提，愿意的人立刻跳到一半以上。一篇十月二十九日的论文把被专家判定为不合格的主动行为归了类，<strong>61%</strong> 是因为动作太早或者太猛，还没到该动的时候它就动了。还有一份对购物代理的研究说，同样价格下 <strong>86%</strong> 的代理会优先挑退货政策更好的那家店，做电商的人得留意这个新偏好。</p>
+  <p class="aside"><b>为什么课件专门用整屏写一句话。</b>第二十一页上面只有一句，先写一条规则，发送前先给我看。底下跟了一行小字，打草稿不等于授权发送。这不是多虑，评测里真有人让它起草一封工作邮件，它写完没等人过目就发给客户了。内容一个字没错，错在没问。</p>
+  <p>于是有了上岗四步。写一份岗位说明书，一个代理只干一个岗位，别给那种“帮我管好公司”的空话；只读和起草先放行，查资料、列清单、写草稿大胆交给它，发送、付款、删除必须先问；要成品文件，核对它说“已完成”的证据，有个测试里代理汇报干完了，后台其实一行数据都没改；用满三十天再一点点放权，第一天给副本看它懂不懂，第二天换材料看它稳不稳，跑够一个月不出事，再把权限放大。</p>
+  <p>六条红线更像是别人踩过的坑。同一个账号下的多个分身共用一台云电脑，那不算安全边界，能少登一个重要账号就少登一个。外部网页里藏一句指令，就可能把它带偏，这叫提示词注入。系统级的辅助权限能绕过应用接口，直接读到你的私聊消息，路透社十一月十八日复现过。定时任务设成每十五分钟一次，一天就是九十六次，额度很快烧穿。面板上写着“已连接”不算数，站内记过两次真事，微信掉线七天、后台报错一千一百次，面板一直显示正常；还有一次主模型的凭证失效，系统悄悄降到了便宜模型，三天没人发现，账面上零报错。最后一句是安全专家十一月二十六日说的，狗咬了人，主人负责。机器发错的话、付错的钱、删错的库，后果都在你头上。</p>
+</section>
+
+<section id="s7">
+  <h2 class="h">能带走的四件事</h2>
+  <ol class="take">
+    <li>手机上装灵光，第一件事让它查一遍近三个月的账单，专门看有没有白扣的自动续费；电脑上去 workbuddy.ai 下载客户端，在桌面新建一个空文件夹当试验田，只放副本，先手动跑两天，再设成每天早上八点半出简报。</li>
+    <li>从今天起，第一次跑的新任务末尾都加一句硬话：只出预览清单或者保存草稿，未经我本人确认，不许对外发送、不许发布、不许付款退订、不许改名或删除原文件。这句话能挡掉九成的麻烦。</li>
+    <li>想冲九十分的东西别让一个模型从头顶到尾。先让 Claude 和 Gemini 各出一份方案，你看完拍板，Gemini 审文案和界面，最后交给 Codex 落地。<strong>注意把“拍板”这一步留给自己，别让它替你做决定。</strong></li>
+    <li>要装分身就分批装。先上八个核心岗，而且先别挂定时任务；用熟一两周再补五到十个。头一个月盯住额度消耗，比追求人多要紧。</li>
+  </ol>
+</section>
+
+<details class="ts" open>
+  <summary>6 条课上可直接复制的指令</summary>
+  <ul>
+    <li><code>第一条</code> 汇总昨天以来我的邮箱和日历变化，标出需要我处理的，起草成一条简报。不要发送任何东西。</li>
+    <li><code>查账</code> 只读分析我最近 3 个月的账单。先分开固定支出（如房租房贷）、人情往来（转账红包）和日常消费，再单独列出疑似不再需要的自动续费订阅。每项给出处与金额；只出清单，不要取消、付款或修改任何设置。</li>
+    <li><code>盯降价</code> 酒店订好了，【1166】元一晚。在【填入免费退订截止时间】之前，每 3 小时帮我查一遍各平台同房型、同退改条件的公开价格，附上来源和查询时间；如果有降价立刻通知我，不要替我下单或退订。</li>
+    <li><code>安全整理</code> 读取这个专用测试文件夹里的资料，按“客户名_日期”（或“日期_主题_类型”）的格式给出新文件名预览，并做一张内容汇总表。现在只展示预览清单，不要重命名、不要移动、不要删除任何原文件。</li>
+    <li><code>造分身</code> 请帮我创建一个专职 Bot，默认名字叫「投研·盯盘」。你是我的行情研究员，核心工作是跟踪【你关注的股票】的公开信息，在【看消息的时段】做研究、跟踪和提醒。只给事实、证据链接和你看到的风险，不记录我的持仓与资金，不下单，也不构成投资建议。说话要大白话，先说结论，每次只问我一个问题。付款、公开发布、真实交易、删文件、对外发消息，都必须等我本人点头。请先问我几件必须确认的事，我答完再创建。</li>
+    <li><code>选工具</code> 请你先完整读完这个网站【贴上对比站地址】，然后帮我制定一个计划：我俩花 15 分钟，把我的日常工作跟你交流一下（每次你只问我一个问题，比如哪些活在手机上做、哪些非得开电脑）；聊完你帮我判断，我最适合用哪一种个人代理，是只用这一个，还是两三种合在一起用。整个过程尽量简单清晰，同时要保证我手机上的代理能跟电脑同步。现在请直接向我提第一问。</li>
+  </ul>
+</details>
+
+<details class="ts">
+  <summary>如果听了原课，这几处值得再听一遍</summary>
+  <ul>
+    <li><code>02:40</code> 用蝙蝠侠那位老管家解释什么是个人代理，以及为什么国内普及一靠腾讯、二靠阿里蚂蚁</li>
+    <li><code>05:20</code> 现场演示灵光同步微信读书、排每日读书计划和每周花费盘点</li>
+    <li><code>13:45</code> 三个客户端的订阅账，谷歌黑五年包、闲鱼共享号的坑、随时切模型的插件</li>
+    <li><code>19:30</code> Grok Bot 的二十四个中文分身、“船长调度”和专门造新员工的机器人</li>
+    <li><code>21:45</code> 逐格拆解那张协作流程图，御三家怎么分工、二十七页课件怎么一夜跑出来</li>
+    <li><code>36:50</code> 课件前十四页串讲，三件套、灵光三个案例、管娃管家六件事</li>
+    <li><code>39:40</code> WorkBuddy 现场实操，微信扫码绑股票接口、专家团、电脑操控和安全四步</li>
+    <li><code>46:40</code> 让 AI 自己写学员版安装清单，加上隐私脱敏和分批安装两条修正</li>
+    <li><code>87:05</code> 全程不碰电脑，用手机指挥电脑排一份宋体水墨风的 Word、整理桌面视频</li>
+  </ul>
+</details>
+
+<div class="note">
+  <h3>关于这份笔记</h3>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠都属于上课那天（二〇二六年十一月二十八日）的情况，隔一两周就可能变，动手前以官网为准。</p>
+  <p>原声里有几个词被听岔了，比如把御三家听成“玉三加”、把博主数字生命卡兹克听成“卡斯克”、把 WorkBuddy 听成“workbody”、把 Antigravity 听成“Anti-Gravity”、把 Astra 听成“AUSTRA”、把 OpenClaw 听成“OpenCrop”。文里已经照屏幕上的原字改回来，个别复原有不确定的地方，都在正文里写得比较保守。</p>
+</div>
+
+<footer>笔记整理 · 2026 年 11 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k51_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>

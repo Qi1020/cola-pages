@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="李一舟《一舟一课 3.0 · AI 商业实战》听课笔记索引。每节一篇，可手机上直接读。">
+<title>一舟一课 3.0 · 听课笔记</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:19px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.9;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(56px + env(safe-area-inset-bottom));
+  }
+  header{padding:42px 0 6px;}
+  .kicker{
+    font-size:.76em;letter-spacing:.16em;color:var(--ochre);
+    font-weight:600;margin:0 0 16px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.85em;line-height:1.42;margin:0 0 16px;font-weight:600;
+    letter-spacing:.01em;
+  }
+  .ruleline{
+    height:1px;background:var(--rule);margin:20px 0 0;
+  }
+  .lead{margin:24px 0 0;font-size:.98em;color:var(--ink);}
+  .lead p{margin:0 0 1.1em;}
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:16px 0 0;font-size:.84em;color:var(--ink-2);
+  }
+  .fontrow button{
+    min-width:56px;height:38px;padding:0 14px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:16px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  h2.sec{
+    font-size:.8em;letter-spacing:.14em;color:var(--ochre);font-weight:600;
+    margin:38px 0 4px;
+  }
+
+  ul.list{list-style:none;margin:8px 0 0;padding:0;}
+  ul.list li{border-bottom:1px solid var(--rule);}
+  ul.list a{
+    display:block;padding:20px 26px 20px 0;position:relative;
+    color:var(--ink);text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ul.list a:active{background:var(--paper-2);}
+  ul.list a::after{
+    content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.5em;line-height:1;
+  }
+  .no{
+    font-size:.72em;letter-spacing:.12em;color:var(--ochre);
+    font-weight:700;display:block;margin:0 0 6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .tt{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.06em;line-height:1.55;font-weight:600;display:block;
+    margin:0 0 8px;
+  }
+  .mm{
+    font-size:.82em;color:var(--ink-2);line-height:1.7;display:block;
+  }
+
+  .note{
+    margin:44px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.86em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:30px 0 0;text-align:center;
+    font-size:.74em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · AI 商业实战</p>
+  <h1>听课笔记</h1>
+  <div class="ruleline"></div>
+</header>
+
+<div class="fontrow">
+  <span>字小的话</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">19</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>这里是李一舟《一舟一课 3.0》的听课笔记。每节课一篇，按课上实际的讲述顺序整理，配上课件的截图和关键数字，手机上直接读，不用听那一个半小时。</p>
+  <p>看完哪一篇觉得有用，往下翻到文末，那里写着每篇后面附的可用指令和值得回听的时间点。</p>
+</div>
+
+<h2 class="sec">已经有了的</h2>
+
+<ul class="list">
+  <li>
+    <a href="../yizhou-51ke/">
+      <span class="no">第五十一课 · 2026 年 11 月 28 日 · 99 分钟</span>
+      <span class="tt">从会聊天到替你上班，先养一个自己的个人代理</span>
+      <span class="mm">个人代理是怎么造出来的、手机上装灵光电脑上装 WorkBuddy 各干什么、三个模型通宵接力、一个人带二十四个分身，以及六条不能破的安全底线。</span>
+    </a>
+  </li>
+  <li>
+    <a href="../yizhou-50ke-r7/">
+      <span class="no">第五十课 · 2026 年 11 月 21 日 · 96 分钟</span>
+      <span class="tt">用 AI 做爆款，Anthropic 上市，2027 前景分析</span>
+      <span class="mm">知识库怎么攒、热搜为什么不能复述、六张网和一百零九项工程的账单，以及一节入门课从零做出来的全过程。</span>
+    </a>
+  </li>
+  <li>
+    <a href="../yizhou-49ke/">
+      <span class="no">第四十九课 · 2026 年 11 月 14 日 · 96 分钟</span>
+      <span class="tt">让两个 AI 互辩一轮，爆款才出得来</span>
+      <span class="mm">信源砍到一个站、本地模型趁夜里跑七小时的流水线、别去卷软件而是去当合伙人，最后现场开了一场选题会。</span>
+    </a>
+  </li>
+  <li>
+    <a href="../yizhou-48ke/">
+      <span class="no">第四十八课 · 2026 年 11 月 7 日 · 94 分钟</span>
+      <span class="tt">三份旧稿建好知识库，3.9 亿字账单只花十三块四</span>
+      <span class="mm">知识库从零起步的五个目录、一部美国法案到底走到哪一步、命中率九成九的缓存省钱手册，以及四件工具各管什么活。</span>
+    </a>
+  </li>
+</ul>
+
+<div class="note">
+  <h3>还没做成笔记的</h3>
+  <p>整门课一百多节、一百四十多个小时，音频已经全部转成了文字稿，一篇一节，逐节在做。这里按倒序补，新的一课出来会先做最新那节。</p>
+  <p>这些笔记只写课上讲了什么和他给的判断，不代表整理者的看法。价格、优惠、模型版本都是上课那天的行情，隔一阵就会变。</p>
+</div>
+
+<footer>笔记整理 · 2026 年 11 月</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_index_font';
+  var size=parseInt(localStorage.getItem(KEY)||'19',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+})();
+</script>
+</body>
+</html>
