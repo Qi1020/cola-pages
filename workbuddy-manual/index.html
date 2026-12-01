@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="WorkBuddy 上手手册：装好之后按顺序做的九件事，怎么建专用文件夹、权限给到哪一档、第一句话怎么说、技能怎么装、定时任务怎么设、手机上怎么遥控，以及出问题时按什么顺序排查。">
+<title>WorkBuddy 上手手册，装好之后按这个顺序做</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:21px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{font-size:.78em;letter-spacing:.14em;color:var(--ochre);font-weight:600;margin:0 0 14px;}
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{margin:32px 0 0;padding:20px 0 26px;border-top:1px solid var(--rule);}
+  nav.toc h2{font-size:.82em;letter-spacing:.14em;color:var(--ochre);margin:0 0 12px;font-weight:600;}
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:14px 24px 14px 38px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.95em;line-height:1.6;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:14px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:36px 0 0;scroll-margin-top:16px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.16em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;}
+  strong{font-weight:700;color:#1a1611;}
+  em.k{font-style:normal;color:var(--ochre);font-weight:600;}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.93em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{display:block;width:100%;height:auto;border-radius:2px;cursor:zoom-in;}
+  figure.slide figcaption{margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);}
+  figure.slide figcaption em{font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;}
+
+  ol.steps{margin:1.1em 0 0;padding:0;list-style:none;counter-reset:st;}
+  ol.steps li{
+    counter-increment:st;position:relative;
+    padding:0 0 18px 38px;line-height:1.9;
+  }
+  ol.steps li::before{
+    content:counter(st);position:absolute;left:0;top:.18em;
+    width:24px;height:24px;line-height:24px;text-align:center;
+    font-size:.74em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.steps li:last-child{padding-bottom:0;}
+  ol.steps b{display:block;color:var(--ink);font-weight:600;}
+
+  ul.dots{margin:1.1em 0 0;padding:0 0 0 4px;list-style:none;}
+  ul.dots li{position:relative;padding:0 0 14px 20px;line-height:1.9;}
+  ul.dots li::before{
+    content:"";position:absolute;left:0;top:.85em;
+    width:6px;height:6px;border-radius:50%;background:var(--ochre-soft);
+  }
+  ul.dots li:last-child{padding-bottom:0;}
+
+  .say{
+    margin:1.3em 0 0;padding:16px 16px 16px 18px;
+    border-left:2px solid var(--ochre-soft);
+    background:rgba(241,233,218,.55);border-radius:0 3px 3px 0;
+    font-size:.97em;line-height:1.9;
+  }
+  .say b{display:block;font-size:.82em;letter-spacing:.06em;color:var(--ochre);margin:0 0 8px;font-weight:700;}
+
+  details.ts{margin:40px 0 0;border-top:1px solid var(--rule);padding-top:18px;}
+  details.ts summary{cursor:pointer;font-size:.9em;color:var(--ochre);list-style:none;}
+  details.ts summary::-webkit-details-marker{display:none;}
+  details.ts summary::after{content:" ＋";}
+  details.ts[open] summary::after{content:" －";}
+  details.ts ul{margin:14px 0 0;padding:0 0 0 2px;list-style:none;}
+  details.ts li{font-size:.88em;color:var(--ink-2);line-height:1.8;padding:8px 0;border-bottom:1px dotted var(--rule);}
+  details.ts code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.92em;
+    color:var(--ochre);margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+
+  .note{margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:.88em;color:var(--ink-2);line-height:1.95;}
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{margin:34px 0 0;text-align:center;font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;}
+
+  .fontrow{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-size:.85em;color:var(--ink-2);}
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #top{
+    position:fixed;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));
+    width:38px;height:38px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:15px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  #lb{position:fixed;inset:0;background:rgba(20,17,12,.96);display:none;flex-direction:column;padding:58px 10px 18px;z-index:100;}
+  #lb.open{display:flex;}
+  #lb-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;}
+  #lb img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:2px;cursor:zoom-in;}
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;margin:12px auto 0;max-width:520px;flex:none;}
+  #lb button{
+    position:fixed;top:14px;right:14px;min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">WorkBuddy · 上手手册</p>
+  <h1>装上之后，<br>按这个顺序做</h1>
+  <div class="meta">
+    <span>依据：一舟一课第三十六、三十七、三十八、四十四、五十一课的现场演示，加官方安装与助理文档</span>
+    <span>整理于 2026 年 12 月 1 日，对着 Mac 版写的，Windows 版按钮位置差不多</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">21</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>这份手册只办一件事，把课上那些一边讲一边点、容易看丢的顺序，重新理成一条能照着走的路。装完软件之后，先干哪一步，再干哪一步，哪一步容易出岔子，都在下面。</p>
+  <p>有几句得先说在前头。这只东西能替你干的活分量很足，也能碰到你电脑上所有的文件，所以头三节讲的都是怎么把它关在笼子里，让它只能在你划出来的那块地干活。这三节走过，后面的功能才有意义。要是想先玩起来、回头再补，那就先看第五节和第十一节，那两节管着别出事。</p>
+  <p>课上的演示是他自己电脑上的界面，版本号和你的未必一样，菜单文字大同小异。看到不一样的别慌，找形状差不多的那个就是了。</p>
+</div>
+
+<nav class="toc">
+  <h2>按顺序往下做</h2>
+  <ol>
+    <li><a href="#s1">动手之前，先确认四件事</a></li>
+    <li><a href="#s2">登录这一步，用哪个微信</a></li>
+    <li><a href="#s3">先给它划一块地</a></li>
+    <li><a href="#s4">权限给到哪一档</a></li>
+    <li><a href="#s5">第一句话怎么说</a></li>
+    <li><a href="#s6">派活的四个入口</a></li>
+    <li><a href="#s7">七十三个现成技能，一句话装好</a></li>
+    <li><a href="#s8">定时任务，三到五个就够</a></li>
+    <li><a href="#s9">手机上让它接着干</a></li>
+    <li><a href="#s10">出活儿不对，按这个顺序查</a></li>
+    <li><a href="#s11">三条红线</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="h">动手之前，先确认四件事</h2>
+  <p>这四件事一件都不能省，尤其是第一件。系统太老，装到一半会卡住，白折腾半天。</p>
+  <ol class="steps">
+    <li><b>系统版本</b>苹果电脑要 macOS 12 及以上，也就是蒙特雷这个版本或更新的。查法很简单，左上角苹果图标点一下，选「关于本机」，那行版本号对一下。买来的新机器一般都没问题。</li>
+    <li><b>内存和空间</b>内存 4G 起，推荐 8G；硬盘留出 500M。这几项新机器都够，旧机器才需要看一眼。</li>
+    <li><b>版本号</b>想让手机在微信里指挥它，WorkBuddy 要在 4.6.4 以上，微信要在 8.0.70 以上。版本低就去官网和应用商店更新，微信在「我」那一页最底下看版本。</li>
+    <li><b>用谁的微信登录</b>一台电脑只能绑一个微信号，绑上之后想换人得先解绑。这条要先想清楚，第三节会讲为什么。</li>
+  </ol>
+  <p>还有一件可选项，要是这台小主机没接显示器，也没键盘鼠标，得先花二十来块钱买个 HDMI 假显示器插上，不然它开机以后没有画面，你从手机上也遥控不到它。这一步装好之后就不用管了。</p>
+</section>
+
+<section id="s2">
+  <h2 class="h">登录这一步，用哪个微信</h2>
+  <p>打开 WorkBuddy，第一个界面就是要你扫码，手机上用微信扫一下，电脑上就进去了。整个过程不用注册、不用填表、不用记密码，这也是它适合长辈的地方，不会被账号密码卡住。</p>
+  <p>麻烦的地方在后面。你的所有东西都跟这个微信号绑在一起，包括你授权的文件夹、建的定时任务、攒下来的积分和聊天记录。将来想换个微信号，这些不会跟着走，得重新建一遍。所以扫码之前先想清楚用哪个号，别图一时顺手用了个不常用的。</p>
+  <div class="aside">
+    <b>一个提醒。</b>扫的码在电脑屏幕上，手机微信要自己扫，别让第三个人代扫。扫完这台电脑就等于挂在那个微信名下，谁拿着那个微信，谁都能指挥它。
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="h">先给它划一块地</h2>
+  <p>这是全篇最要紧的一节。很多人装上之后第一反应是让它整理桌面、整理文档，一次就动了满屏的东西，出了错找不回来。正确的做法是先给它一块专门的空地，让它只在那里面折腾。</p>
+  <ol class="steps">
+    <li><b>建一个文件夹</b>在桌面上新建一个文件夹，名字自己起，比如「给助手干活」。名字随便，关键是它得是一个单独的、你心里有数的地方。</li>
+    <li><b>先放两三份不敏感的文件</b>几份通知、一张旧表格、一份不重要的合同都行。别一上来就放身份证、银行流水、家里的账本。</li>
+    <li><b>把这块地指给它</b>新建一个任务，在对话框下面找到「工作空间」，选「打开本地文件夹」，然后在弹出的窗口里找到桌面，选中刚建的那个文件夹，点「打开」。这样接下来所有的活儿，产出都落在这一块地里，不会撒到桌面各处。</li>
+  </ol>
+  <figure class="slide">
+    <img src="./assets/wb-01-菜单与选文件夹.jpg" alt="WorkBuddy 界面截图：顶部有新建任务、助理、项目、专家技能连接器、自动化等入口，左侧列出任务与空间，中间弹出选择本地文件夹的窗口" loading="lazy">
+    <figcaption><em>课上实拍</em>上半部是它顶上的几排入口，左下「空间」那一栏就是不同文件夹对应的工作区。中间这个选文件夹的窗口，就是你把「给助手干活」这块地指给它的时候弹出来的。字小就点一下图，再点画面还能继续放大。</figcaption>
+  </figure>
+  <p>课上他自己也是这么干的。第三十八课三十五分钟那一带，他点开工作空间，选择打开本地文件夹，挑中一个叫「高级设计」的文件夹，然后说了句接下来所有活儿都会沉淀在这个文件夹里。这句话是整个用法里最关键的一句，你也要让它变成你这里的规矩。</p>
+</section>
+
+<section id="s4">
+  <h2 class="h">权限给到哪一档</h2>
+  <p>装完打开，它会问你要权限，屏幕上一堆「允许」「确定」，很多人一路点过去，顺手就点了最宽的那个。这里要停一下。</p>
+  <p>它有两档权限。默认那一档，只能在你指定给它的文件夹里读写。另一档叫「允许完全访问」，开了以后，它就能读你这台电脑上所有的文件，桌面、文稿、下载、相册，一个不落。课上他自己开的是完全访问，因为要现场演示给你看它有多能干；但他给学员的第一条规矩，恰恰是保持默认，别开完全访问。</p>
+  <p>什么时候不得不用宽的？比如你要它整理一个放在「文稿」里的旧文件夹，而这个文件夹不在你划的地里。这时候更稳的做法是把这个文件夹挪进「给助手干活」里面，或者再给它指一个新的工作空间，而不是把整台电脑敞开。</p>
+  <ul class="dots">
+    <li>系统弹窗问「WorkBuddy 想要访问你的桌面」，这个同意，因为你放在桌面上的那块地得让它进得去。</li>
+    <li>弹窗问它能不能录屏、能不能控制你的电脑，先别给，等真要用到远程操控再开。</li>
+    <li>它自己跑着跑着冒出来一堆权限请求，一路点是就行，那是它在给自己装东西，课上他也是一路点过去的。</li>
+  </ul>
+  <div class="aside">
+    <b>一句话记法。</b>够用就行，别一键全给。你给它的每一分权限，都是它能弄坏的范围。真要用宽的，用完记得收回默认那一档。
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="h">第一句话怎么说</h2>
+  <p>很多人第一句话说得太随意，「帮我整理一下文件」，它就去猜，猜错了还干得挺起劲。让它把活干对，一句话里要有四样东西。</p>
+  <ol class="steps">
+    <li><b>干什么</b>说清动作，别只说主题。「把合同按客户名和日期重新命名」，比「整理合同」清楚得多。</li>
+    <li><b>在哪里</b>点明文件夹。你已经在工作空间里指过一块地，说话时也提一句，它更不会跑偏。</li>
+    <li><b>交什么</b>要它交给你什么，是一张表、一份文件，还是一段话。「先给我一张预览表」，这是它懂的语言。</li>
+    <li><b>不许干什么</b>这条最容易漏掉，也最有价值。不许改、不许删、不许发，明确说不许，它就不会自作主张。</li>
+  </ol>
+  <p>课上演示过一条现成的，直接照着说就行。</p>
+  <div class="say">
+    <b>照抄这句</b>按「客户名_日期」的格式给出新文件名预览，并做一张内容汇总表。现在只展示预览清单，不要重命名、不要移动、不要删除任何原文件。
+  </div>
+  <p>这句话四个部分都齐了，看完预览你点头，它才动手，不满意就让它改。另一条适合每天早上用的也是这样写。</p>
+  <div class="say">
+    <b>照抄这句</b>汇总昨天以来我的邮箱和日历变化，标出需要我处理的，起草一条简报。不要发送任何东西。
+  </div>
+  <p>最后那句「不要发送任何东西」是一道刹车。它默认胆子大，你不说不许，它真敢发。</p>
+</section>
+
+<section id="s6">
+  <h2 class="h">派活的四个入口</h2>
+  <p>顶上那排按钮看着多，常用的就四个，各管一类事。分清这几个，比多学十个功能管用。</p>
+  <ul class="dots">
+    <li><strong>新建任务</strong>一件一次的事都从这儿开。每次开一个任务，就像新开一页纸，前面聊的不会混进来，它也更容易专心。做完的任务留在左边列表里，随时能翻回去看当时怎么说的、改了哪些文件。</li>
+    <li><strong>项目</strong>长期要办的一摊事放这里。它自带几个现成的模版，产品需求的流程、市场调研和竞品分析、团队知识库、项目交付、问题跟踪，点一下就有框架，往里填就行。</li>
+    <li><strong>专家·技能·连接器</strong>它的本领库，下一节专门讲。想让它多会一门手艺，或者够得着你的邮箱、公众号、股票软件，都在这一栏里。</li>
+    <li><strong>自动化</strong>定时任务，每天固定时间自己跑的那类活，第八节专门讲。</li>
+  </ul>
+  <p>左下角那栏叫「空间」，是你给它划过的几块地，点一下就能切。同一个问题，在 A 空间里问和在 B 空间里问，它看到的文件不一样，答案也就不一样。搞不清它为什么找不到文件的时候，先看一眼现在站在哪个空间里。</p>
+</section>
+
+<section id="s7">
+  <h2 class="h">七十三个现成技能，一句话装好</h2>
+  <p>技能是别人写好的一整套干活方法，装进去它就会了。讲课人把自己的一批技能做成了一个站，叫技能舟，网址是 <strong>skills.yizhou.chat</strong>，现在上面有 <strong>73</strong> 个，分九大类，AI 增强、内容创作、开发工具、浏览器自动化、社交媒体、知识学习、效率工具、数据分析、金融。页面上有下载按钮，存下来是一个压缩包。</p>
+  <p>装法简单得不像话，这也是课上他反复说的。把压缩包放在手边，在 WorkBuddy 里新建一个任务，只说一句让它启用所有技能包，它自己解压、自己装好。不用一个个拖文件，不用找安装目录。</p>
+  <ul class="dots">
+    <li><strong>办公四件套</strong>Word、PDF、PPT、Excel 四个，能读写改这四种文件，做目录、加页眉、填表、算公式都行。这四个来自 Anthropic 官方，是通用的。</li>
+    <li><strong>报告和表格</strong>报告文档生成，把资料转成一份正式格式的报告；表格分析助手，把乱糟糟的表整理成看得懂的结论。</li>
+    <li><strong>会议与笔记</strong>会议纪要整理成负责人、截止日、下一步；知识卡片刻成一页页能翻的卡片；知识宫殿把零散信息收成长期用得上的判断。</li>
+    <li><strong>金融那几项</strong>看盘盯盘、财务分析、市场调研这些都有，页面上明确写着仅作学习交流，不构成交易依据，别照着下单。</li>
+  </ul>
+  <div class="aside">
+    <b>这条不卡他。</b>技能舟那份授权写的是只给一舟一课的正式学员本人免费使用，你父亲本身就是学员，自己去 skills.yizhou.chat 把压缩包下下来就行，或者你替他下好、放进他机器里。要留神的是别往外转，授权里写明不许转发、不许分享给学员以外的第三方，他拿给同事朋友去装就踩线了。
+  </div>
+  <p>技能真正解决的问题，是让同一件事每次做得像样。课上讲过一句实在话，有人抱怨每次生成的东西风格都不一样，客户不认，解法就是写一个技能，把模板和规矩固定下来，以后每次都照着来。他那个做 PPT 的技能还能选风格，苹果风、羊皮纸风都有。你不动手，它就每次现编。</p>
+</section>
+
+<section id="s8">
+  <h2 class="h">定时任务，三到五个就够</h2>
+  <p>这是最省力气的一块。设一次，以后每天到点它自己干，你连问都不用问。左边点「自动化」，或者任务列表里找「定时任务」，然后新建，会出来一个小窗口。</p>
+  <ol class="steps">
+    <li><b>任务名称</b>起个你认得出的名字，「每日行业简报」这种。</li>
+    <li><b>提示词</b>就是你要它干什么，按第五节那四样说清楚。这块写得好不好，直接决定它每天给你的东西有没有用。</li>
+    <li><b>工作空间</b>选你已经划好的那块地，让它别乱跑。</li>
+    <li><b>重复和时间</b>每天、每周还是每月，几点跑。早上的报就设在早上，别设在半夜，半夜生成的你会忘。</li>
+    <li><b>有效期</b>先选长期有效，要停随时能停。</li>
+    <li><b>推送渠道</b>可以勾上推到企业微信，到点手机直接响。</li>
+  </ol>
+  <figure class="slide">
+    <img src="./assets/wb-02-新建定时任务.jpg" alt="WorkBuddy 截图：新建定时任务窗口，可填写任务名称、提示词、选择工作空间，设重复频率、时间、有效期和推送渠道" loading="lazy">
+    <figcaption><em>课上实拍</em>新建定时任务那个小窗口。任务名称、提示词、工作空间、重复频率、时间、有效期、推送渠道，七样填完就能跑。字小就点一下图放大。</figcaption>
+  </figure>
+  <p>还有个更省事的做法。不用打开这个窗口，就在对话框里正常跟它说事，说完加一句「把这个做成定时任务，每天早上八点半发给我」，它自己就去建好了。课上他推荐这么用，因为顺手。</p>
+  <p>设几个合适？他说三到五个，别更多。多了你自己都记不清哪个在跑，出问题也不知道从哪查。刚开始可以先设一个，跑顺了再加。适合设成定时的活，是那种每天都要看、内容每次都不一样的，比如行业动静、邮箱里等你处理的信、桌面上的临时文件该收一收。</p>
+</section>
+
+<section id="s9">
+  <h2 class="h">手机上让它接着干</h2>
+  <p>这一步做完，你人在外面也能给它派活。电脑得开着，别让它睡过去，这是前提。</p>
+  <ol class="steps">
+    <li><b>进设置</b>左下角头像那一片点开，进「设置」，找左边的「助理设置」。</li>
+    <li><b>选微信助理集成</b>列表里第一项就是，后头带个「推荐」字样。后面跟一句说明，用微信扫码连接助理，收发消息。点它右边的「配置」。</li>
+    <li><b>手机扫码</b>屏幕上出一张二维码，用你登录这台电脑的同一个微信扫。扫完显示已连接，就成了。</li>
+    <li><b>去微信里试一句</b>在微信里找到它，随便问一句「刚才那个文件夹里有几份文件，列个清单」，看它答不答得上来。</li>
+  </ol>
+  <figure class="slide">
+    <img src="./assets/wb-03-助理设置.jpg" alt="WorkBuddy 截图：设置里的助理设置页面，列出微信助理集成、微信客服号集成、企微助理集成、QQ机器人集成、飞书集成、钉钉机器人集成" loading="lazy">
+    <figcaption><em>课上实拍</em>助理设置这一页，第一项就是微信助理集成。往下还有企微、QQ、飞书、钉钉，公司里用哪个就配哪个。字小就点一下图放大。</figcaption>
+  </figure>
+  <p>手机遥控有个硬边界，得提前知道。从微信派过去的活，只能在那块「助理专用文件夹」里动手，出不去。这是它设计上就锁死的，改不了，也别想着改。所以你要它在电脑上动什么，先把东西放进那块地里，再开口。</p>
+  <p>还有两件事别忘。电脑的系统设置里要关掉自动休眠，不然你出门两小时它就睡了，微信里喊不醒。WorkBuddy 自己那一栏有个「锁屏远程」的开关，打开。这两处一关一开，人在外边才真的能派活。</p>
+</section>
+
+<section id="s10">
+  <h2 class="h">出活儿不对，按这个顺序查</h2>
+  <p>用这类东西，十次里有八次觉得不对，问题多半出在某个环节没交代清楚。按下面这个顺序过一遍，比到处问人快。</p>
+  <ol class="steps">
+    <li><b>先看用的是哪个模型</b>为了省钱选了最便宜的那个，出活儿就糙。这也是课上专门提的一个坑，很多人舍不得用好模型，结果省下几毛、赔进去半天。手册里的活不值得用最贵的，但也不要一直挂最便宜的。</li>
+    <li><b>再看它能不能看见文件</b>它说找不到，多半是现在站的空间不对，或者文件在它权限以外。看一眼左边的空间，再看一眼你给它的是不是那块地。</li>
+    <li><b>看屏幕上有没有弹窗在等你</b>系统问「允许访问桌面」「允许控制这台电脑」，你没点，它就一直卡在那儿。切回电脑上点一下就好了。</li>
+    <li><b>看你的说法缺了哪一样</b>第五节那四样，干什么、在哪里、交什么、不许干什么，缺哪样补哪样。它笨在不会追问，你说得含糊，它就自己猜。</li>
+    <li><b>看要不要用技能固定格式</b>每次出来的东西长得都不一样，就去装个对口的技能，把模板写死。</li>
+  </ol>
+  <p>还有一句要记住。原文件能不能保住，全看你在第一句话里有没有说「先给预览，别改别动」。没说这句，它有可能直接就改了。所以第一次让它碰任何一批文件，都用预览两个字开头。</p>
+</section>
+
+<section id="s11">
+  <h2 class="h">三条红线</h2>
+  <p>前面十条都是怎么用得顺，这三条是怎么用得不出事。三条都从课上来，课件最后那几页他讲得最快，恰恰是最该记的。</p>
+  <ul class="dots">
+    <li><strong>发、付、删，这三件事必须它先问。</strong>发消息、发文章、转账付款、删文件，一律让它先列清单给你看，你点头它才动。它天生不爱请示，这条得你亲自写进每一句话里。</li>
+    <li><strong>重要文件先备份再交给它。</strong>这话是他课件上的一行小字。备份花两分钟，弄丢了找回来要两天。</li>
+    <li><strong>不确定的东西，别一次全给它。</strong>密码、验证码、股票账户这些，别为了省事直接塞进去。它读得越多，出事的时候波及越广。真要它看，先只给那几份用得上的。</li>
+  </ul>
+  <p>还有一条给公司用的。你要是想让它在公司里干活，别拿老板那台电脑当试验田。专门的机器、专门的文件夹、专门的一个账号，出了事拔掉就行。这件事上讲课人和另外几个做安全的人说法一致，一个助手只干一个岗位的活，是现在最省心的分法。</p>
+</section>
+
+<details class="ts">
+  <summary>这份手册每一步出自哪里</summary>
+  <ul>
+    <li><code>38课 02:25</code>个人工作台的搭法，任务看板、内容管线、内容管理三块怎么分</li>
+    <li><code>38课 35:08</code>工作空间里选打开本地文件夹，原话「接下来的活都会沉淀在这个文件夹里」</li>
+    <li><code>38课 33:39</code>允许完全访问那一档的开启过程，以及风险提示弹窗</li>
+    <li><code>38课 68:11</code>技能包装法，原话「把压缩包下下来，直接说启用所有的技能包，一句话他就把你全部装好」</li>
+    <li><code>38课 25:29</code>用技能固定模板和风格，他共享过一个能选风格的 PPT 技能</li>
+    <li><code>37课 20:19</code>专家·技能·连接器这一栏，原话「这个东西是一个宝库，你能想到的基本上全都囊括了」</li>
+    <li><code>37课 72:41</code>当时技能网站上已经有 63 个技能，现在 73 个</li>
+    <li><code>37课 22:31</code>他讲的坑，舍不得用好模型，出活儿就糙</li>
+    <li><code>37课 19:48</code>助理那一栏能连的东西，微信小程序、微信助理、客服、企微、飞书、钉钉</li>
+    <li><code>36课 18:29</code>腾讯专家里带着公众号、一人公司的那些现成工具</li>
+    <li><code>44课 32:47</code>定时任务的七个字段，任务名称、重复、有效期、推送企业微信</li>
+    <li><code>44课 33:11</code>不用打开窗口，直接说「做成定时任务每天早上九点半发给我」也行</li>
+    <li><code>44课 33:31</code>原话「建议设置三到五个，也不要更多」</li>
+    <li><code>51课 12/27</code>WorkBuddy 是国内今天就能用的那一个，微信扫码登录，免费版每月 500 积分</li>
+    <li><code>51课 13/27</code>安全上手四步，建专用文件夹、保持默认权限、先手动跑通再设定时、删除和发送前先确认</li>
+    <li><code>51课 14/27</code>四个场景，合同改名、每日简报、素材出选题、群聊整理</li>
+    <li><code>官方文档</code>系统要求 macOS 12 及以上、内存 4G 起、留 500M；助理接入要 WorkBuddy 4.6.4 以上、微信 8.0.70 以上，一台电脑只绑一个微信号</li>
+  </ul>
+</details>
+
+<div class="note">
+  <h3>两句题外话</h3>
+  <p>手册里的界面图是讲课人自己电脑上的，版本号跟你装的可能会不一样，位置对得上就行。文字没对上的时候，按形状认，别按字认。</p>
+  <p>这份东西不构成任何投资或法律建议。技能舟那份技能包里有几项是金融分析，页面上自己就写了仅作学习交流。真要拿它给投资做决定，还是得自己看完原始材料。</p>
+</div>
+
+<footer>整理自一舟一课 · 二〇二六年十二月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb">
+  <button id="lb-close">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='wb_manual_font';
+  var size=parseInt(localStorage.getItem(KEY)||'21',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(30,Math.max(17,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){ e.stopPropagation(); lb.classList.toggle('zoomed'); });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>
