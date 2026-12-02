@@ -512,7 +512,12 @@
 
   function scrollToEl(el){
     if(!el) return;
-    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-16,behavior:'smooth'});
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
   }
 
   document.querySelectorAll('nav.toc a').forEach(function(a){
