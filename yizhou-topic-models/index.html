@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="国产模型实操：六家国产主力各自擅长什么、国产与海外怎么分层搭、把账单压低的三条实操。">
+<title>国产模型实操</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;font-size:1em;color:var(--ink);}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    color:var(--ochre);background:rgba(138,79,43,.06);
+    padding:.08em .32em;border-radius:2px;
+  }
+
+  sup.fn{font-size:.6em;vertical-align:.78em;line-height:0;}
+  sup.fn a{
+    color:var(--ochre-soft);text-decoration:none;padding:0 1.5px;
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+  }
+  sup.fn a:active{color:var(--ochre);}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    background:var(--paper-2);cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{height:100%;background:#b8a58d;border-radius:2px;}
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  table.tbl{
+    width:100%;border-collapse:collapse;margin:1.2em 0 0;
+    font-size:.84em;line-height:1.7;
+  }
+  table.tbl th{
+    text-align:left;color:var(--ochre);font-weight:600;
+    padding:8px 8px 10px 0;border-bottom:1px solid var(--rule);
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  table.tbl td{
+    padding:12px 8px 12px 0;border-bottom:1px dotted var(--rule);
+    vertical-align:top;color:var(--ink-2);
+  }
+  table.tbl td.slot{
+    font-family:ui-monospace,Menlo,monospace;color:var(--ochre);
+    white-space:nowrap;font-size:1.02em;line-height:1.5;
+  }
+  table.tbl td.slot .d{
+    display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    font-size:.86em;color:var(--ochre);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  ol.notes{
+    margin:1em 0 0;padding:0 0 0 1.6em;list-style:decimal;
+  }
+  ol.notes li{
+    font-size:.84em;color:var(--ink-2);line-height:1.8;
+    padding:6px 0;border-bottom:1px dotted var(--rule);
+    scroll-margin-top:24px;
+  }
+  ol.notes li::marker{color:var(--ochre);font-variant-numeric:tabular-nums;}
+  ol.notes li.hl{background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2);}
+  ol.notes li code{font-size:.94em;}
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  ul.bl{margin:1.15em 0 0;padding:0 0 0 1.15em;list-style:none;}
+  ul.bl li{position:relative;margin:0 0 .9em;}
+  ul.bl li:last-child{margin-bottom:0;}
+  ul.bl li::before{
+    content:"";position:absolute;left:-.85em;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--ochre-soft);
+  }
+  /* 出处表只两列：槽号列固定窄宽，把宽度全留给课名 */
+  table.tbl td.slot{width:5.4em;padding-right:14px;}
+  table.tbl th:first-child{width:5.4em;padding-right:14px;}
+  table.tbl td:last-child{font-size:.97em;}
+  /* 标题前的短横线拉开一点距离，别和首字抢位置 */
+  h2.h::before{margin-right:15px;width:18px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 专题 07</p>
+  <h1>国产模型实操</h1>
+  <div class="meta">
+    <span>取材：14 节直播回放，最早 2026.5.02，最近 2026.11.28</span>
+    <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>2025 年很多人用国产大模型，心里总觉得它是海外模型的凑合平替；到了 2026 年下半年，这套旧印象彻底翻篇了。从 7 月到 11 月，DeepSeek、Kimi、智谱 GLM、阿里千问、腾讯混元和 MiniMax 轮番迭代，不仅能力追到全球第一梯队边缘，成本还压到了海外旗舰的十分之一甚至二十分之一。这一篇按李一舟截至 2026 年 11 月底的最新实战口径，结合 2026 年 12 月 2 日核验的官方计费机制，讲清六家国产主力各自最擅长干哪件活、国产与海外怎么搭着分层用、新手最省心的接入通路，以及把算力账单压低九成的三条实操方法。注：大模型版本号、套餐价与限时免费活动按月变动，文中历史数据均标明了当时日期，实际使用以各家官网现价为准；正文右上角的数字是出处编号，对应的课程日期和回看分钟数统一收在文末。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">为什么 2026 年下半年可以放心把主力切回国产模型</a></li>
+    <li><a href="#s2">六家国产主力怎么分工：别问「谁第一」，要问「干哪件活选谁」</a></li>
+    <li><a href="#s3">国产与海外同台对照：什么时候国产够用，什么时候值得升档</a></li>
+    <li><a href="#s4">别在本地硬装大模型，普通人最省心的三条接入通路</a></li>
+    <li><a href="#s5">把算力账单压低九成的三条硬招：缓存、峰谷价与分层派活</a></li>
+    <li><a href="#s6">三条避坑提醒与今天就能动手的最小一步</a></li>
+    <li><a href="#refs">出处：引了哪 14 节课</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+
+  <h2 class="h">为什么 2026 年下半年可以放心把主力切回国产模型</h2>
+
+  <p>李一舟在 2026 年 7 月底正式把课程重心大比例切向国产模型和国产代理，核心原因就三条：<strong>能力追平、账单砍到零头、不用天天提防封号</strong><sup class="fn"><a href="#n1" id="r1">1</a></sup>。</p>
+
+  <p>先看能力与成本的真实差距。他在 2026 年 10 月中旬晒出过一份 9 月 19 日到 10 月 2 日的实测打分表：海外顶级模型 Claude Fable 5.1 和 GPT Astra 拿到 53 分，国产的小米 MiMo V2.6 Pro 拿到 46 分，智谱 GLM-5.3 和阿里千问 3.8 Max 拿到 45 分，Kimi K3 拿到 44 分<sup class="fn"><a href="#n2" id="r2">2</a></sup>。分差已经缩到个位数，可算起真金白银的账，差距依然悬殊。李一舟拿自己写一篇长文案算过直接成本：用海外 Opus 写一篇大约要花 30 元，换 Kimi 只要 8 到 10 元，换 DeepSeek 只要 2 元左右，整体差出十倍到二十倍<sup class="fn"><a href="#n3" id="r3">3</a></sup>。</p>
+
+  <p>更现实的一道门槛是稳定性。直到 2026 年 11 月底，他依然在课上直言 Claude 封号问题没有完美解法，普通人一不小心就会血本无归<sup class="fn"><a href="#n4" id="r4">4</a></sup>。反观国产模型，不用折腾网络代理，官网支持微信和支付宝随时充 20 元、50 元试用，企业还能正常走对公充值开票，嵌进 WorkBuddy 里点开就能稳稳干活<sup class="fn"><a href="#n5" id="r5">5</a></sup>。</p>
+
+</section>
+
+<section id="s2">
+
+  <h2 class="h">六家国产主力怎么分工：别问「谁第一」，要问「干哪件活选谁」</h2>
+
+  <p>新手选模型最容易陷入「全网谁排第一就只用谁」的误区。李一舟在 2026 年 11 月中旬把几家主力摊开做了一张分工图，每一家都有鲜明长板，也有必须避开的短板<sup class="fn"><a href="#n6" id="r6">6</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/19-内部站-七个主力位置各自怎么用.jpg" alt="内部站：七个主力模型位置各自怎么用" loading="lazy">
+
+    <figcaption><em>课程课件</em>内部站：七个主力模型位置各自怎么用</figcaption>
+
+  </figure>
+
+  <p><strong>DeepSeek（V4.1 Flash / V4 Pro）：日常批处理与高性价比守门员。</strong> 2026 年暑期全网刷屏的「斩杀线」就是以它为标尺，V4 Pro 每任务成本低至几美分，日常干活跑 <strong>V4.1 Flash</strong> 就足够，绝大多数场景根本用不着硬开 Pro<sup class="fn"><a href="#n7" id="r7">7</a></sup>。它最适合扛大批量资料清洗、热点调研、常规工具调用和长流程自动化。但李一舟也把短板讲得很直接：别指望拿 DeepSeek 直接吐出高人味的爆款终稿，它直出的商业文案容易显得散乱啰嗦，必须挂上严格的个人写作 Skill 或换更擅长表达的模型润色<sup class="fn"><a href="#n8" id="r8">8</a></sup>。</p>
+
+  <p><strong>月之暗面 Kimi（K3 → K3.1 Pro）：前端页面、PPT、视觉多模态与多代理协作。</strong> 从 2026 年 7 月 K3 开源把上代 K2 流量单日打掉 60%，到 11 月升级为 <strong>K3.1 Pro</strong>（1M 上下文，按 2026 年 12 月 2 日核验标准 API 为输入 $2 / 输出 $10 每百万 tokens，较上代明显降价），它一直是李一舟做网页前端、做 PPT、处理图片和视频理解任务以及让一个主代理带多个子代理干活的顺手工具<sup class="fn"><a href="#n9" id="r9">9</a></sup>。用它要记两条最新纠偏：第一，他在 11 月中旬主动撤回了早先「全场审美第一」的过热判断，并提醒在 WorkBuddy 里调 K3.1 Pro 时，<strong>思考强度选「高」就够，千万别选「极致」</strong>，否则会过度发散拖慢速度<sup class="fn"><a href="#n10" id="r10">10</a></sup>；第二，他在 10 月中旬点出 Kimi 在深度金融研判上仍只相当于「实习生」，适合帮你做研究和做页面，切忌直接拿它的结论替人做投资决策<sup class="fn"><a href="#n11" id="r11">11</a></sup>。</p>
+
+  <p><strong>智谱 GLM（GLM-5.2 → 5.3 → 5.4）：国产编程与长工程链路首选。</strong> 只要涉及写代码、改脚本、修自动化工作流或者严肃的商业长程推演，智谱一直是他在国产阵营里的第一顺位<sup class="fn"><a href="#n12" id="r12">12</a></sup>。有两个细节容易踩坑：一是 GLM-5.3 主打纯文本长工程链路，别把它和带视觉理解能力的 Flash 版混为一谈<sup class="fn"><a href="#n13" id="r13">13</a></sup>；二是 2026 年 11 月底刚推出的 <strong>GLM-5.4</strong> 已上线 WorkBuddy（他在 11 月 28 日课上直接切上试用），按 2026 年 12 月 2 日公开说明核验，GLM-5.4 官方侧目前主要以月度订阅套餐席位发售，而非按 token 零售<sup class="fn"><a href="#n14" id="r14">14</a></sup>。</p>
+
+  <p><strong>阿里千问（Qwen 3.8 Max）：跑分极高，偏企业场景与阿里生态。</strong> 2026 年 7 月底发布的千问 3.8 Max 在 SWE-bench Verified 拿到 82.3% 的国产高分，推理和知识准确度长期排在国内最前列<sup class="fn"><a href="#n15" id="r15">15</a></sup>。但李一舟实话实说自己平时用得不多，原因是按量定价偏贵（2026 年 8 月测算输出价约是 DeepSeek V4 Flash 的 13.7 倍）且响应偏慢，更适合企业在阿里云百炼体系里集成，或直接用它跑阿里生态里的独家能力（比如对接淘宝自动比价和抢预售商品）<sup class="fn"><a href="#n16" id="r16">16</a></sup>。</p>
+
+  <p><strong>腾讯混元（Hy3 → Hy4）与字节豆包：生态卡位重于纯跑分。</strong> 混元最大的优势是原生嵌在腾讯 WorkBuddy 里，经常放出限时免费福利，例如 2026 年 7 月底到 8 月曾限免混元 Hy3，2026 年 11 月 4 日至 15 日曾限免混元 Hy4（注：上述限免活动均已结束，当前计费以 WorkBuddy 客户端显示为准）<sup class="fn"><a href="#n17" id="r17">17</a></sup>。日常轻量任务赶上免费或低折扣档用它很划算，但遇到严肃商业决策时，他会立刻切回更强的模型<sup class="fn"><a href="#n18" id="r18">18</a></sup>。至于字节豆包，李一舟的态度经历过一次明显微调：2026 年 7 月初他还直言平时很少用豆包做深度创作，家里主要拿来日常问答<sup class="fn"><a href="#n19" id="r19">19</a></sup>；到了 2026 年 11 月 28 日，他专门点出<strong>豆包办公独家打通了剪映</strong>，这是别家做不到的生态能力，需要大量批量剪辑视频的团队值得专门测试<sup class="fn"><a href="#n20" id="r20">20</a></sup>。</p>
+
+  <p><strong>MiniMax（M3 / Design H3）：从「纯文本掉队」到「视频视觉专才」的口径反转。</strong> 这是两年课程里最值得留意的一次判断修正。2026 年 7 月 4 日，李一舟被问到 MiniMax 时直接给了一句冷评，认为单看纯文本大模型能力它已经掉队了<sup class="fn"><a href="#n21" id="r21">21</a></sup>。可到了 2026 年 9 月初，他专门用一整节课实操 <strong>MiniMax Design（H3）</strong>，带着大家把《凡人修仙传》慕兰大战拆成 10 个 15 秒镜头做出两分半短片，并演示 3D 导演台打斗和口播带货，明确肯定了它在画图与视频生成上的实战价值<sup class="fn"><a href="#n22" id="r22">22</a></sup>。结论很清楚：不要拿它硬拼长文推理，把它放回图像和视频创作的专岗上才顺手。</p>
+
+</section>
+
+<section id="s3">
+
+  <h2 class="h">国产与海外同台对照：什么时候国产够用，什么时候值得升档</h2>
+
+  <p>如果手头同时能用国产和海外模型，怎么搭配才不花冤枉钱？李一舟在 2026 年 11 月中旬把自己常用的 14 个主流模型按四个实战场景排进了同一张总表<sup class="fn"><a href="#n23" id="r23">23</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/20-内部站-14个主流大模型四维能力横向总表.jpg" alt="14 个主流大模型四维能力横向总表" loading="lazy">
+
+    <figcaption><em>课程课件</em>14 个主流大模型四维能力横向总表</figcaption>
+
+  </figure>
+
+  <p>把这张总表浓缩成普通人一眼就能照着做的四档分工，其实特别清晰<sup class="fn"><a href="#n24" id="r24">24</a></sup>。</p>
+
+  <ul class="bl">
+
+    <li><strong>日常检索、数据清洗、批处理和轻量脚本</strong>：直接用 DeepSeek V4.1 Flash（或 WorkBuddy 里的低倍率国产档），成本极低、吞吐够快。</li>
+
+    <li><strong>前端网页、PPT、图文排版、图片视频理解与多子代理协作</strong>：优先切 Kimi K3.1 Pro，思考强度开高，上下文给足 600K 到 1M。</li>
+
+    <li><strong>严肃商业推演、复杂代码开发与长程多步骤工程</strong>：国产首选智谱 GLM-5.3 或 5.4；若预算和网络允许，海外可升档到 GPT-6 或 Claude 顶级档。</li>
+
+    <li><strong>高人味商业口播与公众号终稿</strong>：截至 2026 年 11 月底，李一舟实测写文章「最有人味、最少 AI 腔」的第一梯队是 Google Gemini 4 Argon 和 Gemini 3.8 Flash；如果只在国产阵营里完成，用 Kimi K3.1 Pro 或 DeepSeek V4.1 Flash 搭配写死了禁用清单的个人写作 Skill，同样能稳定产出够用的成稿<sup class="fn"><a href="#n25" id="r25">25</a></sup>。</li>
+
+  </ul>
+
+</section>
+
+<section id="s4">
+
+  <h2 class="h">别在本地硬装大模型，普通人最省心的三条接入通路</h2>
+
+  <p>每隔几个月，网上就会冒出一波「买顶配电脑在本地部署大模型、以后再也不花一分钱」的教程。李一舟在 2026 年 11 月初直接给普通人泼了盆冷水：<strong>千万别在本地硬装大模型</strong><sup class="fn"><a href="#n26" id="r26">26</a></sup>。他坦白自己买高价顶配电脑折腾本地模型，是因为公司体量足够把硬件成本赚回来；对绝大多数个人和中小企业来说，云端按量调用和订阅套餐已经便宜到离谱，买几万块显卡的钱够你调用好几年顶级接口。</p>
+
+  <p>按操作门槛从低到高，普通人接入国产模型只有三条最省心的路。</p>
+
+  <p><strong>第一条，零配置直接用腾讯 WorkBuddy。</strong> 注册登录后，混元、智谱 GLM、Kimi、DeepSeek 等国产主力全预置在下拉菜单里，点一下就能换模型，还能配合专家团和本地文件夹干活，最适合不想碰任何 API 配置的新手<sup class="fn"><a href="#n27" id="r27">27</a></sup>。</p>
+
+  <p><strong>第二条，官网直充按量 API，透明可控。</strong> 打开 DeepSeek 开放平台（<a href="https://platform.deepseek.com" target="_blank" rel="noopener" style="color:var(--ochre)">platform.deepseek.com</a>）或月之暗面、智谱官方控制台，微信或支付宝先充 20 到 100 元，生成一把只显示一次的 API Key 妥善存好，填进 WorkBuddy 自定义模型、Cherry Studio 或 Codex 里就能按实际消耗扣费<sup class="fn"><a href="#n28" id="r28">28</a></sup>。如果你平时用 Claude Code 或 Codex 这类命令行工具，可以再配一个开源切换器（如 <code>CC Switch</code> 或 <code>OpenCodex</code>），在一个窗口里随时在 DeepSeek、Kimi、智谱和海外模型之间无缝切换<sup class="fn"><a href="#n29" id="r29">29</a></sup>。</p>
+
+  <p><strong>第三条，高频重度创作者买包月订阅。</strong> 如果你每天开十几个任务、长期跑长上下文，按月买官方套餐更省心。比如李一舟自己长期续着 Kimi 699 元/月的 Allegro 档（2026 年 7 月时三档分别为 99 / 199 / 699 元，具体以官网最新页为准），额度充裕，适合重度前端与多代理用户<sup class="fn"><a href="#n30" id="r30">30</a></sup>。</p>
+
+  <p>顺手补两个零成本但立竿见影的国产配套神器：<strong>千问输入法</strong>和<strong>豆包输入法</strong>。截至 2026 年 8 月，千问输入法已经配齐 Mac、Windows、iOS 和 Android 全平台且免费可用，豆包输入法同样免费；平时给 AI 派活别一个字一个字敲键盘，直接开口说人话转文字，效率能立刻翻两三倍<sup class="fn"><a href="#n31" id="r31">31</a></sup>。</p>
+
+</section>
+
+<section id="s5">
+
+  <h2 class="h">把算力账单压低九成的三条硬招：缓存、峰谷价与分层派活</h2>
+
+  <p>同样在用 DeepSeek 和国产模型，为什么有学员两周烧光一万五千积分，李一舟却能做到<strong>消耗 4 亿 tokens 只花 13 元</strong>（折合每亿 tokens 三块多钱）<sup class="fn"><a href="#n32" id="r32">32</a></sup>？靠的不是四处找盗版中转站，而是吃透了三条官方计费规则。</p>
+
+  <p><strong>第一招，吃满输入缓存折扣。</strong> 按 2026 年 12 月 2 日公开官方费率核验，DeepSeek V4 Flash 非高峰时段的缓存命中输入价仅为 <strong>$0.007 / 百万 tokens</strong>，而缓存未命中要 $0.22，相差 <strong>31 倍</strong>；Kimi K3.1 Pro 的缓存读取价（$0.20）也只有常规输入价（$2.00）的十分之一。实操秘诀很简单：把项目路径固定死，给 Skill 做瘦身，不要每发一句话就大改系统前缀，让缓存命中率稳在 90% 以上，账单瞬间缩水九成<sup class="fn"><a href="#n33" id="r33">33</a></sup>。</p>
+
+  <p><strong>第二招，利用峰谷分时定价错峰跑批。</strong> 自 2026 年 8 月 17 日起，DeepSeek API 正式实行峰谷分时定价（2026 年 12 月 2 日核验仍在执行）：工作日白天高峰（北京时间 9:00 至 12:00、14:00 至 18:00，不含中国法定节假日）费率是平时的 2 倍，其余夜间和周末时段全享半价<sup class="fn"><a href="#n34" id="r34">34</a></sup>。在 WorkBuddy 的模型列表里，多家国产模型也同样挂着「夜间折扣」标签<sup class="fn"><a href="#n35" id="r35">35</a></sup>。所以大批量抓资料、转写、出调研底稿这类不急着当下盯屏的活，直接定成晚上自动跑，花一半的钱干同样的活。</p>
+
+  <p><strong>第三招，一条工作流里按步骤换模型。</strong> 别从头到尾拿最贵的模型包揽全流程。信息搜集和初筛走最便宜的 Flash 档，复杂推演和终稿输出再手动切到高档模型，花钱只花在真正决定成败的最后 20% 环节上<sup class="fn"><a href="#n36" id="r36">36</a></sup>。</p>
+
+</section>
+
+<section id="s6">
+
+  <h2 class="h">三条避坑提醒与今天就能动手的最小一步</h2>
+
+  <p>最后留三条实操里最容易栽跟头的避坑提醒。第一，<strong>别迷信网上满天飞的跑分榜和「斩杀线」截图</strong>，李一舟在 11 月中旬直言哪怕是自己很欣赏的博主做的榜单，往往也有滞后性和体感偏差，模型好不好用，拿你手上真实的三项业务试跑一遍比看十篇测评管用<sup class="fn"><a href="#n37" id="r37">37</a></sup>。第二，<strong>分清版本与免费期限</strong>，像混元限免期一过就会恢复正常扣积分，智谱纯文本工程版与带视觉版也各司其职，开工前先看一眼右上角当前选中的具体型号。第三，<strong>永远别把资产锁死在某一家模型网页里</strong>，模型每季度都在洗牌，把你的知识库、旧稿和 Skill 全存在本机桌面文件夹里，谁家新版本又强又便宜，你就随时切过去无缝接着干。</p>
+
+  <p>今天就能落地的最小一步：花十分钟打开 <a href="https://platform.deepseek.com" target="_blank" rel="noopener" style="color:var(--ochre)">platform.deepseek.com</a> 充 20 元建一把 API Key，或者直接打开你电脑上的 WorkBuddy，拿本周真正要交的一份材料跑一次两步接力。第一步切 DeepSeek V4.1 Flash 把原始零散资料压成清晰提纲，第二步切 Kimi K3.1 Pro 把提纲做成一份图文并茂的汇报页或 PPT 草案，跑完点开账单看一眼真实花费。亲眼看到几毛钱替你扛下半天活，选模型这件事就再也难不住你了。</p>
+
+</section>
+
+<section id="refs">
+
+  <h2 class="h">出处：引了哪 14 节课</h2>
+
+  <p>这套课里不同模块有重名的课号，比如「第一课」在两套体系里各有一节，前后加起来有十几组重名。所以下面按课程的唯一槽号排列，正文里的上标编号就对应到下面这张表和逐条注释。表里左边是槽号，下面一行小字就是这节课的日期，课名里的日期前缀省掉了，免得同一行出现两次。同一件事隔几个月他会给不同答案，不是笔误，每条注释都标了课程日期，看到两条说法打架时先看日期，靠后的那条是他后来的口径。</p>
+
+  <table class="tbl">
+
+    <thead><tr><th>槽号</th><th>完整课名</th></tr></thead>
+
+    <tbody>
+
+      <tr><td class="slot">102<span class="d">2026.11.28</span></td><td>第五十一课：personal agent 个人助理（上）：设置，分工，任务</td></tr>
+
+      <tr><td class="slot">004<span class="d">2026.11.14</span></td><td>第四十九课：爆款的诞生，用 AI 和 AI 博弈</td></tr>
+
+      <tr><td class="slot">005<span class="d">2026.11.07</span></td><td>第四十八课：从知识库到爆款选题：一人公司的 AI 内容实操</td></tr>
+
+      <tr><td class="slot">006<span class="d">2026.10.31</span></td><td>第四十七课：怎么系统的做知识库和实操经验</td></tr>
+
+      <tr><td class="slot">008<span class="d">2026.10.17</span></td><td>第四十五课：2027商业大势前瞻：马斯克特斯拉，大模型，个人与家庭洞察（上）</td></tr>
+
+      <tr><td class="slot">013<span class="d">2026.9.05</span></td><td>第四十一课：minimax design 入门和实操</td></tr>
+
+      <tr><td class="slot">056<span class="d">2026.8.29</span></td><td>第十八课：流量密码：怎么用AI agent做贴图号</td></tr>
+
+      <tr><td class="slot">015<span class="d">2026.8.15</span></td><td>第三十九课：智能体的deepseek时刻：多模型比较和公司实操案例</td></tr>
+
+      <tr><td class="slot">016<span class="d">2026.8.08</span></td><td>第三十八课：用workbuddy做个人工作台，kimi k3和qwen 3.8 max的使用说明</td></tr>
+
+      <tr><td class="slot">017<span class="d">2026.8.01</span></td><td>第三十七课：workbuddy，此刻国产ai工具的版本答案，实操教学</td></tr>
+
+      <tr><td class="slot">018<span class="d">2026.7.25</span></td><td>第三十六课：work buddy和kimi work，用好国产的agent工具</td></tr>
+
+      <tr><td class="slot">020<span class="d">2026.7.11</span></td><td>第三十四课：关键一战：腾讯，阿里和国外ai核心工具横评和实操（1）</td></tr>
+
+      <tr><td class="slot">057<span class="d">2026.7.04</span></td><td>第十七课：怎么写爆款文案</td></tr>
+
+      <tr><td class="slot">024<span class="d">2026.5.02</span></td><td>第三十课：如何搭建新的skill来解决高价值工作</td></tr>
+
+    </tbody>
+
+  </table>
+
+  <h2 class="h" style="margin-top:34px">逐条注释</h2>
+
+  <p>每条前面的槽号对应上面那张表，后面的分钟数是在那一节回放里的位置，课件页数照屏幕上的标号。</p>
+
+  <ol class="notes">
+
+    <li id="n1">[018] 2026.7.25 · 第三十六课 2:40（国产开源与商业模型快速追近海外第一梯队，课程开始系统转向国产工具实操）。 <a href="#r1" class="back">↩</a></li>
+
+    <li id="n2">[008] 2026.10.17 · 第四十五课 61:27–62:30，课件 13 页（2026 年 9 月 19 日至 10 月 2 日观察窗实测：Claude Fable 5.1 53 分、GPT Astra 53 分、MiMo V2.6 Pro 46 分、GLM-5.3 45 分、Qwen 3.8 Max 45 分、Kimi K3 44 分，成本差至少 10 倍）。 <a href="#r2" class="back">↩</a></li>
+
+    <li id="n3">[018] 2026.7.25 · 第三十六课 54:36；[057] 2026.7.04 · 第十七课 90:51（单篇长文案成本对比：Opus 约 30 元、Kimi 8–10 元、DeepSeek 约 2 元，较海外旗舰便宜 20 倍以上）。 <a href="#r3" class="back">↩</a></li>
+
+    <li id="n4">[102] 2026.11.28 · 第五十一课 18:47（坦言截至 2026 年 11 月底仍无稳妥解决 Claude 封号的方法，建议走 API 或改用其他模型）。 <a href="#r4" class="back">↩</a></li>
+
+    <li id="n5">[004] 2026.11.14 · 第四十九课 5:23–6:17（DeepSeek 官网直连无需特殊网络，支持微信/支付宝小额充值及对公充值）。 <a href="#r5" class="back">↩</a></li>
+
+    <li id="n6">[004] 2026.11.14 · 第四十九课课件 19 页（内部站「七个主力位置，各自怎么用」实战拆解）。 <a href="#r6" class="back">↩</a></li>
+
+    <li id="n7">[056] 2026.8.29 · 第十八课 0:23、5:45，课件 01–02 页；[005] 2026.11.07 · 第四十八课 37:19（DeepSeek V4 Pro 正式版将斩杀线抬至 58 分，日常跑 V4.1 Flash 已够用）。 <a href="#r7" class="back">↩</a></li>
+
+    <li id="n8">[004] 2026.11.14 · 第四十九课 12:32（直言 DeepSeek 直出长文章偏散乱啰嗦、AI 味重，不如 Gemini 自然）。 <a href="#r8" class="back">↩</a></li>
+
+    <li id="n9">[056] 2026.8.29 · 第十八课课件 02 页（07-17 Kimi K3 发布使 K2 流量单日跌 60%）；[004] 2026.11.14 · 第四十九课 6:56–7:50、课件 19 页；[005] 2026.11.07 · 第四十八课 60:53（Kimi K3.1 Pro 擅长前端网页、PPT、图片视频理解及多子代理协作；2026-12-02 核验国际标准 API 为输入 $2 / 输出 $10 每百万 tokens）。 <a href="#r9" class="back">↩</a></li>
+
+    <li id="n10">[004] 2026.11.14 · 第四十九课 43:12–43:32、课件 19 页（撤回旧版「全场审美第一」断言；WorkBuddy 调 K3.1 Pro 思考强度选「高」勿选「极致」）。 <a href="#r10" class="back">↩</a></li>
+
+    <li id="n11">[008] 2026.10.17 · 第四十五课 77:13–77:34（评价 Kimi 强在视觉与前端，但对金融深度理解仅相当于实习生，切忌直接替他人做投资决策）。 <a href="#r11" class="back">↩</a></li>
+
+    <li id="n12">[017] 2026.8.01 · 第三十七课 21:48、25:01；[015] 2026.8.15 · 第三十九课 81:48；[008] 2026.10.17 · 第四十五课 53:33（软件工程、写代码与严肃商业推演优先选智谱 GLM 系列）。 <a href="#r12" class="back">↩</a></li>
+
+    <li id="n13">[004] 2026.11.14 · 第四十九课课件 19 页（GLM-5.3 主打纯文本长程工程链路，勿与支持视觉的 Flash 版混谈）。 <a href="#r13" class="back">↩</a></li>
+
+    <li id="n14">[102] 2026.11.28 · 第五十一课 62:38（WorkBuddy 中已出现 GLM-5.4 并顺手切上做软件开发；2026-12-02 公开核验 GLM-5.4 官方侧目前主打月度订阅套餐）。 <a href="#r14" class="back">↩</a></li>
+
+    <li id="n15">[015] 2026.8.15 · 第三十九课 83:21；[016] 2026.8.08 · 第三十八课课件 04 页（千问 3.8 Max 在 SWE-bench Verified 达 82.3%，推理与知识准确度位居国产最前列）。 <a href="#r15" class="back">↩</a></li>
+
+    <li id="n16">[016] 2026.8.08 · 第三十八课课件 04 页（当时测算输出价约 DeepSeek V4 Flash 的 13.7 倍）；[008] 2026.10.17 · 第四十五课 53:33、66:39（自述偏贵偏慢平时用得少，但在阿里百炼企业场景与淘宝比价抢预售上具备生态优势）。 <a href="#r16" class="back">↩</a></li>
+
+    <li id="n17">[020] 2026.7.11 · 第三十四课 33:15（当时 WorkBuddy 限时免费开放混元 Hy3）；[005] 2026.11.07 · 第四十八课 78:58–79:26（当时 WorkBuddy 于 2026 年 11 月 4 日至 15 日限时免费开放混元 Hy4）。 <a href="#r17" class="back">↩</a></li>
+
+    <li id="n18">[017] 2026.8.01 · 第三十七课 25:01（严肃商业决策不选免费混元，切回更强模型）。 <a href="#r18" class="back">↩</a></li>
+
+    <li id="n19">[057] 2026.7.04 · 第十七课 90:51（2026 年 7 月初口径：平时基本不用豆包做创作，家里日常用得多）。 <a href="#r19" class="back">↩</a></li>
+
+    <li id="n20">[102] 2026.11.28 · 第五十一课 55:58–56:24（2026 年 11 月底口径更新：豆包办公独家打通剪映 MCP，重度剪辑团队值得专门测试）。 <a href="#r20" class="back">↩</a></li>
+
+    <li id="n21">[057] 2026.7.04 · 第十七课 94:05（2026 年 7 月初口径：单论大模型纯文本能力认为 MiniMax 当时已掉队）。 <a href="#r21" class="back">↩</a></li>
+
+    <li id="n22">[056] 2026.8.29 · 第十八课 86:41；[013] 2026.9.05 · 第四十一课 34:56（整节实操 MiniMax Design H3 生成《凡人修仙传》分镜短片、3D 导演台与口播带货，肯定其图像视频实战能力）。 <a href="#r22" class="back">↩</a></li>
+
+    <li id="n23">[004] 2026.11.14 · 第四十九课课件 20 页（内部站「14 个主流大模型四维能力横向总表」）。 <a href="#r23" class="back">↩</a></li>
+
+    <li id="n24">[004] 2026.11.14 · 第四十九课 10:40–12:32；[005] 2026.11.07 · 第四十八课 60:23–61:23（多模型按任务分层派活：Flash 跑快活、K3.1 Pro 跑视觉与多代理、高档模型扛核心判断与终稿）。 <a href="#r24" class="back">↩</a></li>
+
+    <li id="n25">[004] 2026.11.14 · 第四十九课 11:48–12:32；[102] 2026.11.28 · 第五十一课 16:36–16:56（2026 年 11 月实测写作首选 Google Gemini 4 Argon 与 3.8 Flash，国产备选为 Kimi K3.1 Pro 与 DeepSeek V4.1 Flash）。 <a href="#r25" class="back">↩</a></li>
+
+    <li id="n26">[005] 2026.11.07 · 第四十八课 52:10–52:32（劝普通个人不要在本地部署大模型，善用低价云端算力杠杆）。 <a href="#r26" class="back">↩</a></li>
+
+    <li id="n27">[017] 2026.8.01 · 第三十七课 78:21；[015] 2026.8.15 · 第三十九课 81:48；[102] 2026.11.28 · 第五十一课 62:38（WorkBuddy 内置混元、GLM、Kimi、DeepSeek 等全系国产主力，开箱即用）。 <a href="#r27" class="back">↩</a></li>
+
+    <li id="n28">[004] 2026.11.14 · 第四十九课 5:46–6:17（DeepSeek 开放平台创建 API Key 并用微信/支付宝小额充值的完整流程）。 <a href="#r28" class="back">↩</a></li>
+
+    <li id="n29">[024] 2026.5.02 · 第三十课 3:56–4:51（<code>CC Switch</code> 随时切换智谱与 DeepSeek 接口）；[102] 2026.11.28 · 第五十一课 17:51–18:25（<code>OpenCodex</code> 在 Codex 里统一挂接多家模型）。 <a href="#r29" class="back">↩</a></li>
+
+    <li id="n30">[018] 2026.7.25 · 第三十六课开场（Kimi 三档订阅 99 / 199 / 699 元）；[004] 2026.11.14 · 第四十九课 6:56–7:27（自购 699 元/月 Allegro 档，适合多代理与高用量）。 <a href="#r30" class="back">↩</a></li>
+
+    <li id="n31">[015] 2026.8.15 · 第三十九课 24:51（千问输入法已覆盖 Mac/Windows/iOS/Android 全平台免费可用，与豆包输入法同为口述提效工具）。 <a href="#r31" class="back">↩</a></li>
+
+    <li id="n32">[005] 2026.11.07 · 第四十八课 52:32–52:58（消耗 4 亿 tokens 实付 13 元，折合每亿 tokens 3 元多）。 <a href="#r32" class="back">↩</a></li>
+
+    <li id="n33">[006] 2026.10.31 · 第四十七课 43:46–44:09（网关缓存命中率超 93%–95%，同等消耗压低至原价的 5%–10%；2026-12-02 官网核验 DeepSeek V4 Flash 缓存命中输入 $0.007 vs 未命中 $0.22，差 31 倍）。 <a href="#r33" class="back">↩</a></li>
+
+    <li id="n34">[056] 2026.8.29 · 第十八课课件 02 页（2026-08-17 DeepSeek 峰谷价生效；2026-12-02 核验工作日 9:00–12:00 与 14:00–18:00 高峰翻倍，其余夜间与周末半价）。 <a href="#r34" class="back">↩</a></li>
+
+    <li id="n35">[020] 2026.7.11 · 第三十四课课件 05 页（WorkBuddy 模型菜单多款国产模型标注「夜间折扣」）。 <a href="#r35" class="back">↩</a></li>
+
+    <li id="n36">[005] 2026.11.07 · 第四十八课 60:23–61:23（同一项目先用高档模型定方案，执行环节切回 Kimi 或 Flash 省成本）。 <a href="#r36" class="back">↩</a></li>
+
+    <li id="n37">[004] 2026.11.14 · 第四十九课 4:21（提醒任何第三方模型榜均存在滞后与体感偏差，只作参考不作唯一依据）。 <a href="#r37" class="back">↩</a></li>
+
+  </ol>
+
+</section>
+
+<div class="note">
+  <h3>关于这份专题</h3>
+  <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
+  <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+</div>
+
+<footer>专题整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_topic07_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function scrollToEl(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
+  }
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('sup.fn a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      document.querySelectorAll('ol.notes li.hl').forEach(function(li){ li.classList.remove('hl'); });
+      t.classList.add('hl');
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('ol.notes a.back').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>

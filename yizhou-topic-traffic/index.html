@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="流量机制与算法：平台如何排座次、三个算法误区、视频号慢热推流与贴图号红利。">
+<title>流量机制与算法</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;font-size:1em;color:var(--ink);}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    color:var(--ochre);background:rgba(138,79,43,.06);
+    padding:.08em .32em;border-radius:2px;
+  }
+
+  sup.fn{font-size:.6em;vertical-align:.78em;line-height:0;}
+  sup.fn a{
+    color:var(--ochre-soft);text-decoration:none;padding:0 1.5px;
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+  }
+  sup.fn a:active{color:var(--ochre);}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    background:var(--paper-2);cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{height:100%;background:#b8a58d;border-radius:2px;}
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  table.tbl{
+    width:100%;border-collapse:collapse;margin:1.2em 0 0;
+    font-size:.84em;line-height:1.7;
+  }
+  table.tbl th{
+    text-align:left;color:var(--ochre);font-weight:600;
+    padding:8px 8px 10px 0;border-bottom:1px solid var(--rule);
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  table.tbl td{
+    padding:12px 8px 12px 0;border-bottom:1px dotted var(--rule);
+    vertical-align:top;color:var(--ink-2);
+  }
+  table.tbl td.slot{
+    font-family:ui-monospace,Menlo,monospace;color:var(--ochre);
+    white-space:nowrap;font-size:1.02em;line-height:1.5;
+  }
+  table.tbl td.slot .d{
+    display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    font-size:.86em;color:var(--ochre);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  ol.notes{
+    margin:1em 0 0;padding:0 0 0 1.6em;list-style:decimal;
+  }
+  ol.notes li{
+    font-size:.84em;color:var(--ink-2);line-height:1.8;
+    padding:6px 0;border-bottom:1px dotted var(--rule);
+    scroll-margin-top:24px;
+  }
+  ol.notes li::marker{color:var(--ochre);font-variant-numeric:tabular-nums;}
+  ol.notes li.hl{background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2);}
+  ol.notes li code{font-size:.94em;}
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  ul.bl{margin:1.15em 0 0;padding:0 0 0 1.15em;list-style:none;}
+  ul.bl li{position:relative;margin:0 0 .9em;}
+  ul.bl li:last-child{margin-bottom:0;}
+  ul.bl li::before{
+    content:"";position:absolute;left:-.85em;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--ochre-soft);
+  }
+  /* 出处表只两列：槽号列固定窄宽，把宽度全留给课名 */
+  table.tbl td.slot{width:5.4em;padding-right:14px;}
+  table.tbl th:first-child{width:5.4em;padding-right:14px;}
+  table.tbl td:last-child{font-size:.97em;}
+  /* 标题前的短横线拉开一点距离，别和首字抢位置 */
+  h2.h::before{margin-right:15px;width:18px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 专题 05</p>
+  <h1>流量机制与算法</h1>
+  <div class="meta">
+    <span>取材：9 节直播回放，最早 2024.12.22，最近 2026.11.21</span>
+    <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>做内容和获客的人，最常踩的坑是拿着三年前的抖音经验去硬套今天的微信和小红书。从 2024 年 12 月到 2026 年 11 月，李一舟在八十多节课里反复拆过平台账本和推荐算法，而且他自己对小红书、短视频时长和公众号的判断，也随着平台演进经历过几次明显转向。这一篇把抖音、视频号、小红书的商业底色、三大常见算法误区、视频号慢热推流与负向管理、2026 年下半年跑出来的公众号贴图号红利，以及跟算法长期博弈的抓手理成一条线。文中右上角的数字是出处编号，对应的课程日期和回看分钟数统一收在文末。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">先看懂平台靠什么赚钱：抖音是广告公司，视频号吃原生用户</a></li>
+    <li><a href="#s2">平台排座次与前后口径变化：为什么他从小红书转向微信生态</a></li>
+    <li><a href="#s3">破掉三个最常见的算法误区：完播率、垂直度与 AI 限流</a></li>
+    <li><a href="#s4">视频号的底层推流机制：慢热循环、公开点赞与负向管理</a></li>
+    <li><a href="#s5">2026 下半年新流量洼地：用 AI 跑公众号「贴图号」</a></li>
+    <li><a href="#s6">跟算法长期博弈的两条底线：热点驱动与形式更新</a></li>
+    <li><a href="#refs">出处：引了哪 9 节课</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+
+  <h2 class="h">先看懂平台靠什么赚钱：抖音是广告公司，视频号吃原生用户</h2>
+
+  <p>很多人把抖音、视频号、小红书当成三个长相差不多的短视频软件，一套片子全网分发，结果两边都不讨好。李一舟在 2024 年底给平台算过一笔底账，先把「为什么抖音做得好的人做不好视频号」讲透了<sup class="fn"><a href="#n1" id="r1">1</a></sup>。</p>
+
+  <p>淘宝天猫的基本盘是卖货，商家赚不到钱平台就垮了；但<strong>抖音的本质是一家广告公司</strong><sup class="fn"><a href="#n2" id="r2">2</a></sup>。抖音盘子里占大头的是游戏、短剧、本地生活和虚拟商品广告，游戏和短剧的投产比高到离谱，根本不在乎电商费率有多贵。所以抖音既没有动力替服装、标品商家降费率，又有极其锋利的算法当底气，把商业化综合抽佣收到 43% 依然能逼着商家交钱买流量<sup class="fn"><a href="#n3" id="r3">3</a></sup>。</p>
+
+  <p>这套算法锋利到什么程度？他在课上讲过一家大型培训机构的真事。以前拿一个 299 元低价课表单只要几十到一百块，后来拉到一个付费用户的成本飙到 500 元，更吓人的是卖出一万份 299 元课，<strong>退课率高达 90%</strong><sup class="fn"><a href="#n4" id="r4">4</a></sup>。原因正是大样本下的算法算计：只要数据规模够大，平台靠均值回归就能算出你投一百万能成多少单、退多少单、后端能转多少二阶课，精准卡死在让你「勉强不离场、又绝赚不到超额利润」的临界点上<sup class="fn"><a href="#n5" id="r5">5</a></sup>。到了 2025 年底，抖音实体带货的平均退货率同样越过 50%，卖 100 万货实收往往只剩 30 万到 50 万，可投出去的流量费一分不退<sup class="fn"><a href="#n6" id="r6">6</a></sup>。</p>
+
+  <p>流量成本水涨船高，已经把纯靠买量路堵死。到 2026 年 2 月，李一舟自己算过账，连他这样自带体量的头部账号，获取一个付费用户的成本都逼近 100 元，做本地生活或教培行业的单客成本更是涨到了 300 到 500 元<sup class="fn"><a href="#n7" id="r7">7</a></sup>。为了逼自己走出抖音的旧路径，他给自己立过死规矩，整整六个月不更一条抖音视频、不在抖音开播，把全部精力转进视频号，靠自然流量和私域复购压成本<sup class="fn"><a href="#n8" id="r8">8</a></sup>。</p>
+
+  <p>视频号之所以在退货率和成交稳度上占便宜，核心在于一批<strong>原生用户</strong><sup class="fn"><a href="#n9" id="r9">9</a></sup>。大批 60 后、70 后以及下沉市场人群，之前既没刷过抖音也没用过小红书，人生第一次刷短视频和看直播带货就是在微信里。他们没有养成「一次买十件试完退九件」的消费习惯，只要货品靠谱，退货率天然低一截<sup class="fn"><a href="#n10" id="r10">10</a></sup>。</p>
+
+</section>
+
+<section id="s2">
+
+  <h2 class="h">平台排座次与前后口径变化：为什么他从小红书转向微信生态</h2>
+
+  <p>把近两年关于三大平台的判断按日期排开，能清楚看到李一舟对小红书的态度经历了一次从看好到降温的转向。</p>
+
+  <p><strong>2025 年 4 月，高度肯定小红书的差异化社区。</strong> 那会儿他专程用一整节课拆小红书，认为抖音日活约 7 亿、视频号不到 4 亿、小红书约 1.3 到 1.5 亿，但小红书背后有高人，牢牢占住了「搜索＋辅助购买决策」的心智，靠慢社区氛围让抖音和视频号打不着，且当时处于高速增长期<sup class="fn"><a href="#n11" id="r11">11</a></sup>。</p>
+
+  <p><strong>2025 年 11 月，给普通商家泼冷水。</strong> 跑了一圈甲方后他明确提醒，小红书规则不够规范，运营周期极慢，想跑出结果必须停掉其他平台、单押小红书半年到一年，对已经有生意的老板和 IP 来说机会成本太高；而且小红书电商高度依赖个人博主调性，不如视频号吃供应链和产地溯源实在<sup class="fn"><a href="#n12" id="r12">12</a></sup>。</p>
+
+  <p><strong>2026 年 1 月，听完微信公开课后定下年度排序。</strong> 他把 2026 年平台优先级直接排成<strong>第一视频号，第二小红书，第三抖音</strong><sup class="fn"><a href="#n13" id="r13">13</a></sup>。理由很直白：普通企业和个人最终都要做私域复购，抖音和小红书严控导私域，只有微信生态能顺畅承接；即便花钱投流，当时同样预算在视频号跑出的效果约是抖音的两倍。小红书之所以排第二，是因为平台当年重点补视频流基建，适合偏女性向的内容团队去抢图文和视频自然流<sup class="fn"><a href="#n14" id="r14">14</a></sup>。</p>
+
+  <p><strong>2026 年 8 月底，对小红书商业化进一步降温。</strong> 他坦言自己下班放松只刷小红书，但真做生意已经不太碰小红书。原因有两条：一是大量不打广告标的软广拉低了用户信任度，二是小红书电商推流算法非常弱，除非你有极强的自有供应链或鲜明的主理人标签，否则很难稳定放大<sup class="fn"><a href="#n15" id="r15">15</a></sup>。顺带他也点了一句目标客户是纯年轻人的选择：B 站年轻人最集中，但整体付费意愿偏低，做商业转化要掂量客单价<sup class="fn"><a href="#n16" id="r16">16</a></sup>。</p>
+
+</section>
+
+<section id="s3">
+
+  <h2 class="h">破掉三个最常见的算法误区：完播率、垂直度与 AI 限流</h2>
+
+  <p>很多账号做不起来，不是拍得不够勤，而是从第一天就按过时的老规矩在讨好算法。李一舟在 2025 年底到 2026 年下半年反复纠偏了三个误区。</p>
+
+  <p><strong>误区一：视频越短越好、只死盯完播率。</strong> 很多新手把口播硬剪成四五十秒，觉得完播率高就能爆。李一舟在 2026 年 7 月直接拿算术拆穿了这件事：一条 50 秒的视频，就算完播率高达 90%，用户也只在你这儿停留了 45 秒，对平台毫无价值<sup class="fn"><a href="#n17" id="r17">17</a></sup>。前 3 秒依然是硬门槛，决定用户划不划走，但平台真正奖励的是<strong>把人留在平台上的能力</strong>，也就是整体观看时长、平均停留时间和转评赞互动<sup class="fn"><a href="#n18" id="r18">18</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/11-平台奖励的不是短而是留住人.jpg" alt="平台奖励的不是短，而是留住人" loading="lazy">
+
+    <figcaption><em>课程课件</em>平台奖励的不是短，而是留住人</figcaption>
+
+  </figure>
+
+  <p>按他的实测经验，新手可以先从高质量的 2 到 3 分钟练起，逐步拉到 <strong>3 到 5 分钟</strong>，只要你能让陌生人安安静静看你讲完 5 分钟，平台算法立刻会给你更高的留人评级，商业变现也几乎十拿九稳；再往上，<strong>7 到 15 分钟</strong>的陪伴型观点长视频，最适合建立长期打开习惯和深度信任<sup class="fn"><a href="#n19" id="r19">19</a></sup>。</p>
+
+  <p><strong>误区二：起号第一天就必须死磕垂直。</strong> 垂直不垂直，完全看你在哪个平台。<strong>微信公众号必须垂直</strong>，每个号只讲一类事，否则算法识别不出你的标签，根本推不出去<sup class="fn"><a href="#n20" id="r20">20</a></sup>。但<strong>视频号的新玩家千万别一上来就做垂直</strong>，越垂直越难出第一条爆款。正确顺序是先放宽话题反复试错，直到做出第一条有流量属性的大爆款，接着围绕类似方向顺势连做三五条、十条吃透这一波流量；等数据开始衰减，再稍微偏开一点找新方向<sup class="fn"><a href="#n21" id="r21">21</a></sup>。他自己发过一条 9 分 10 秒聊深度睡眠健康的视频，3 秒完播率 79.97%，平均播放时长超过 6 分钟，直接拿到 14,547 次转发，其中 14,276 次是被转进了微信聊天和家庭群<sup class="fn"><a href="#n22" id="r22">22</a></sup>。</p>
+
+  <p><strong>误区三：用 AI 做的内容一定会被平台限流。</strong> 不少同学担心拿 AI 写稿配图会被算法打压。李一舟拿自己日更的公众号实测作证：平台打击的从来是<strong>用 AI 批量制造低质量垃圾内容</strong>，而不是 AI 工具本身<sup class="fn"><a href="#n23" id="r23">23</a></sup>。他的贴图号大量文案和排版都由 AI 生成，但每张图都有人工审核把关质量，篇篇正常推流。真正需要警惕的是纯数字人视频，他曾用两个测试号每天发十条纯数字人口播，播放量确实不差，但<strong>转化率极低</strong>，看客一眼就能感到缺乏真人温度，很难掏钱买单<sup class="fn"><a href="#n24" id="r24">24</a></sup>。</p>
+
+</section>
+
+<section id="s4">
+
+  <h2 class="h">视频号的底层推流机制：慢热循环、公开点赞与负向管理</h2>
+
+  <p>摸清大方向后，真正把微信生态的流量握在手里，要吃透视频号四条独有的运转规则。</p>
+
+  <p><strong>第一，分发曲线是慢热加长尾循环。</strong> 抖音是典型的脉冲曲线，发出去两小时到两天冲不上去就基本判死刑，后续很少二次推送。视频号恰恰相反，冷启动靠你的微信好友、亲戚和群聊互动托底，启动慢，播放峰值常常落在发布一周之后，而且优质老视频能循环推流一整年<sup class="fn"><a href="#n25" id="r25">25</a></sup>。他置顶的一条讲「买房还是租房」的视频累计播放近一亿，发完十个月后，不花一分钱投流，每天依然能跑出 20 万到 80 多万的自然播放<sup class="fn"><a href="#n26" id="r26">26</a></sup>。同时要记住点赞权重差别：视频号里<strong>公开点赞（大拇指，好友可见）的推流权重远大于私密点赞（红心）</strong>，引导圈层朋友公开点赞，冷启动撬动效果最明显<sup class="fn"><a href="#n27" id="r27">27</a></sup>。</p>
+
+  <p><strong>第二，平台不做正向扶持，只做负向管理。</strong> 这是 2026 年 1 月微信公开课后他重点强调的底层心法。视频号团队人少精简，不像其他平台天天发券搞流量活动；新号前十条或第一个月确实有 15% 到 30% 的短暂流量倾斜，满期立刻恢复正常，掉量不是你拍退步了，只是新手期结束了<sup class="fn"><a href="#n28" id="r28">28</a></sup>。日常推流通常先给 300 到 500 初始曝光看互动反馈，一旦直播间或视频曲线突然断崖下跌，除了内容没留住人，另一半原因就是触发了违规限流<sup class="fn"><a href="#n29" id="r29">29</a></sup>。</p>
+
+  <p><strong>第三，严守视频号尺度，别把抖音套路直接搬过来。</strong> 抖音直播间习以为常的秒级快速过品、大喊大叫，或者在文案里高调谈富炫富，在视频号极易被判违规减少推荐甚至禁止转发<sup class="fn"><a href="#n30" id="r30">30</a></sup>。更重的一条红线是矩阵录播：同一 IP、同一网关或关联主体下，只要有 2 个及以上账号做录播扰乱秩序，会直接触发关联主体惩罚，名下所有账号一锅端永久封禁<sup class="fn"><a href="#n31" id="r31">31</a></sup>。至于遇到系统判违规该不该申诉，他划了清楚的界线：如果你心知肚明做了黑五类或违规动作，别申诉，否则只会二次打标加重处罚；如果你确认合规经营，审核员每天审上万条必然存在误审率，一定要果断走申诉<sup class="fn"><a href="#n32" id="r32">32</a></sup>。</p>
+
+  <p><strong>第四，吃准 2026 年明确倾斜的三类内容与多版位露出。</strong> 微信生态的流量并不只待在视频号主页广场，头像小红点、朋友圈、看一看、搜一搜和小绿书全是独立版位<sup class="fn"><a href="#n33" id="r33">33</a></sup>。2026 年平台明确倾斜三类内容：一是 <strong>10 分钟以上的优质中长内容</strong>，二是<strong>横屏视频</strong>（天生有沉浸感，更容易进入看一看和搜一搜拿到长期自然露出），三是<strong>接地气</strong>，不是不能讲商业、科技和投资，而是要把专业事讲到普通微信用户听得懂、插得上嘴<sup class="fn"><a href="#n34" id="r34">34</a></sup>。</p>
+
+</section>
+
+<section id="s5">
+
+  <h2 class="h">2026 下半年新流量洼地：用 AI 跑公众号「贴图号」</h2>
+
+  <p>如果觉得出镜拍长视频门槛太高，李一舟在 2026 年 8 月底亮出了微信生态里另一块刚冒头的自然流红利：<strong>微信公众号贴图号（图片消息）</strong><sup class="fn"><a href="#n35" id="r35">35</a></sup>。</p>
+
+  <p>本质上，贴图号就是微信版的小红书图文轮播，用来承接「刷视频看累了、读长文太费劲」的中间三十秒到一分钟碎片时间。微信坐拥 13 亿月活、10 亿日活，每天背后是几十上百亿次浏览需求，而贴图形态尚未被广告主挤满，正处在自然流洼地阶段<sup class="fn"><a href="#n36" id="r36">36</a></sup>。他拿自营号《李一舟 3.0》实测，三四个月自然涨粉约 20 万，单篇爆款阅读跑到三五十万，而且长尾极强，发了一个半月依然在持续带量<sup class="fn"><a href="#n37" id="r37">37</a></sup>。更关键的商业优势有两条：第一，不用露脸，适合纯素人用 AI 搭流水线批量把关产出；第二，<strong>贴图合法承接微信私域和商业变现，不像小红书那样严卡导流</strong><sup class="fn"><a href="#n38" id="r38">38</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/05-六个入口逐条拆解.jpg" alt="微信公众号贴图号主页的六个流量与变现入口" loading="lazy">
+
+    <figcaption><em>课程课件</em>微信公众号贴图号主页的六个流量与变现入口</figcaption>
+
+  </figure>
+
+  <p>从上图的主页实拍能看到，一个公众号贴图号同时串联了六个入口：主页与视频号双向互导、私信触达、商品橱窗当天成交、直播预约（开播时切换公众号身份推流，优先推给深度阅读 5 分钟以上沉淀下来的公众号粉丝，成交价值往往高于纯视频号粉）、双列卡片信息流，以及挂在主页吃三个月到半年的长尾爆款<sup class="fn"><a href="#n39" id="r39">39</a></sup>。更重要的是，把你原来在视频号跑爆的口播改成贴图发公众号，吃到的是<strong>另一批不重叠的深度阅读人群</strong><sup class="fn"><a href="#n40" id="r40">40</a></sup>。</p>
+
+  <p>想把贴图号跑起来，重点抓三条实操节奏<sup class="fn"><a href="#n41" id="r41">41</a></sup>。</p>
+
+  <ul class="bl">
+
+    <li><strong>封面和标题决定一半生死</strong>：微信贴图是双列瀑布流分发，用户先看封面再决定点不点。像他跑到五六十万阅读的《马斯克警告日本正在消失，下一个是谁》，靠名人热点加悬念反问直接拉满点击率。</li>
+
+    <li><strong>日更贴图吃推荐，周更长文立专业</strong>：贴图保持每天 1 到 2 条吃双列推荐池，每条配 6 到 9 张高清竖卡加约 800 到 1000 字正文说明；每周再配 1 到 2 篇深度长文巩固专业人设。</li>
+
+    <li><strong>72 小时内跟进变体与数据回流</strong>：每条发出后在 24 小时和 72 小时看数据罗盘的阅读、赞、转发和收藏；一旦跑出爆款，72 小时内立刻按同一套标题和叙事结构出变体，把爆款基因写回选题库循环放大。</li>
+
+  </ul>
+
+</section>
+
+<section id="s6">
+
+  <h2 class="h">跟算法长期博弈的两条底线：热点驱动与形式更新</h2>
+
+  <p>聊完平台规则和红利入口，最后回到最底层的一句大实话。没有任何一条算法窍门能保鲜三年。李一舟在 2026 年 7 月和 11 月两节课里，把自己能反复做出爆款的底层逻辑压成了两条铁律<sup class="fn"><a href="#n42" id="r42">42</a></sup>。</p>
+
+  <p>第一条是<strong>热点驱动</strong>。站在平台算法负责人的角度，留住用户的第一利器从来不是孤芳自赏的高质量，而是大家此刻正在搜索和争论的新鲜热点。你的内容要想借上系统的顺风车，就得先搭上热点，再比同行给出一层更深、更有意思的拆解视角<sup class="fn"><a href="#n43" id="r43">43</a></sup>。</p>
+
+  <p>第二条是<strong>表现形式必须定期换壳</strong>。他回看自己当年抖音两三千粉起号时，靠六条手写白板短视频拿到全网几亿曝光，吃了一年半到两年的变现红利；可一旦全网博主都开始抄白板手写，这套壳子就被算法和观众看腻了，必须及时切换到新形态，无论是深夜口播、多图卡片流还是更强的视觉呈现<sup class="fn"><a href="#n44" id="r44">44</a></sup>。</p>
+
+  <p>给一个本周就能动手的最小实验。先别急着花钱投流，从你所在行业挑一个近七天讨论度最高的热点，按「前 3 秒抛出反常识问题＋3 到 5 分钟讲清一个判断」拍一条口播发视频号，再把同一份观点拆成 8 张竖屏图文卡片发微信公众号贴图。72 小时后去后台数据罗盘看两项核心指标：平均播放时长有没有站上 3 分钟，以及转发到聊天的比例高不高。跑出正反馈的那条，72 小时内立刻按同样结构出第二条，你就真正踩进了算法的节拍里。</p>
+
+</section>
+
+<section id="refs">
+
+  <h2 class="h">出处：引了哪 9 节课</h2>
+
+  <p>这套课里不同模块有重名的课号，比如「第一课」在两套体系里各有一节，前后加起来有十几组重名。所以下面按课程的唯一槽号排列，正文里的上标编号就对应到下面这张表和逐条注释。表里左边是槽号，下面一行小字就是这节课的日期，课名里的日期前缀省掉了，免得同一行出现两次。同一件事隔几个月他会给不同答案，不是笔误，每条注释都标了课程日期，看到两条说法打架时先看日期，靠后的那条是他后来的口径。</p>
+
+  <table class="tbl">
+
+    <thead><tr><th>槽号</th><th>完整课名</th></tr></thead>
+
+    <tbody>
+
+      <tr><td class="slot">003<span class="d">2026.11.21</span></td><td>第五十课：用 AI 做爆款， anthropic 上市，2027 前景分析</td></tr>
+
+      <tr><td class="slot">056<span class="d">2026.8.29</span></td><td>第十八课：流量密码：怎么用AI agent做贴图号</td></tr>
+
+      <tr><td class="slot">057<span class="d">2026.7.04</span></td><td>第十七课：怎么写爆款文案</td></tr>
+
+      <tr><td class="slot">061<span class="d">2026.2.28</span></td><td>第十三课：重新聊聊短视频怎么做</td></tr>
+
+      <tr><td class="slot">063<span class="d">2026.1.17</span></td><td>第十一课：26年视频号的一些趋势分析</td></tr>
+
+      <tr><td class="slot">064<span class="d">2025.11.22</span></td><td>第十课：关于2026年流量大盘的一些深度思考</td></tr>
+
+      <tr><td class="slot">088<span class="d">2025.8.16</span></td><td>第四课：腾讯官方讲师带你避开视频号的坑，拿到平稳的量</td></tr>
+
+      <tr><td class="slot">091<span class="d">2025.4.05</span></td><td>第一课：深度理解小红书：社区，分享和商业化</td></tr>
+
+      <tr><td class="slot">051<span class="d">2024.12.22</span></td><td>第三课：重要而富有挑战的成功之路</td></tr>
+
+    </tbody>
+
+  </table>
+
+  <h2 class="h" style="margin-top:34px">逐条注释</h2>
+
+  <p>每条前面的槽号对应上面那张表，后面的分钟数是在那一节回放里的位置，课件页数照屏幕上的标号。</p>
+
+  <ol class="notes">
+
+    <li id="n1">[051] 2024.12.22 · 第三课 30:04–38:46，课件 04 页（拆解「为什么抖音做得好的人做不好视频号」）。 <a href="#r1" class="back">↩</a></li>
+
+    <li id="n2">[051] 2024.12.22 · 第三课 30:04–33:05（淘宝天猫基本盘是电商，抖音本质是广告公司，收入大头来自游戏、短剧和虚拟品广告）。 <a href="#r2" class="back">↩</a></li>
+
+    <li id="n3">[051] 2024.12.22 · 第三课 33:27–33:52（抖音靠强算法维持约 43% 商业化抽佣底气）。 <a href="#r3" class="back">↩</a></li>
+
+    <li id="n4">[051] 2024.12.22 · 第三课 34:19–35:47（大型培训公司 299 元表单获客成本飙至 500 元、一万单退课率 90% 的行业实况）。 <a href="#r4" class="back">↩</a></li>
+
+    <li id="n5">[051] 2024.12.22 · 第三课 36:35–38:23（大样本均值回归下，平台算法精准算出投放成交、退货与二阶转化）。 <a href="#r5" class="back">↩</a></li>
+
+    <li id="n6">[064] 2025.11.22 · 第十课 0:51–1:46（抖音带货平均退货率超 50%，卖 100 万实收 30%–50%，投流费不退）。 <a href="#r6" class="back">↩</a></li>
+
+    <li id="n7">[061] 2026.2.28 · 第十三课 5:36–6:46（付费用户获客成本涨至近 100 元，本地生活与教培达 300–500 元）。 <a href="#r7" class="back">↩</a></li>
+
+    <li id="n8">[061] 2026.2.28 · 第十三课 3:55–5:36（半年不更抖音、不开抖音直播，专注视频号自然流与复购降本）。 <a href="#r8" class="back">↩</a></li>
+
+    <li id="n9">[064] 2025.11.22 · 第十课 2:04–3:15；[063] 2026.1.17 · 第十一课 30:00–30:15（视频号大量 60 后、70 后及下沉用户为「原生用户」）。 <a href="#r9" class="back">↩</a></li>
+
+    <li id="n10">[064] 2025.11.22 · 第十课 2:24–3:42（原生用户未养成高频仅退款与试穿退货习惯，退货率明显低于抖音）。 <a href="#r10" class="back">↩</a></li>
+
+    <li id="n11">[091] 2025.4.05 · 第一课 3:12、37:53，课件 10–11 页（2025 年 4 月对小红书的高度评价：种草＋搜索心智、差异化社区与高增长）。 <a href="#r11" class="back">↩</a></li>
+
+    <li id="n12">[064] 2025.11.22 · 第十课 4:03–5:38、7:02–8:36（小红书规则不规范、单押需半年到一年见效；视频号电商更吃供应链与产地溯源）。 <a href="#r12" class="back">↩</a></li>
+
+    <li id="n13">[063] 2026.1.17 · 第十一课 4:12–5:04（2026 年平台排序：视频号第一、小红书第二、抖音第三，私域承接决定优先级）。 <a href="#r13" class="back">↩</a></li>
+
+    <li id="n14">[063] 2026.1.17 · 第十一课 5:04–6:10（同预算投流视频号效果约为抖音两倍；小红书当年重点扶持偏女性向视频流）。 <a href="#r14" class="back">↩</a></li>
+
+    <li id="n15">[056] 2026.8.29 · 第十八课 17:29–18:31、25:57–26:26（2026 年 8 月底对小红书降温：隐性广告稀释信任、电商推流算法弱）。 <a href="#r15" class="back">↩</a></li>
+
+    <li id="n16">[056] 2026.8.29 · 第十八课 25:37–25:57（纯年轻人群最大公域是 B 站，但付费意愿偏低）。 <a href="#r16" class="back">↩</a></li>
+
+    <li id="n17">[057] 2026.7.04 · 第十七课 30:07–30:20（视频号看整体观看时长，50 秒视频完播 90% 也只有 45 秒没有意义）。 <a href="#r17" class="back">↩</a></li>
+
+    <li id="n18">[057] 2026.7.04 · 第十七课 70:53–71:20，课件 11 页（前 3 秒是硬门槛，平台真正奖励的是把人留下来的整体停留能力）。 <a href="#r18" class="back">↩</a></li>
+
+    <li id="n19">[057] 2026.7.04 · 第十七课 30:52–31:32，课件 11 页（从 2–3 分钟练到 3–5 分钟即可建立留人评级，7–15 分钟适合陪伴型观点号）。 <a href="#r19" class="back">↩</a></li>
+
+    <li id="n20">[064] 2025.11.22 · 第十课 38:11–38:43（公众号算法要求单号相对垂直，否则打不上标签推不出去）。 <a href="#r20" class="back">↩</a></li>
+
+    <li id="n21">[064] 2025.11.22 · 第十课 38:43–39:37（视频号新号切忌上来就垂直，先泛测出第一条爆款，再连垂三五条到十条，衰减后微调）。 <a href="#r21" class="back">↩</a></li>
+
+    <li id="n22">[064] 2025.11.22 · 第十课 39:37–41:51（9 分 10 秒健康口播实测数据：3 秒完播 79.97%、均播超 6 分钟、转发 14,547 次且 14,276 次进聊天）。 <a href="#r22" class="back">↩</a></li>
+
+    <li id="n23">[056] 2026.8.29 · 第十八课 18:31–19:25（限流针对的是 AI 批量低质内容，高质量人工把关的 AI 辅助图文不限流）。 <a href="#r23" class="back">↩</a></li>
+
+    <li id="n24">[061] 2026.2.28 · 第十三课 32:43（实测双号日更十条纯数字人视频，流量不错但商业转化率很低）。 <a href="#r24" class="back">↩</a></li>
+
+    <li id="n25">[051] 2024.12.22 · 第三课 40:20–41:29（抖音两小时到两天冲高即衰，视频号慢热、峰值常在一周后且长尾循环分发）。 <a href="#r25" class="back">↩</a></li>
+
+    <li id="n26">[051] 2024.12.22 · 第三课 41:29–41:57（置顶「买房还是租房」累计近亿播放，发布十个月后每天自然播放仍达 20 万到 80 多万）。 <a href="#r26" class="back">↩</a></li>
+
+    <li id="n27">[051] 2024.12.22 · 第三课 39:16–40:20（视频号公开点赞权重远高于私密点赞，靠圈层好友公开点赞撬动冷启动）。 <a href="#r27" class="back">↩</a></li>
+
+    <li id="n28">[063] 2026.1.17 · 第十一课 6:53–8:55（视频号不做正向扶持只做负向管理；新号前 10 条或首月有 15%–30% 倾斜，满期归零）。 <a href="#r28" class="back">↩</a></li>
+
+    <li id="n29">[088] 2025.8.16 · 第四课 51:44–54:35（300–500 初始推流池看互动反馈；直播与视频曲线突降需排查是否违规限流）。 <a href="#r29" class="back">↩</a></li>
+
+    <li id="n30">[088] 2025.8.16 · 第四课 20:17，课件 13 页（抖音秒级过品与高调谈富在视频号易触发减少推荐或禁止转发）。 <a href="#r30" class="back">↩</a></li>
+
+    <li id="n31">[088] 2025.8.16 · 第四课课件 11 页（2 个及以上关联账号做录播扰乱秩序，同 IP/网关/主体下所有账号全部封禁）。 <a href="#r31" class="back">↩</a></li>
+
+    <li id="n32">[063] 2026.1.17 · 第十一课 9:19–11:58（明知违规别申诉免二次打标；确信合规遭误审务必申诉）。 <a href="#r32" class="back">↩</a></li>
+
+    <li id="n33">[063] 2026.1.17 · 第十一课 22:43–23:57（微信生态版位盘点：头像小红点、朋友圈、视频号广场、看一看、搜一搜、小绿书）。 <a href="#r33" class="back">↩</a></li>
+
+    <li id="n34">[063] 2026.1.17 · 第十一课 13:56–14:48、25:26–30:41；[056] 2026.8.29 · 第十八课 21:56（鼓励 10 分钟以上优质中长内容、横屏内容及接地气表达）。 <a href="#r34" class="back">↩</a></li>
+
+    <li id="n35">[056] 2026.8.29 · 第十八课 19:45–21:56，课件 16 页（公众号贴图号定位为素人也能做的 AI 流量入口，微信明确狙击小红书图文）。 <a href="#r35" class="back">↩</a></li>
+
+    <li id="n36">[056] 2026.8.29 · 第十八课 22:19–23:25（微信 13 亿月活、10 亿日活支撑图文中间态需求，且尚未过度商业化）。 <a href="#r36" class="back">↩</a></li>
+
+    <li id="n37">[056] 2026.8.29 · 第十八课 15:50–17:06，课件 16 页（《李一舟 3.0》三四个月自然涨粉约 20 万，单篇马斯克爆款近 50 万播放且长尾持续带量）。 <a href="#r37" class="back">↩</a></li>
+
+    <li id="n38">[056] 2026.8.29 · 第十八课 17:06、21:07–21:30（无需露脸，且合法承接微信私域）。 <a href="#r38" class="back">↩</a></li>
+
+    <li id="n39">[056] 2026.8.29 · 第十八课 14:44–15:50、20:08–20:48，课件 05 页（主页六个入口逐条拆解及切公众号身份开播优先推给深度粉丝）。 <a href="#r39" class="back">↩</a></li>
+
+    <li id="n40">[056] 2026.8.29 · 第十八课 14:02–14:44（视频爆款转公众号贴图触达另一批不重叠人群，多视频号则存在高粉丝重叠）。 <a href="#r40" class="back">↩</a></li>
+
+    <li id="n41">[056] 2026.8.29 · 第十八课 23:25–25:07，课件 13 页（封面标题决定双列点击率、日更 1–2 条贴图＋周更 1–2 篇长文＋72 小时变体与数据回流）。 <a href="#r41" class="back">↩</a></li>
+
+    <li id="n42">[057] 2026.7.04 · 第十七课 9:33–9:59；[003] 2026.11.21 · 第五十课 37:37–38:02（爆款底层两条铁律：热点驱动加更深更有意思的解读）。 <a href="#r42" class="back">↩</a></li>
+
+    <li id="n43">[057] 2026.7.04 · 第十七课 9:49–9:59（平台留人第一抓手是对最新热点的及时深度解读）。 <a href="#r43" class="back">↩</a></li>
+
+    <li id="n44">[003] 2026.11.21 · 第五十课 43:29–44:16（白板手写当年六条爆款带来几亿曝光，被全网抄烂后必须及时更新表现形式）。 <a href="#r44" class="back">↩</a></li>
+
+  </ol>
+
+</section>
+
+<div class="note">
+  <h3>关于这份专题</h3>
+  <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
+  <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+</div>
+
+<footer>专题整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_topic05_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function scrollToEl(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
+  }
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('sup.fn a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      document.querySelectorAll('ol.notes li.hl').forEach(function(li){ li.classList.remove('hl'); });
+      t.classList.add('hl');
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('ol.notes a.back').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>

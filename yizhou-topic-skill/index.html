@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="自己造 Skill：模型是自来水、技能舟怎么挑、起步五件套、从零造与装前审查。">
+<title>自己造 Skill</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;font-size:1em;color:var(--ink);}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    color:var(--ochre);background:rgba(138,79,43,.06);
+    padding:.08em .32em;border-radius:2px;
+  }
+
+  sup.fn{font-size:.6em;vertical-align:.78em;line-height:0;}
+  sup.fn a{
+    color:var(--ochre-soft);text-decoration:none;padding:0 1.5px;
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+  }
+  sup.fn a:active{color:var(--ochre);}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    background:var(--paper-2);cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{height:100%;background:#b8a58d;border-radius:2px;}
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  table.tbl{
+    width:100%;border-collapse:collapse;margin:1.2em 0 0;
+    font-size:.84em;line-height:1.7;
+  }
+  table.tbl th{
+    text-align:left;color:var(--ochre);font-weight:600;
+    padding:8px 8px 10px 0;border-bottom:1px solid var(--rule);
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  table.tbl td{
+    padding:12px 8px 12px 0;border-bottom:1px dotted var(--rule);
+    vertical-align:top;color:var(--ink-2);
+  }
+  table.tbl td.slot{
+    font-family:ui-monospace,Menlo,monospace;color:var(--ochre);
+    white-space:nowrap;font-size:1.02em;line-height:1.5;
+  }
+  table.tbl td.slot .d{
+    display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    font-size:.86em;color:var(--ochre);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  ol.notes{
+    margin:1em 0 0;padding:0 0 0 1.6em;list-style:decimal;
+  }
+  ol.notes li{
+    font-size:.84em;color:var(--ink-2);line-height:1.8;
+    padding:6px 0;border-bottom:1px dotted var(--rule);
+    scroll-margin-top:24px;
+  }
+  ol.notes li::marker{color:var(--ochre);font-variant-numeric:tabular-nums;}
+  ol.notes li.hl{background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2);}
+  ol.notes li code{font-size:.94em;}
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  ul.bl{margin:1.15em 0 0;padding:0 0 0 1.15em;list-style:none;}
+  ul.bl li{position:relative;margin:0 0 .9em;}
+  ul.bl li:last-child{margin-bottom:0;}
+  ul.bl li::before{
+    content:"";position:absolute;left:-.85em;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--ochre-soft);
+  }
+  /* 出处表只两列：槽号列固定窄宽，把宽度全留给课名 */
+  table.tbl td.slot{width:5.4em;padding-right:14px;}
+  table.tbl th:first-child{width:5.4em;padding-right:14px;}
+  table.tbl td:last-child{font-size:.97em;}
+  /* 标题前的短横线拉开一点距离，别和首字抢位置 */
+  h2.h::before{margin-right:15px;width:18px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 专题 04</p>
+  <h1>自己造 Skill</h1>
+  <div class="meta">
+    <span>取材：10 节直播回放，最早 2026.3.28，最近 2026.11.28</span>
+    <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>如果说知识库解决的是「AI 认不认识你」，那 Skill（技能包）解决的就是「AI 懂不懂怎么替你把活干漂亮」。从 2026 年 3 月到 11 月，李一舟在课里把 Skill 讲了整整三十多节，从最早藏着不肯发网上，到后来建起「技能舟」放出 73 个核心技能，再到后来发现大家装太多反倒把积分烧光、专门教大家给技能做每周瘦身。这一篇把 Skill 的底层原理、新手起步先装哪五个、怎么反向从零造自己的技能、怎么立规则边界以及怎么避免越装越卡，按实操顺序串成一篇。文中右上角的数字是出处编号，对应的课程日期和回看分钟数统一收在文末。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">模型是自来水，Skill 才是你的做事手艺</a></li>
+    <li><a href="#s2">先拿现成的跑起来，新手最先用这五个</a></li>
+    <li><a href="#s3">从零造自己的 Skill：先跑通一次，再倒推打包</a></li>
+    <li><a href="#s4">决定成败的细节：立「写作合同」与禁用清单</a></li>
+    <li><a href="#s5">装完不调用、积分烧得快？学会触发微调与每周瘦身</a></li>
+    <li><a href="#s6">让技能越用越顺手，以及安装外部包的安全底线</a></li>
+    <li><a href="#refs">出处：引了哪 10 节课</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+
+  <h2 class="h">模型是自来水，Skill 才是你的做事手艺</h2>
+
+  <p>很多人刚接触代理工具时，总爱纠结换哪个大模型最聪明，甚至想在本地折腾开源模型省接口费。李一舟在 2026 年 3 月底讲 OpenClaw 深度应用时，把这件事挑得很明白。大模型是公用的自来水，你没必要自己挖井造水，直接接市面上最好的水来用就行；真正决定你和别人拉开差距的，是你本地沉淀下来的 Skill 技能、连接器和知识库<sup class="fn"><a href="#n1" id="r1">1</a></sup>。</p>
+
+  <p>用日常经验来理解，Skill 就像人学会开车。你第一次摸方向盘要记离合、刹车、后视镜，一旦学会了，以后每次看到前面有车，身体会自动调出开车的动作，不需要每次上车重学一遍<sup class="fn"><a href="#n2" id="r2">2</a></sup>。对 AI 代理来说，Skill 也是同理。把你反复叮嘱过的步骤、格式要求、审美偏好和避坑规矩写成标准文件，AI 听到类似任务就会自己挑出对应的技能去干活，不用你每次重敲几百字提示词<sup class="fn"><a href="#n3" id="r3">3</a></sup>。</p>
+
+  <p>拆开来看，Skill 并不是什么高深软件。在 Claude、Codex 或 WorkBuddy 里，一个 Skill 本质上就是一个文件夹，核心是一份名为 <code>SKILL.md</code> 的纯文本说明书，文件头标清楚技能名称和适用场景描述，复杂一点的再附带参考规范和辅助脚本，打包成 <code>.zip</code> 或 <code>.skill</code> 就能直接导入使用<sup class="fn"><a href="#n4" id="r4">4</a></sup>。</p>
+
+  <p>如果你像李一舟一样，电脑上同时装了 WorkBuddy、Claude Code、Codex 和 OpenClaw 几个工具，他给过一条很省心的<strong>统一管理法</strong>。千万别在每个软件的默认目录里各拷一份技能包，否则改一次要同步四五处，很快就会乱套。正确做法是在本机只留一个总技能文件夹，让其他所有 AI 工具通过目录映射指向同一个位置。这样你在任意工具里新建或改完一个 Skill，其余客户端立刻同步生效<sup class="fn"><a href="#n5" id="r5">5</a></sup>。</p>
+
+</section>
+
+<section id="s2">
+
+  <h2 class="h">先拿现成的跑起来，新手最先用这五个</h2>
+
+  <p>明白原理后，新手最容易犯的错是一上来就从头自己写。李一舟对这件事的态度在半年里其实有过一次明显转向。2026 年 3 月底，他还在课上说自己花大精力磨出来的整套 Skill 不敢发到网上，一发出去很快就会被倒卖成 9 块 9，只打算在线下课带学员从零搭<sup class="fn"><a href="#n6" id="r6">6</a></sup>。到了 5 月初，他直接搭起了学员专属网站「技能舟」（<code>skills.yizhou.chat</code>），最早放上去 26 个分八大类的技能，8 月涨到 66 个，到 2026 年 11 月底已经更新到 73 个他自己每天在用的核心技能<sup class="fn"><a href="#n7" id="r7">7</a></sup>。需要留意授权边界，技能包内的 <code>license.md</code> 明确写着知识产权归李一舟所有，仅授权正式学员免费使用和个人修改，禁止商用，也严禁转发给非学员<sup class="fn"><a href="#n8" id="r8">8</a></sup>。</p>
+
+  <p>除了课程专属的技能舟，平时还有两条拿现成技能的捷径。第一条是直接用腾讯 WorkBuddy 和 CodeBuddy 自带的专家与技能市场，从微信读书助手、企查查到钉钉飞书套件和数据分析工具全预置好了，点加号就能装<sup class="fn"><a href="#n9" id="r9">9</a></sup>。第二条是看到同行公开分享的高质量技能页面（比如他在课上举例的卡兹克 <code>AIHot</code> 写作与分析技能页），直接把网址丢给 AI 说一句「帮我安装这个技能」，让代理自己拉取配置<sup class="fn"><a href="#n10" id="r10">10</a></sup>。装技能舟的整包也同样省事，直接把 <code>skills.yizhou.chat</code> 网址发给 WorkBuddy，让它自动下载压缩包、解压、做完安全审查和重名检测并装进本地目录就行<sup class="fn"><a href="#n11" id="r11">11</a></sup>。</p>
+
+  <p>拿到几十上百个现成技能，千万别一股脑全启用。他在 2026 年 5 月的课上专门给新手画过一份<strong>起步五件套</strong>，按先后顺序先用通这五个，其余等真遇到场景再开<sup class="fn"><a href="#n12" id="r12">12</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/10-技能舟最先用这五个.jpg" alt="技能舟六大类清单与新手最先用的五个 Skill" loading="lazy">
+
+    <figcaption><em>课程课件</em>技能舟六大类清单与新手最先用的五个 Skill</figcaption>
+
+  </figure>
+
+  <p>这份起步清单的逻辑很务实。先用 <code>knowledge-palace</code>（知识宫殿）把自己的个人资料和判断底盘理顺，再用 <code>coding-agent</code> 让 AI 具备写脚本和修工具的基础能力，接着上 <code>advanced-xhs-visual-design</code>（高级图文设计）跑通内容视觉产出，最后接 <code>wechat-mp-auto</code> 和 <code>video-account-analysis</code> 处理公众号发布与视频号对标分析。他还附了一条替换规则，如果你近期主攻文章改稿而不是拍视频，就把最后一个换成 <code>content-rewrite</code> 或 <code>ai-polish</code>。</p>
+
+</section>
+
+<section id="s3">
+
+  <h2 class="h">从零造自己的 Skill：先跑通一次，再倒推打包</h2>
+
+  <p>现成技能解决通用需求，但真正帮你赚到钱、省下大块时间的，往往是贴合你自家业务的专属技能。李一舟在 2026 年 5 月和 8 月两节实操课里，完整演示过怎么零代码造出一个新 Skill，核心心法只有八个字：<strong>反向找需求，跑通再打包</strong>。</p>
+
+  <p>他在课上拿自己的「高级图文设计」技能举例<sup class="fn"><a href="#n13" id="r13">13</a></sup>。这个技能并不是坐在书桌前拍脑袋设计出来的。起初他在刷小红书和公众号时，看到别人做的九宫格信息卡片非常抓眼，顺手把那七八张图全截屏保存下来，批量扔给 Claude Code，让它把这组图的配色、字体层级、留白比例和版式节奏全部提炼出来。接着拿一篇自己写好的长文让 AI 按这套视觉规格试着渲染，来回调出满意的成品，最后对着对话框说一句「把刚才这套做法和规则封装成一个 Skill」，一个可以天天复用、自动配图的专属技能就成了<sup class="fn"><a href="#n14" id="r14">14</a></sup>。</p>
+
+  <p>打开这份成品技能的 <code>SKILL.md</code>，能看出好技能和随手写的提示词差别在哪。里面把每张图的职责卡得死死的，第一张封面专管停留率，第二三张讲核心变化，第四到六张摆证据数据和时间线，第七八张给战略判断，最后一张一句话收束促收藏转发，同时定死一条铁律：<strong>每张画面只承载一个主要判断，绝不把整段文章直接搬进图里</strong>，连生图提示词要覆盖的镜头、光线、材质、负面约束九项要素都写得清清楚楚<sup class="fn"><a href="#n15" id="r15">15</a></sup>。</p>
+
+  <p>如果我们要造的是更复杂的端到端工作流技能（比如 2026 年 8 月他在课上现场打包的「选题、写文、排版到网页部署」全链路技能），还要加上三道关键工序<sup class="fn"><a href="#n16" id="r16">16</a></sup>。</p>
+
+  <p><strong>第一，动手前先开计划模式（Plan Mode）。</strong> 别一开口就让 AI 闷头写文件。先把你的要求口述清楚，让 AI 先列出不确定的边界来反问你，比如这个新技能是要独立运行还是依赖你已有的视觉工具包、产物做成单页长滚动还是多页路由、使用者如果没有自己的域名和服务器怎么一键输出本地网页或公网预览链接。把这些问题一问一答敲定，再允许它动工<sup class="fn"><a href="#n17" id="r17">17</a></sup>。</p>
+
+  <p><strong>第二，把你以前踩过的坑和返工记录塞进参考文件。</strong> 很多时候，Skill 最值钱的部分不在正经步骤，而在「别人容易在哪摔跟头」。李一舟现场特别叮嘱 AI，去翻看他之前做那几个网页时的报错和返工记录，把所有通用型的踩坑点提炼成技能包里的 <code>references</code> 参考文档。这样以后不管是自己复跑还是交到同事手里，都能直接绕开老坑<sup class="fn"><a href="#n18" id="r18">18</a></sup>。</p>
+
+  <p><strong>第三，先跑真实任务做验收，再正式归档。</strong> 技能写完后，马上拿一个当下真实要做的选题或项目跑一遍全流程，把每一步卡壳或跑偏的地方修顺，验收通过才算完工<sup class="fn"><a href="#n19" id="r19">19</a></sup>。</p>
+
+</section>
+
+<section id="s4">
+
+  <h2 class="h">决定成败的细节：立「写作合同」与禁用清单</h2>
+
+  <p>不少同学按上面的办法做出了自己的文案或报告 Skill，跑两次却发现产出还是满嘴 AI 味，甚至动不动踩平台红线。李一舟在 2026 年 7 月和 9 月的创作课里点破了症结。你只告诉了 AI「该做什么」，却没把<strong>写作合同</strong>和<strong>禁用表达</strong>写进边界里<sup class="fn"><a href="#n20" id="r20">20</a></sup>。</p>
+
+  <p>按他的拆解，一份能直接交付高水平稿件的创作类 Skill，至少要把四块规矩落到文字里<sup class="fn"><a href="#n21" id="r21">21</a></sup>。</p>
+
+  <ul class="bl">
+
+    <li><strong>个人经历与立场</strong>：把你真正做过的业务、踩过的坑和对行业的核心判断写进去，让 AI 知道哪些话像你说的、哪些观点绝对不会从你嘴里说出来。</li>
+
+    <li><strong>口吻与密度</strong>：明确要求按口述讲故事的节奏写，同时定死底线，不能为了追求「有人味」去牺牲信息密度，必须有具体数据和近三个月的新案例。</li>
+
+    <li><strong>字数与虚构边界</strong>：提前签好合同，这篇稿子是写 2000 字还是 5000 字，允不允许合理推演，绝不允许凭空编造数据和案例，出稿前必须核查每条事实的新闻来源。</li>
+
+    <li><strong>禁用表达清单</strong>：这一条最管用。直接画框禁止 AI 常用的毛病，比如禁止写无用的排比句、禁止同一层意思换句话反复车轱辘说。</li>
+
+  </ul>
+
+  <p>如果是对接具体内容平台，还得把<strong>平台硬约束和合规红线</strong>一起钉死在技能文档里。他在 2026 年 5 月演示公众号自动贴图流时，就因为旧稿只顾写金句导致单张信息太薄，干脆把微信贴图的三条硬限制写进了长期规则：单次贴图最多 20 张、标题不超过 20 字、正文说明不超过 1000 字<sup class="fn"><a href="#n22" id="r22">22</a></sup>。做金融或名人商业拆解类选题时，他也在规则里提前划死红线，所有案例必须立刻拐回「思维方式和认知框架」，严禁出现「建议买入」「标的」「收益率」这类投资指令，生图提示词默认锁死负面约束，不出现钞票、货币、政治人物和旗帜，省得做到最后被平台限流或封号<sup class="fn"><a href="#n23" id="r23">23</a></sup>。</p>
+
+</section>
+
+<section id="s5">
+
+  <h2 class="h">装完不调用、积分烧得快？学会触发微调与每周瘦身</h2>
+
+  <p>Skill 用上一两个月后，几乎所有人都会撞上两堵墙，这也是李一舟前后口径收紧最明显的地方。2026 年 7 月中旬，他还在屏幕里展示自己 CodeBuddy 装了 323 个技能，号召大家花半小时把常用的全拉进来；可同一节课刚过几分钟，他就话锋一转提醒，技能装得太多，客户端运行会明显变慢<sup class="fn"><a href="#n24" id="r24">24</a></sup>。到了 2026 年 10 月底，大量学员反馈两件事：一是装了一整包技能，干活时 WorkBuddy 却根本不主动调用；二是刚买的高级版套餐，一万五千积分不到两周就烧光了<sup class="fn"><a href="#n25" id="r25">25</a></sup>。</p>
+
+  <p>这两件事背后是同一个病根，<strong>技能装得太杂、单个技能写得太肥</strong>。他给出了两条非常具体的治法。</p>
+
+  <p>第一条是<strong>砍掉冗余，给核心技能设优先触发</strong>。隔一段时间直接问 AI，让它统计你最近真正高频用到的 10 到 20 个技能，其余长期吃灰、功能重复的统统取消或删除<sup class="fn"><a href="#n26" id="r26">26</a></sup>。剩下的核心技能，别指望扔进目录里就万事大吉，要在项目说明里明确交代 AI：遇到哪一类任务时，必须优先调用哪几个指定 Skill，再反问 AI 一遍「你在什么情况下会触发它们」，确认它真正理解了再开工<sup class="fn"><a href="#n27" id="r27">27</a></sup>。</p>
+
+  <p>第二条是<strong>每周跑一次自动巡检瘦身</strong>。他自己在 Codex 和 WorkBuddy 里配了一个叫「Skill 周实测」的定时任务，每周自动扫描一遍本地所有技能包，检查有没有失效的路径链接、有没有该归档的旧技能，并自动做轻量蒸馏瘦身<sup class="fn"><a href="#n28" id="r28">28</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/06-Codex改一舟PPT技能-1589行压到449行.jpg" alt="Codex 实操瘦身：将 PPT Skill 从 1589 行压到 449 行" loading="lazy">
+
+    <figcaption><em>课程课件</em>Codex 实操瘦身：将 PPT Skill 从 1589 行压到 449 行</figcaption>
+
+  </figure>
+
+  <p>上图是他现场演示给「一舟 PPT 技能」减负的真实回执。原本 <code>SKILL.md</code> 一路膨胀到了 1,589 行，每次做 PPT 都要把这上千行文字一股脑塞进模型上下文，又慢又费钱。跑完一轮瘦身后，主文件直接压到了 <strong>449 行</strong>，把安全边距规范、AI 封面生图细则这类只有特定环节才用得到的细目，拆成独立参考文件按需加载，同时把最关键的四步门禁（选模板 → 3 页试拼 → 视觉质检 → 确认后再导出 PDF）完整保留下来。主文件减重七成，质量没掉，算力缓存命中率反而顺势拉到 93% 以上，同等任务消耗的积分能压低到原来的十分之一左右<sup class="fn"><a href="#n29" id="r29">29</a></sup>。</p>
+
+</section>
+
+<section id="s6">
+
+  <h2 class="h">让技能越用越顺手，以及安装外部包的安全底线</h2>
+
+  <p>写到这里，关于 Skill 的最后一公里其实非常简单：<strong>把它当成活文档，在日常干活里随口迭代</strong>。</p>
+
+  <p>你完全不需要每次打开代码编辑器去手改 <code>SKILL.md</code>。每次用某个技能干完一轮活，只要你在过程里纠正过 AI 两次，临结束前顺嘴补一句「把刚才改顺的标准和避坑点，直接写回这个 Skill 文件里」，它就会自己把新规矩补进去，下一次干活自然少犯同样的错<sup class="fn"><a href="#n30" id="r30">30</a></sup>。</p>
+
+  <p>另外补充一条用外部技能包时的安全底线。现在网上流传的开源 Skill 越来越多，很多技能包里自带 Python 或 Shell 脚本，一旦盲目信任运行，存在误删文件或泄露本机敏感信息的风险。养成两个习惯就稳当得多：一是从官方市场或信得过的来源获取；二是在解压安装新包前，像李一舟在 2026 年 9 月实操演示的那样，先让代理跑一遍<strong>安全审查和重名检测</strong>，确认没有异常外联或高危删除命令，再正式启用<sup class="fn"><a href="#n31" id="r31">31</a></sup>。</p>
+
+  <p>最后留一个今天就能落地的最小动作。别去一次装七十个技能，先挑一件你每周至少重复做两次、而且每次都要跟 AI 反复磨半天的话术活（写周报、拆竞品、改公众号稿都行）。打开 WorkBuddy，先像平时一样亲手带它改出两份你最满意的成品，然后直接对它说一句：「把我刚才提的所有修改要求、口吻偏好和绝对不能犯的忌讳，整理成一份精简的 <code>SKILL.md</code>，放到我的本地技能目录里。」你人生第一个真正好用的专属 Skill，就从这两份成品里长出来了。</p>
+
+</section>
+
+<section id="refs">
+
+  <h2 class="h">出处：引了哪 10 节课</h2>
+
+  <p>这套课里不同模块有重名的课号，比如「第一课」在两套体系里各有一节，前后加起来有十几组重名。所以下面按课程的唯一槽号排列，正文里的上标编号就对应到下面这张表和逐条注释。表里左边是槽号，下面一行小字就是这节课的日期，课名里的日期前缀省掉了，免得同一行出现两次。同一件事隔几个月他会给不同答案，不是笔误，每条注释都标了课程日期，看到两条说法打架时先看日期，靠后的那条是他后来的口径。</p>
+
+  <table class="tbl">
+
+    <thead><tr><th>槽号</th><th>完整课名</th></tr></thead>
+
+    <tbody>
+
+      <tr><td class="slot">102<span class="d">2026.11.28</span></td><td>第五十一课：personal agent 个人助理（上）：设置，分工，任务</td></tr>
+
+      <tr><td class="slot">006<span class="d">2026.10.31</span></td><td>第四十七课：怎么系统的做知识库和实操经验</td></tr>
+
+      <tr><td class="slot">011<span class="d">2026.9.19</span></td><td>第四十三课：用ai agent写文案和进行创作的流程方法</td></tr>
+
+      <tr><td class="slot">014<span class="d">2026.8.22</span></td><td>第四十课：AI Agent 的新趋势：Harness 与 Loop（一）</td></tr>
+
+      <tr><td class="slot">020<span class="d">2026.7.11</span></td><td>第三十四课：关键一战：腾讯，阿里和国外ai核心工具横评和实操（1）</td></tr>
+
+      <tr><td class="slot">057<span class="d">2026.7.04</span></td><td>第十七课：怎么写爆款文案</td></tr>
+
+      <tr><td class="slot">059<span class="d">2026.5.23</span></td><td>第十五课：AI时代做内容流量的一些核心方法（上）</td></tr>
+
+      <tr><td class="slot">024<span class="d">2026.5.02</span></td><td>第三十课：如何搭建新的skill来解决高价值工作</td></tr>
+
+      <tr><td class="slot">084<span class="d">2026.4.04</span></td><td>第八课：聊几个2026年AI之外的趋势和变化（上）</td></tr>
+
+      <tr><td class="slot">027<span class="d">2026.3.28</span></td><td>第二十七课：openclaw的深度应用（三）：技能skill、记忆memory和一些问题解决思路</td></tr>
+
+    </tbody>
+
+  </table>
+
+  <h2 class="h" style="margin-top:34px">逐条注释</h2>
+
+  <p>每条前面的槽号对应上面那张表，后面的分钟数是在那一节回放里的位置，课件页数照屏幕上的标号。</p>
+
+  <ol class="notes">
+
+    <li id="n1">[027] 2026.3.28 · 第二十七课 47:34–48:28（大模型是公用自来水，真正核心资产是本地 Skill、MCP 连接器与知识库框架）。 <a href="#r1" class="back">↩</a></li>
+
+    <li id="n2">[027] 2026.3.28 · 第二十七课 42:46–43:09（拿学开车类比 Skill：学会之后遇到对应场景由 AI 自动判断调用）。 <a href="#r2" class="back">↩</a></li>
+
+    <li id="n3">[011] 2026.9.19 · 第四十三课 85:42–86:22；[006] 2026.10.31 · 第四十七课 78:08–78:41（用自然语言提到对应场景时，代理自动读取本地 Skill 目录并调用）。 <a href="#r3" class="back">↩</a></li>
+
+    <li id="n4">[024] 2026.5.02 · 第三十课课件 11 页（Claude 上传 Skill 格式要求：支持 <code>.skill</code>/<code>.zip</code>/<code>.md</code>，<code>.md</code> 需在 YAML 头标明 name 与 description，压缩包内必须包含 <code>SKILL.md</code>）。 <a href="#r4" class="back">↩</a></li>
+
+    <li id="n5">[024] 2026.5.02 · 第三十课 5:36–7:44（单一技能总目录加多客户端映射，让 Claude Code、Codex、OpenClaw 等共用同一套 Skill，改一处全部同步）。 <a href="#r5" class="back">↩</a></li>
+
+    <li id="n6">[027] 2026.3.28 · 第二十七课 62:03–62:25、83:16–83:35（2026 年 3 月底口径：不敢在网上发整套完整 Skill，怕很快被卖成 9 块 9，只打算线下课从零带搭）。 <a href="#r6" class="back">↩</a></li>
+
+    <li id="n7">[024] 2026.5.02 · 第三十课课件 09 页（技能舟 <code>skills.yizhou.chat</code> 初版 26 个 Skill 分 8 类）；[014] 2026.8.22 · 第四十课 79:52–80:05（增至 65–66 个）；[102] 2026.11.28 · 第五十一课 31:38–32:07、96:41–96:59（最新已更新至 73 个核心技能）。 <a href="#r7" class="back">↩</a></li>
+
+    <li id="n8">[084] 2026.4.04 · 第八课课件 10 页（<code>~/yizhou-skills/license.md</code> 授权条款：知识产权归李一舟，授权正式学员免费使用和修改，禁商用、严禁转发给非学员）。 <a href="#r8" class="back">↩</a></li>
+
+    <li id="n9">[020] 2026.7.11 · 第三十四课 5:15–5:32、21:10–21:54，课件 02、08 页（腾讯 WorkBuddy 专家市场与 CodeBuddy 技能市场预置常用技能，点加号即可安装）。 <a href="#r9" class="back">↩</a></li>
+
+    <li id="n10">[057] 2026.7.04 · 第十七课 36:39–37:03（直接复制同行公开的 Skill 页面链接丢给 AI 安装，以卡兹克 <code>AIHot</code> 写作分析技能为例）。 <a href="#r10" class="back">↩</a></li>
+
+    <li id="n11">[011] 2026.9.19 · 第四十三课 52:30–52:53、91:21–91:43（把 <code>skills.yizhou.chat</code> 网址直接发给 WorkBuddy，自动下载解压、安全审查、重名检测并导入）。 <a href="#r11" class="back">↩</a></li>
+
+    <li id="n12">[059] 2026.5.23 · 第十五课课件 10 页（技能舟六大类清单与新手起步最先用的 5 个 Skill 及改稿替换规则）。 <a href="#r12" class="back">↩</a></li>
+
+    <li id="n13">[024] 2026.5.02 · 第三十课 8:37–11:53（刷到优质小红书图文 → 批量截屏让 Claude Code 提取视觉规则 → 试跑满意后反向封装成「高级图文设计」Skill）。 <a href="#r13" class="back">↩</a></li>
+
+    <li id="n14">[024] 2026.5.02 · 第三十课 11:02–11:53（反向找需求再打包成 Skill 的完整口述过程）。 <a href="#r14" class="back">↩</a></li>
+
+    <li id="n15">[024] 2026.5.02 · 第三十课课件 07 页（<code>高级图文设计</code> 的 <code>SKILL.md</code> 写卡规则：8–9 张卡职责分工、每张只承载一个主要判断、生图 prompt 九项必填约束）。 <a href="#r15" class="back">↩</a></li>
+
+    <li id="n16">[014] 2026.8.22 · 第四十课 70:23–80:05（现场从零口述需求、打包一个可独立部署网页的新 Skill 并并入技能舟）。 <a href="#r16" class="back">↩</a></li>
+
+    <li id="n17">[014] 2026.8.22 · 第四十课 72:12–72:50、76:42–77:34（先开计划模式，逐条对齐独立运行边界、网页形态和无域名时的本地/内生预览兜底方案）。 <a href="#r17" class="back">↩</a></li>
+
+    <li id="n18">[014] 2026.8.22 · 第四十课 70:27–71:16、79:10–79:39（要求 AI 回查过往项目报错与返工记录，沉淀进技能包的 <code>references</code> 参考文档帮后来者避坑）。 <a href="#r18" class="back">↩</a></li>
+
+    <li id="n19">[014] 2026.8.22 · 第四十课 79:33–80:05（强调必须做真实测试验证再发布上架）。 <a href="#r19" class="back">↩</a></li>
+
+    <li id="n20">[011] 2026.9.19 · 第四十三课 52:53–53:19（第三步立「写作合同」，把字数、虚构边界、讲故事与对比规则明确写进 Markdown 技能文档）。 <a href="#r20" class="back">↩</a></li>
+
+    <li id="n21">[057] 2026.7.04 · 第十七课 18:58–19:49、64:15–65:01（写作 Skill 四要素：个人经历与判断、口述口吻、拆解框架、禁用表达清单，以及出稿前核查新闻出处）。 <a href="#r21" class="back">↩</a></li>
+
+    <li id="n22">[059] 2026.5.23 · 第十五课课件 04 页（将微信贴图三条硬约束写进长期规则：最多 20 张、标题不超过 20 字、正文不超过 1000 字）。 <a href="#r22" class="back">↩</a></li>
+
+    <li id="n23">[059] 2026.5.23 · 第十五课课件 07、12 页（金融与名人题材拐回认知框架不给投资指令；生图负面约束写死不出现钞票、货币、政治人物与旗帜）。 <a href="#r23" class="back">↩</a></li>
+
+    <li id="n24">[020] 2026.7.11 · 第三十四课 21:54、24:41–24:57，课件 08 页（一方面展示 CodeBuddy 已安装 323 个，几分钟后即提醒装太多会拖慢运行、应只留最常用的 10–20 个）。 <a href="#r24" class="back">↩</a></li>
+
+    <li id="n25">[006] 2026.10.31 · 第四十七课 40:56–41:38、44:09–44:37（学员装包后不自动调用且 15,000 积分两周烧光的根因剖析）。 <a href="#r25" class="back">↩</a></li>
+
+    <li id="n26">[020] 2026.7.11 · 第三十四课 24:41–24:57（让 AI 统计最常用的 10–20 个技能保留，其余删掉或归档）。 <a href="#r26" class="back">↩</a></li>
+
+    <li id="n27">[006] 2026.10.31 · 第四十七课 44:09–44:37（在项目说明里明确指定优先调用的 Skill，并反问 AI 确认触发条件）。 <a href="#r27" class="back">↩</a></li>
+
+    <li id="n28">[020] 2026.7.11 · 第三十四课 24:57–25:37（在 Codex / WorkBuddy 里配置「Skill 周实测」定时任务，每周自动检查死链、归档与轻量蒸馏瘦身）。 <a href="#r28" class="back">↩</a></li>
+
+    <li id="n29">[020] 2026.7.11 · 第三十四课课件 06 页（Codex 实操将一舟 PPT Skill 从 1589 行压到 449 行，细则拆分按需加载并保留四步质量门禁）；[006] 2026.10.31 · 第四十七课 43:46–44:09（算力缓存命中率超 93%–95% 后，同等消耗成本可压低至原先的 5%–10%）。 <a href="#r29" class="back">↩</a></li>
+
+    <li id="n30">[006] 2026.10.31 · 第四十七课 61:07–61:39（日常干活改顺的步骤直接用自然语言让 AI 写回 Skill 文件，实现自迭代）。 <a href="#r30" class="back">↩</a></li>
+
+    <li id="n31">[011] 2026.9.19 · 第四十三课 91:43–92:02（演示安装技能包前由代理自动执行安全审查与重名检测）。 <a href="#r31" class="back">↩</a></li>
+
+  </ol>
+
+</section>
+
+<div class="note">
+  <h3>关于这份专题</h3>
+  <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
+  <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+</div>
+
+<footer>专题整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_topic04_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function scrollToEl(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
+  }
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('sup.fn a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      document.querySelectorAll('ol.notes li.hl').forEach(function(li){ li.classList.remove('hl'); });
+      t.classList.add('hl');
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('ol.notes a.back').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>

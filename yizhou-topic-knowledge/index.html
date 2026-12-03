@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="知识库怎么搭：他自己走的四次转向、桌面「知识宫殿」骨架、每晚对打循环与省钱选型。">
+<title>知识库怎么搭</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;font-size:1em;color:var(--ink);}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    color:var(--ochre);background:rgba(138,79,43,.06);
+    padding:.08em .32em;border-radius:2px;
+  }
+
+  sup.fn{font-size:.6em;vertical-align:.78em;line-height:0;}
+  sup.fn a{
+    color:var(--ochre-soft);text-decoration:none;padding:0 1.5px;
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+  }
+  sup.fn a:active{color:var(--ochre);}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    background:var(--paper-2);cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{height:100%;background:#b8a58d;border-radius:2px;}
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  table.tbl{
+    width:100%;border-collapse:collapse;margin:1.2em 0 0;
+    font-size:.84em;line-height:1.7;
+  }
+  table.tbl th{
+    text-align:left;color:var(--ochre);font-weight:600;
+    padding:8px 8px 10px 0;border-bottom:1px solid var(--rule);
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  table.tbl td{
+    padding:12px 8px 12px 0;border-bottom:1px dotted var(--rule);
+    vertical-align:top;color:var(--ink-2);
+  }
+  table.tbl td.slot{
+    font-family:ui-monospace,Menlo,monospace;color:var(--ochre);
+    white-space:nowrap;font-size:1.02em;line-height:1.5;
+  }
+  table.tbl td.slot .d{
+    display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    font-size:.86em;color:var(--ochre);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  ol.notes{
+    margin:1em 0 0;padding:0 0 0 1.6em;list-style:decimal;
+  }
+  ol.notes li{
+    font-size:.84em;color:var(--ink-2);line-height:1.8;
+    padding:6px 0;border-bottom:1px dotted var(--rule);
+    scroll-margin-top:24px;
+  }
+  ol.notes li::marker{color:var(--ochre);font-variant-numeric:tabular-nums;}
+  ol.notes li.hl{background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2);}
+  ol.notes li code{font-size:.94em;}
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  ul.bl{margin:1.15em 0 0;padding:0 0 0 1.15em;list-style:none;}
+  ul.bl li{position:relative;margin:0 0 .9em;}
+  ul.bl li:last-child{margin-bottom:0;}
+  ul.bl li::before{
+    content:"";position:absolute;left:-.85em;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--ochre-soft);
+  }
+  /* 出处表只两列：槽号列固定窄宽，把宽度全留给课名 */
+  table.tbl td.slot{width:5.4em;padding-right:14px;}
+  table.tbl th:first-child{width:5.4em;padding-right:14px;}
+  table.tbl td:last-child{font-size:.97em;}
+  /* 标题前的短横线拉开一点距离，别和首字抢位置 */
+  h2.h::before{margin-right:15px;width:18px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 专题 03</p>
+  <h1>知识库怎么搭</h1>
+  <div class="meta">
+    <span>取材：10 节直播回放，最早 2025.1.31，最近 2026.11.07</span>
+    <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>从 2025 年 1 月到 2026 年 11 月，李一舟在课里讲过几十次知识库。把近两年的原话按时间排开，会发现他自己走完了一整条大弯路，前期还在横评七款软件、教大家往云端工具里囤文章，到 2026 年 10 月底却直接推翻了旧做法，把主库收回到电脑桌面的普通文件夹里。这一篇把他的观念反转、工具选型的四次变化、桌面「知识宫殿」的完整骨架、日常语料采集与每晚对打循环接成一条线，照着就能搭起一套不绑死软件的个人知识库。文中右上角的数字是出处编号，对应的课程日期和回看分钟数统一收在文末。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">先破掉最常见的坑：知识库不是建出来的，是每天用出来的</a></li>
+    <li><a href="#s2">他自己走过的四次转向，工具只是壳，文件夹才是资产</a></li>
+    <li><a href="#s3">桌面「知识宫殿」长什么样：三件事配合，四个核心文件</a></li>
+    <li><a href="#s4">往里塞什么料才值钱：第一手原始数据与新手起步三件套</a></li>
+    <li><a href="#s5">怎么让它越用越聪明：每晚「主公与幕僚」的对打循环</a></li>
+    <li><a href="#s6">本地文件夹、ima 和 Buddy One 怎么选才不花冤枉钱</a></li>
+    <li><a href="#refs">出处：引了哪 10 节课</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+
+  <h2 class="h">先破掉最常见的坑：知识库不是建出来的，是每天用出来的</h2>
+
+  <p>很多人一听说要建知识库，第一反应是找一款最漂亮的笔记软件，建十几层分类目录，然后把硬盘里攒了几年的电子书、行业报告和公众号收藏一股脑塞进去。李一舟坦白自己 2023 年下半年刚开始建库时也走过一模一样的弯路，折腾完发现根本不好使<sup class="fn"><a href="#n1" id="r1">1</a></sup>。</p>
+
+  <p>他在 2026 年 10 月底立下了一个很硬的判断。把大量公域图书和公开文档丢进文件夹让 AI 读是错的，那些资料大模型训练时早就学过一遍，让它再读毫无意义<sup class="fn"><a href="#n2" id="r2">2</a></sup>。真正稀缺的，是你真实工作里的决策过程、开会复盘和判断依据。他拿买房打了个比方。你想在本地买房，先上贝壳、我爱我家查房源，那只是公开信息，你不会查完就掏钱下单，而是会去找一个在当地干了多年的熟识中介，问他这套房价格合不合适、房东有没有谈价空间。那个老中介就是你的知识库，值钱的不是他背得出多少套房源，而是他脑子里有一套基于本地经验的<strong>决策系统</strong><sup class="fn"><a href="#n3" id="r3">3</a></sup>。</p>
+
+  <p>这套差别一试就能看出来。如果你打开一台新电脑，直接让 AI 写一段「为什么收藏不等于知识」，哪怕换上最贵的模型，它给你的也永远是八十分到八十五分的大路货，因为它根本不知道你以前讲过什么、信什么<sup class="fn"><a href="#n4" id="r4">4</a></sup>。反过来，你先把三份自己的旧资料喂给它，一份以往的口播稿、一份商业思考文档、一份上次开会的复盘记录，它再写出来的东西才像你本人说的话，还能把每一句判断的出处标出来<sup class="fn"><a href="#n5" id="r5">5</a></sup>。</p>
+
+  <p>所以知识库更像开一家图书馆。先盖楼、定分类、进第一批书，然后每天有借有还，慢慢才长成一座活的库。传统图书馆这么养要花五年十年，拿 AI 高频用，两三个月就能养出一个顺手可用的底子<sup class="fn"><a href="#n6" id="r6">6</a></sup>。</p>
+
+</section>
+
+<section id="s2">
+
+  <h2 class="h">他自己走过的四次转向，工具只是壳，文件夹才是资产</h2>
+
+  <p>如果只看早期某几节课，很容易误以为李一舟一直在主推某一款具体软件。把两年里关于知识库的课按日期串起来，能清楚看到四次转向。</p>
+
+  <p><strong>2025 年 1 月，没趁手工具，先攒语料。</strong> 那会儿有学员问个人有没有必要做智能体和知识库，他很坦率地说市面上能做知识库的软件都试遍了，没有一款特别满意，因为普通人手上的有效语料连百分之一都凑不够，勉强做出来也没法用<sup class="fn"><a href="#n7" id="r7">7</a></sup>。当时的折中建议就一句，先别急着折腾软件，买一块录音笔把平时的想法和会议全录下来存进云盘，像盖房前先码好砖和水泥，等趁手的大模型工具出来就能直接上<sup class="fn"><a href="#n8" id="r8">8</a></sup>。</p>
+
+  <p><strong>2025 年 4 月到 6 月，七款软件横评，云端推 ima，本地推 Cherry Studio。</strong> 这一阶段他上线了「一舟一课 3.0 学员知识库」，放在腾讯 ima 里，专门把课程教案和付费研报装进去外挂 DeepSeek 减少胡说八道<sup class="fn"><a href="#n9" id="r9">9</a></sup>。同时他在两节专题课里拆了个人知识管理的四大困境，点名批评只顾把界面摆好看的「工具美学」，给出了一张七款主流工具对比表，涵盖浮墨笔记（Flomo）、ima、Get 笔记、飞书知识问答、Obsidian、Cherry Studio 和 NotebookLM<sup class="fn"><a href="#n10" id="r10">10</a></sup>。那时的选型口径是避免单一工具全能陷阱，挑两三款搭着来。要在线分享给团队或学员用 ima，个人深度折腾向量检索（RAG，也就是把文档和问题转成数学向量做精准匹配）用 Cherry Studio，想要本地双链和插件生态则用 Obsidian 接 DeepSeek 接口<sup class="fn"><a href="#n11" id="r11">11</a></sup>。注：这张七款工具功能打分表反映的是 2025 年 6 月当时的产品形态，如今各家均已多次迭代，只作当年的选型思路参考。</p>
+
+  <p><strong>2026 年 1 月到 7 月，知识库开始接进代理，但云端软肋也露了出来。</strong> 这半年里他的 ima 学员库一路涨到 652 篇、3,041 人加入，他也重点肯定了 ima 的天然护城河，作为腾讯自家产品，一键收藏微信公众号高价值文章最顺手，还能接进 OpenClaw 和 WorkBuddy 直接调用<sup class="fn"><a href="#n12" id="r12">12</a></sup>。不过到 2026 年 4 月，他开始给云端软件泼冷水。如果你公司的核心经营数据全存在第三方云知识库里，既不放心数据可控性，也很难按自己的业务系统自由调取和做二次分析<sup class="fn"><a href="#n13" id="r13">13</a></sup>。</p>
+
+  <p><strong>2026 年 10 月到 11 月，最新定调，彻底回归桌面本地文件夹。</strong> 到 2026 年 10 月底至 11 月初的两节实操课，他给出了目前最稳妥的终极形态。不要把知识库绑死在任何一款云端软件上，就在电脑桌面建一个普通文件夹（Windows 电脑可以放在 D 盘或 E 盘），把所有核心文档沉淀在里面<sup class="fn"><a href="#n14" id="r14">14</a></sup>。这么做最大的好处叫<strong>换模型、换工具，不用重搭项目</strong>。大模型每隔几个月就换代，客户端也会从 Codex 换到 WorkBuddy 再换到别的新工具，但只要底层的文件夹、目录规则和已有文档留在本地硬盘，你换到任何一个新工具里，一句话指过去，它就能接着昨天的进度往下干活，不用重新教一遍<sup class="fn"><a href="#n15" id="r15">15</a></sup>。</p>
+
+</section>
+
+<section id="s3">
+
+  <h2 class="h">桌面「知识宫殿」长什么样：三件事配合，四个核心文件</h2>
+
+  <p>在李一舟的实操体系里，单有一个堆文件的文件夹还不够。真正好使的状态，是<strong>资料、做法、进度</strong>三件事咬合在一起。知识库和记忆解决「资料下次找得到、上次结论还想得起来」，Skills（技能包，把固定工作步骤写成说明书）解决「事情怎么干的做法留得下」，项目进度解决「下次打开能接着干」<sup class="fn"><a href="#n16" id="r16">16</a></sup>。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/04-ppt-04-真正好用是三件事配合.jpg" alt="真正好用，是资料、做法、进度三件事配合" loading="lazy">
+
+    <figcaption><em>课程课件</em>真正好用，是资料、做法、进度三件事配合</figcaption>
+
+  </figure>
+
+  <p>按用途分，他把自己的桌面总文件夹取名叫「知识宫殿」，里面只装三种东西<sup class="fn"><a href="#n17" id="r17">17</a></sup>。第一种叫<strong>长期认知</strong>，放长期稳定的业务判断、看世界的方法，比如产品怎么定价、课程主线怎么定、到底服务哪类核心客户，这部分反复打磨、长期留存。第二种叫<strong>当前工作</strong>，放眼下正在推的几个项目、每个项目的规划书（PRD）分几步、推进到哪一截。第三种叫<strong>证据</strong>，记录每一条核心判断究竟来自哪本书、哪篇论文或哪篇博文，以后复盘随时能溯源。</p>
+
+  <figure class="slide">
+
+    <img src="./assets/06-ppt-06-我的知识宫殿只分三种东西.jpg" alt="我的知识宫殿只分三种东西" loading="lazy">
+
+    <figcaption><em>课程课件</em>我的知识宫殿只分三种东西</figcaption>
+
+  </figure>
+
+  <p>落到电脑硬盘的真实目录里，结构其实朴素得很，新手照抄就能跑起来。</p>
+
+  <p>第一层是<strong>十个业务子目录加一个收件箱</strong>。他在「知识宫殿」下按自己的业务切了 01 到 10 十个子文件夹，包括个人思考、会议记录、风控合规、业务实战、内容创作、经营数据、爆款案例、财务分析、技术工具和合作策略<sup class="fn"><a href="#n18" id="r18">18</a></sup>。另外在桌面单放了一个叫 <code>MD文件</code> 的先头文件夹，每次开完会刚导出的原始纪要，还没来得及分析，全先扔进这个收件箱，等跟 AI 过完一遍洞察对话，再由 AI 归档进十个对应子目录里<sup class="fn"><a href="#n19" id="r19">19</a></sup>。</p>
+
+  <p>第二层是<strong>四个统领全库的文本文件</strong>，缺了它们，AI 进文件夹就像进了没目录的仓库，要么迷路，要么瞎烧算力<sup class="fn"><a href="#n20" id="r20">20</a></sup>。</p>
+
+  <ul class="bl">
+
+    <li><code>README.md</code>：总说明书，告诉 AI 这个文件夹里装了哪些东西、最近的更新历史是什么。</li>
+
+    <li><code>AGENTS.md</code>：岗位说明书，写清楚 AI 在这个知识库里负责什么职责、归档和调用要守什么规矩。</li>
+
+    <li><strong>总索引文件</strong>（他叫《知识宫殿核心认知索引》）：相当于图书馆的分类卡片。每次 AI 要查东西，先读索引再精准打开对应文档，千万别让它每次一问就把整个文件夹全量翻一遍，否则上下文一爆，算力账单立刻失控。</li>
+
+    <li><strong>核心认知文档</strong>（他叫《知识宫殿核心认知》）：全库最值钱的一份滚动底稿。每次跟 AI 深度聊完，最后顺口补一句「加入记忆并更新核心认知」，把新长出来的判断合并进去。他课上现场亮了体积，这份单文件已经滚到了 451 KB（446,481 字节），相当于二三十万字，他这几年的商业判断、做事方法和价值观全浓缩在里面<sup class="fn"><a href="#n21" id="r21">21</a></sup>。</li>
+
+  </ul>
+
+  <p>嫌手动建目录麻烦，根本不用自己一个个新建文件夹。把上面这套目录规则写成一段自然语言指令丢给 WorkBuddy 或 Codex，让它自动在桌面生成全套目录、模板和索引就行<sup class="fn"><a href="#n22" id="r22">22</a></sup>。</p>
+
+</section>
+
+<section id="s4">
+
+  <h2 class="h">往里塞什么料才值钱：第一手原始数据与新手起步三件套</h2>
+
+  <p>知识库能不能打出高水平答案，七成决定在「喂进去的料准不准」。李一舟讲过自己 2012 到 2013 年做睡眠监测硬件创业时踩过的大坑。当时他们在枕头底下放传感器测深睡和浅睡，结果硬件采样精度不够，后端团队拼命调算法做校正，出来的健康报告还是词不达意<sup class="fn"><a href="#n23" id="r23">23</a></sup>。他把这条教训直接搬进了知识库建设里，叫 <strong>Raw Data（第一手原始数据）原则</strong>，源头数据颗粒度不够高，后面挂再强的模型也救不回来。</p>
+
+  <p>为了把自己的原始思考和业务对话无损留下来，他日常用的是<strong>两块硬件加两个抓取工具</strong>的组合。</p>
+
+  <p>线下靠两块 Plaud AI 录音笔覆盖全天场景。一块 <code>Plaud Note</code> 磁吸在手机背面，接电话时随手按一下录电话，开会时摘下来往桌上一放录全场；另一块 <code>Plaud Pin</code> 挂在脖子上，开车、散步、突然冒出灵感时顺手摁一下，随时把想法变成文字<sup class="fn"><a href="#n24" id="r24">24</a></sup>。他特别看重录音笔的<strong>声纹识别</strong>功能，同一批同事和客户聊久了，系统能靠声音频率分清几十个发言人，把不同人的意见拆开记成 Markdown 会议纪要，直接送进桌面的先头文件夹<sup class="fn"><a href="#n25" id="r25">25</a></sup>。</p>
+
+  <p>线上抓外部高价值信源，他不再靠人工复制粘贴，而是在 WorkBuddy 里装上两个开源抓取工具。一个是 <strong>OpenCLI</strong>，复用你本机浏览器已经登录好的账号状态，直接把知乎、小红书、B 站、X、Reddit 等 150 多个站点的结构化数据拉下来，而且走脚本不消耗大模型算力；另一个是 <strong>Agent Reach</strong>，专门在公开网页抓不到时兜底，还能顺手把视频转成文字稿<sup class="fn"><a href="#n26" id="r26">26</a></sup>。他的经验是别指望靠某一个工具通吃全网，用组合覆盖不同平台才稳。</p>
+
+  <p>如果你是刚起步的新手，手上既没有录音笔也没有攒了三年的会议库，也不用发怵。2026 年 11 月初的实操课里，他把起步冷启动压成了<strong>三类真料</strong><sup class="fn"><a href="#n27" id="r27">27</a></sup>。第一类是你自己以前发过的口播稿和视频文案，让 AI 先摸清你当前的说话语气和表达水平。第二类是跟你自己真实生意相关的商业思考和优质文章，开面包店就存烘焙经营的，做工厂就存供应链和报价的。第三类是你系统学过的课程总结或行业方法论。把这三类文档放进本地文件夹，底盘就够用了，剩下的靠每天干活慢慢往里滚。</p>
+
+</section>
+
+<section id="s5">
+
+  <h2 class="h">怎么让它越用越聪明：每晚「主公与幕僚」的对打循环</h2>
+
+  <p>文件夹建好了、第一批料也放进去了，很多人还是会卡在最后一步，资料躺在那儿吃灰，平时聊天照样在对话框里重新问一遍，聊完关窗口就丢。李一舟在课件里专门给这毛病写了一页标题，叫<strong>好答案，别只留在聊天框里</strong><sup class="fn"><a href="#n28" id="r28">28</a></sup>。</p>
+
+  <p>他自己跑顺了的日常循环非常简单，靠两个配套的 Skill（在技能舟 <code>skills.yizhou.chat</code> 的「知识与学习」里叫 <code>知识宫殿</code> 和 <code>洞察</code>）串起来<sup class="fn"><a href="#n29" id="r29">29</a></sup>。</p>
+
+  <p>每天晚上 10 点到 12 点，或者上午下播后的 10 点到 12 点，他会把最近刚开完会、刚谈完业务的新文档拖给 AI，让它先调 <code>知识宫殿</code> 读完新文件、对照旧库存，再调 <code>洞察</code> 主动向自己发问<sup class="fn"><a href="#n30" id="r30">30</a></sup>。接下来他直接开语音，跟 AI 进行三到五轮辩论对打。他形容这个过程就像主公跟一屋子幕僚议事，AI 负责挑刺唱反调，他负责拍板反驳，来回撞几轮，自己对业务的敏感度和思考密度反而被逼出来了<sup class="fn"><a href="#n31" id="r31">31</a></sup>。</p>
+
+  <p>每一轮对打结束，最关键的动作只有两句话。第一句，告诉 AI「把今天对谈的核心结论归档进知识宫殿，并更新核心认知与记忆」，把临时火花变成长期资产<sup class="fn"><a href="#n32" id="r32">32</a></sup>。第二句，如果这一回发现某个整理步骤不顺手，直接用大白话告诉 AI「把刚才改好的做法写回这个 Skill 文件里」，让技能自己跟着你的工作习惯长版本，不用学任何术语<sup class="fn"><a href="#n33" id="r33">33</a></sup>。</p>
+
+  <p>顺带提醒一个实操里的账本坑。有学员反映买了高级版套餐不到两周就把一万五千积分烧光了，李一舟指出的根因正是<strong>没有建索引、也没有给 Skill 减负</strong><sup class="fn"><a href="#n34" id="r34">34</a></sup>。知识库越滚越大，如果每次对话都把整库原文一股脑塞进输入窗口，既贵又慢。靠总索引按需调取、固定项目路径保持上下文稳定，才能把模型输入缓存命中率拉上去，他现场展示自己的多模型网关近七天缓存命中率都在 93% 以上，近二十四小时能到 95%<sup class="fn"><a href="#n35" id="r35">35</a></sup>。</p>
+
+</section>
+
+<section id="s6">
+
+  <h2 class="h">本地文件夹、ima 和 Buddy One 怎么选才不花冤枉钱</h2>
+
+  <p>聊到这里，很多人心里会冒出一个现实问题。既然主库推荐放桌面本地文件夹，那腾讯的 ima 知识库和 2026 年 10 月底刚推出来的 Buddy One 还要不要用？</p>
+
+  <p>按目前（2026 年 12 月 2 日官网实测）的产品边界，三者的分工其实非常清楚，完全不用二选一。</p>
+
+  <p><strong>主工作库放本地桌面文件夹。</strong> 凡是涉及公司经营数据、标书方案、个人核心认知、需要反复修改和长期迭代的活资料，一律放在本地文件夹里，交给 WorkBuddy 或 Codex 直接读写。本地文件既绝对可控，又不受任何单一云平台绑架，以后换工具零迁移成本。</p>
+
+  <p><strong>腾讯 ima 当团队共享库和微信文章收集箱。</strong> 如果你需要把一批资料共享给同事或学员提问，或者平时重度在微信里看公众号好文章、想手机端一键顺手存下来，ima 依然很趁手<sup class="fn"><a href="#n36" id="r36">36</a></sup>。他自己的「一舟一课 3.0 学员知识库」至今仍在持续更新（2026 年 12 月 2 日实时核验已达 6,674 人加入、1,233 个内容，涵盖课程总结、老教案和数百篇研报与外刊精译；但受版权限制关闭了原文下载，仅支持在 ima 或 WorkBuddy 端内问答）。需要注意一个实操边界，无论通过内置连接器还是官方开放接口，WorkBuddy 对 ima 里原有文件都只能读取检索、上传新文件或给笔记末尾追加内容，<strong>不能直接原地修改或覆盖旧文件</strong>，所以经常要改稿的资料别把 ima 当唯一主盘。</p>
+
+  <p><strong>关于腾讯 Buddy One，免费绑定就够检索，别误买高价 VIP。</strong> 2026 年 10 月 29 日腾讯上线 Buddy One，把 WorkBuddy、ima 知识库、腾讯文档、腾讯会议和腾讯网盘的账号与检索打通<sup class="fn"><a href="#n37" id="r37">37</a></sup>。按 2026 年 12 月 2 日官方说明（<a href="https://www.workbuddy.cn/buddyone/" target="_blank" rel="noopener" style="color:var(--ochre)">workbuddy.cn/buddyone</a>）核验，Buddy One 分免费和付费两层。免费绑定 <strong>Buddy One ID</strong>（在 WorkBuddy PC 端「设置 → 个人主页 → 前往管理中心」关联）即可免反复授权，在对话里直接跨产品同时检索 ima、腾讯文档和 WorkBuddy 资料库；哪怕不绑 Buddy One，在 WorkBuddy 左侧「资料库 → ima 知识库」微信扫码也能手动勾选检索。至于连续包月 700 元的 <strong>Buddy One VIP</strong>，打包的是 1TB 存储、腾讯会议专业版与腾讯文档超级会员等权益，李一舟在课上明确判断对个人用户偏贵，仅做知识库检索完全不需要买，个人用免费版或标准版、高级版起步就够了<sup class="fn"><a href="#n38" id="r38">38</a></sup>。</p>
+
+  <p>最后留一句可以立刻动手的最小动作。今天别去研究第七款笔记软件，先在电脑桌面建一个文件夹，把过去半年你最满意的三份旧方案、旧文案或复盘文档扔进去，打开 WorkBuddy 告诉它「这是我的知识库根目录，请先建好 <code>README.md</code>、<code>AGENTS.md</code> 和索引文件，以后咱们聊完的结论都按类存进来」。跑满两周，你就能切身感觉到，AI 回答问题从「八十分大路货」变成「懂你业务的熟人」的分水岭究竟在哪里。</p>
+
+</section>
+
+<section id="refs">
+
+  <h2 class="h">出处：引了哪 10 节课</h2>
+
+  <p>这套课里不同模块有重名的课号，比如「第一课」在两套体系里各有一节，前后加起来有十几组重名。所以下面按课程的唯一槽号排列，正文里的上标编号就对应到下面这张表和逐条注释。表里左边是槽号，下面一行小字就是这节课的日期，课名里的日期前缀省掉了，免得同一行出现两次。同一件事隔几个月他会给不同答案，不是笔误，每条注释都标了课程日期，看到两条说法打架时先看日期，靠后的那条是他后来的口径。</p>
+
+  <table class="tbl">
+
+    <thead><tr><th>槽号</th><th>完整课名</th></tr></thead>
+
+    <tbody>
+
+      <tr><td class="slot">005<span class="d">2026.11.07</span></td><td>第四十八课：从知识库到爆款选题：一人公司的 AI 内容实操</td></tr>
+
+      <tr><td class="slot">006<span class="d">2026.10.31</span></td><td>第四十七课：怎么系统的做知识库和实操经验</td></tr>
+
+      <tr><td class="slot">018<span class="d">2026.7.25</span></td><td>第三十六课：work buddy和kimi work，用好国产的agent工具</td></tr>
+
+      <tr><td class="slot">026<span class="d">2026.4.18</span></td><td>第二十八课：如何稳定高效使用AI工具</td></tr>
+
+      <tr><td class="slot">028<span class="d">2026.3.21</span></td><td>第二十六课：怎么用openclaw和Qclaw</td></tr>
+
+      <tr><td class="slot">033<span class="d">2026.1.10</span></td><td>第二十一课：怎么安装和使用最核心的ai工具</td></tr>
+
+      <tr><td class="slot">043<span class="d">2025.6.14</span></td><td>第十一课：搭建ai知识库的思路和实操细节（下）</td></tr>
+
+      <tr><td class="slot">044<span class="d">2025.6.07</span></td><td>第十课：搭建ai知识库的思路和实操细节（上）</td></tr>
+
+      <tr><td class="slot">066<span class="d">2025.4.12</span></td><td>第八课：如何做好视频号</td></tr>
+
+      <tr><td class="slot">068<span class="d">2025.1.31</span></td><td>第六课：换一个思路，用AI思考的延伸—提高使用工具的深度</td></tr>
+
+    </tbody>
+
+  </table>
+
+  <h2 class="h" style="margin-top:34px">逐条注释</h2>
+
+  <p>每条前面的槽号对应上面那张表，后面的分钟数是在那一节回放里的位置，课件页数照屏幕上的标号。</p>
+
+  <ol class="notes">
+
+    <li id="n1">[006] 2026.10.31 · 第四十七课 0:38–1:39，课件 01/15（知识库不是建出来的，是用出来的；回顾 2023 年以来的弯路）。 <a href="#r1" class="back">↩</a></li>
+
+    <li id="n2">[006] 2026.10.31 · 第四十七课 2:41–3:26（把公域图书和文件塞进文件夹让 AI 读是误区）。 <a href="#r2" class="back">↩</a></li>
+
+    <li id="n3">[006] 2026.10.31 · 第四十七课 1:39–2:41，课件 03/15（买房查网站 vs 问熟识老中介；知识库的本质是决策系统）。 <a href="#r3" class="back">↩</a></li>
+
+    <li id="n4">[006] 2026.10.31 · 第四十七课 3:26–4:38，课件 02/15（直接问任何大模型都是 80–85 分标准答案）。 <a href="#r4" class="back">↩</a></li>
+
+    <li id="n5">[006] 2026.10.31 · 第四十七课 4:38–5:06，课件 02/15（先给旧口播、商业思考、会议复盘三份资料再提问）。 <a href="#r5" class="back">↩</a></li>
+
+    <li id="n6">[005] 2026.11.07 · 第四十八课 0:47–1:37（图书馆有借有还类比，用 AI 两三个月就能养出基础可用库）。 <a href="#r6" class="back">↩</a></li>
+
+    <li id="n7">[068] 2025.1.31 · 第六课 63:45–65:50（2025 年初坦言市面上没有做得特别好的知识库软件，个人语料量远不够建模）。 <a href="#r7" class="back">↩</a></li>
+
+    <li id="n8">[068] 2025.1.31 · 第六课 65:50–67:51（买磁吸录音笔随时录会议和想法存云盘，先为未来码好砖和水泥）。 <a href="#r8" class="back">↩</a></li>
+
+    <li id="n9">[066] 2025.4.12 · 第八课 50:36–56:24，课件 06 页（上线腾讯 ima「一舟一课 3.0 学员知识库」，推荐挂 DeepSeek V3 或 R1）。 <a href="#r9" class="back">↩</a></li>
+
+    <li id="n10">[044] 2025.6.07 · 第十课课件 02 页、04 页、16 页（个人知识管理四大困境、避免工具美学与七款主流知识库工具对比表）。 <a href="#r10" class="back">↩</a></li>
+
+    <li id="n11">[044] 2025.6.07 · 第十课 48:17、86:59，课件 05–07 页；[043] 2025.6.14 · 第十一课 59:06–60:26，课件 09–10 页（RAG 向量匹配原理、ima 适合在线分享、Cherry Studio 适合本地深度学习、Obsidian 接 Copilot 与 DeepSeek）。 <a href="#r11" class="back">↩</a></li>
+
+    <li id="n12">[033] 2026.1.10 · 第二十一课 68:47–69:46，课件 17 页；[028] 2026.3.21 · 第二十六课 5:35–9:07，课件 01 页；[018] 2026.7.25 · 第三十六课 34:06–34:56，课件 07 页（ima 涨至 652 篇/3041 人、一键收公众号文章优势、接进 OpenClaw 与 WorkBuddy）。 <a href="#r12" class="back">↩</a></li>
+
+    <li id="n13">[026] 2026.4.18 · 第二十八课 35:25–36:52（对比第三方 ima 与自有可控后端库：公司核心数据安全与可控性边界）。 <a href="#r13" class="back">↩</a></li>
+
+    <li id="n14">[006] 2026.10.31 · 第四十七课 23:53–24:38、78:41–79:15（桌面建本地文件夹当知识库，Windows 可放 D/E 盘）。 <a href="#r14" class="back">↩</a></li>
+
+    <li id="n15">[006] 2026.10.31 · 第四十七课 29:10–30:11，课件 07/15；[005] 2026.11.07 · 第四十八课 4:29–4:47（换模型、换工具不用重搭项目，本地文件夹无缝续用）。 <a href="#r15" class="back">↩</a></li>
+
+    <li id="n16">[006] 2026.10.31 · 第四十七课 28:38–29:10，课件 04/15（资料、做法、进度三件事配合，缺一个都不好使）。 <a href="#r16" class="back">↩</a></li>
+
+    <li id="n17">[006] 2026.10.31 · 第四十七课 62:09–62:55，课件 06/15（知识宫殿只分长期认知、当前工作、证据三种东西）。 <a href="#r17" class="back">↩</a></li>
+
+    <li id="n18">[006] 2026.10.31 · 第四十七课 12:26–13:32、21:15–21:54，课件 09–10 页（桌面「知识宫殿」01–10 十个子目录结构）。 <a href="#r18" class="back">↩</a></li>
+
+    <li id="n19">[006] 2026.10.31 · 第四十七课 12:00–12:26、30:11–30:43（桌面 <code>MD文件</code> 作为先头收件箱，分析后再归档进对应子文件夹）。 <a href="#r19" class="back">↩</a></li>
+
+    <li id="n20">[006] 2026.10.31 · 第四十七课 19:38–22:59，课件 10 页（<code>README.md</code>、<code>AGENTS.md</code>、总索引文件的作用与避免全量硬搜）。 <a href="#r20" class="back">↩</a></li>
+
+    <li id="n21">[006] 2026.10.31 · 第四十七课 22:59–23:34，课件 11 页（《知识宫殿核心认知》单文件 451 KB / 446,481 字节，约二三十万字）。 <a href="#r21" class="back">↩</a></li>
+
+    <li id="n22">[006] 2026.10.31 · 第四十七课 20:50–21:15；[005] 2026.11.07 · 第四十八课 2:37–3:13（用一段提示词让 WorkBuddy 或 Codex 自动生成全套桌面目录结构）。 <a href="#r22" class="back">↩</a></li>
+
+    <li id="n23">[006] 2026.10.31 · 第四十七课 14:13–15:34（2012–2013 年睡眠监测硬件创业教训与 Raw Data 第一手原始数据原则）。 <a href="#r23" class="back">↩</a></li>
+
+    <li id="n24">[006] 2026.10.31 · 第四十七课 9:33–10:46、15:34–16:12（<code>Plaud Note</code> 贴手机录电话/开会 + <code>Plaud Pin</code> 挂脖子随时录灵感）。 <a href="#r24" class="back">↩</a></li>
+
+    <li id="n25">[006] 2026.10.31 · 第四十七课 11:01–12:26（声纹识别区分几十个发言人并自动成文进先头文件夹）。 <a href="#r25" class="back">↩</a></li>
+
+    <li id="n26">[006] 2026.10.31 · 第四十七课 62:55–63:15，课件 17–19 页（在 WorkBuddy 中装 OpenCLI 抓 150+ 站点不耗 token + Agent Reach 兜底抓取与视频转文字）。 <a href="#r26" class="back">↩</a></li>
+
+    <li id="n27">[005] 2026.11.07 · 第四十八课 5:49–6:44（新手冷启动三类核心文档：以往口播与文案、行业商业思考与好文、课程总结）。 <a href="#r27" class="back">↩</a></li>
+
+    <li id="n28">[006] 2026.10.31 · 第四十七课 60:43–61:07，课件 05/15（好答案别只留在聊天框里，用完要写回知识库和记忆）。 <a href="#r28" class="back">↩</a></li>
+
+    <li id="n29">[006] 2026.10.31 · 第四十七课 39:30–40:56，课件 16 页（技能舟 <code>yizhou-skills</code> 中的 <code>知识宫殿</code> 与 <code>洞察</code> 配套使用）。 <a href="#r29" class="back">↩</a></li>
+
+    <li id="n30">[006] 2026.10.31 · 第四十七课 26:41–27:42（固定在晚间或上午 10–12 点用新会议文件触发三到五轮语音对谈）。 <a href="#r30" class="back">↩</a></li>
+
+    <li id="n31">[006] 2026.10.31 · 第四十七课 27:42–28:07（主公与幕僚辩论对打，借 AI 反驳拉高思维密度）。 <a href="#r31" class="back">↩</a></li>
+
+    <li id="n32">[006] 2026.10.31 · 第四十七课 28:07–28:38、61:07–61:39（每次对谈完固定执行「加入知识库、更新核心认知、加入记忆」）。 <a href="#r32" class="back">↩</a></li>
+
+    <li id="n33">[006] 2026.10.31 · 第四十七课 61:07–61:39（用自然语言让 AI 把改顺的步骤写回 Skill 文件实现自迭代）。 <a href="#r33" class="back">↩</a></li>
+
+    <li id="n34">[006] 2026.10.31 · 第四十七课 40:56–41:38（高级版 15,000 积分两周烧光的根因：缺少索引、Skill 未减负、未善用缓存）。 <a href="#r34" class="back">↩</a></li>
+
+    <li id="n35">[006] 2026.10.31 · 第四十七课（缓存命中率实测：网关近 7 天 93%、近 24 小时 95%）。 <a href="#r35" class="back">↩</a></li>
+
+    <li id="n36">[028] 2026.3.21 · 第二十六课 9:07；[043] 2025.6.14 · 第十一课 60:26（腾讯 ima 一键收公众号文章与团队在线共享优势）。 <a href="#r36" class="back">↩</a></li>
+
+    <li id="n37">[006] 2026.10.31 · 第四十七课 34:09–36:29，课件 12–14 页（腾讯 Buddy One 打通网盘、会议、ima 与腾讯文档）。 <a href="#r37" class="back">↩</a></li>
+
+    <li id="n38">[006] 2026.10.31 · 第四十七课 36:29–38:57，课件 15 页（个人买标准版或个人高级版够用，连续包月 700 元 VIP 对个人偏贵；本文亦按 2026-12-02 官网 <code>workbuddy.cn/buddyone/</code> 核验免费 ID 与付费 VIP 区分）。 <a href="#r38" class="back">↩</a></li>
+
+  </ol>
+
+</section>
+
+<div class="note">
+  <h3>关于这份专题</h3>
+  <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
+  <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+</div>
+
+<footer>专题整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_topic03_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function scrollToEl(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
+  }
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('sup.fn a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      document.querySelectorAll('ol.notes li.hl').forEach(function(li){ li.classList.remove('hl'); });
+      t.classList.add('hl');
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('ol.notes a.back').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>

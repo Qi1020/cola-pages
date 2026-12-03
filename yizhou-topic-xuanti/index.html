@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="选题从哪来：筛选题的具体理由、热点雷达、选题会怎么开、动笔前先过四把尺子。">
+<title>选题从哪来</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;}
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.6em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{margin:26px 0 0;font-size:1em;color:var(--ink);}
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    color:var(--ochre);background:rgba(138,79,43,.06);
+    padding:.08em .32em;border-radius:2px;
+  }
+
+  sup.fn{font-size:.6em;vertical-align:.78em;line-height:0;}
+  sup.fn a{
+    color:var(--ochre-soft);text-decoration:none;padding:0 1.5px;
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+  }
+  sup.fn a:active{color:var(--ochre);}
+
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{margin:1.7em 0 1.4em;padding:0;}
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    background:var(--paper-2);cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{height:100%;background:#b8a58d;border-radius:2px;}
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  table.tbl{
+    width:100%;border-collapse:collapse;margin:1.2em 0 0;
+    font-size:.84em;line-height:1.7;
+  }
+  table.tbl th{
+    text-align:left;color:var(--ochre);font-weight:600;
+    padding:8px 8px 10px 0;border-bottom:1px solid var(--rule);
+    letter-spacing:.03em;white-space:nowrap;
+  }
+  table.tbl td{
+    padding:12px 8px 12px 0;border-bottom:1px dotted var(--rule);
+    vertical-align:top;color:var(--ink-2);
+  }
+  table.tbl td.slot{
+    font-family:ui-monospace,Menlo,monospace;color:var(--ochre);
+    white-space:nowrap;font-size:1.02em;line-height:1.5;
+  }
+  table.tbl td.slot .d{
+    display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    font-size:.86em;color:var(--ochre);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+
+  ol.notes{
+    margin:1em 0 0;padding:0 0 0 1.6em;list-style:decimal;
+  }
+  ol.notes li{
+    font-size:.84em;color:var(--ink-2);line-height:1.8;
+    padding:6px 0;border-bottom:1px dotted var(--rule);
+    scroll-margin-top:24px;
+  }
+  ol.notes li::marker{color:var(--ochre);font-variant-numeric:tabular-nums;}
+  ol.notes li.hl{background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2);}
+  ol.notes li code{font-size:.94em;}
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{max-width:none;max-height:none;width:210%;cursor:zoom-out;}
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  ul.bl{margin:1.15em 0 0;padding:0 0 0 1.15em;list-style:none;}
+  ul.bl li{position:relative;margin:0 0 .9em;}
+  ul.bl li:last-child{margin-bottom:0;}
+  ul.bl li::before{
+    content:"";position:absolute;left:-.85em;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--ochre-soft);
+  }
+  /* 出处表只两列：槽号列固定窄宽，把宽度全留给课名 */
+  table.tbl td.slot{width:5.4em;padding-right:14px;}
+  table.tbl th:first-child{width:5.4em;padding-right:14px;}
+  table.tbl td:last-child{font-size:.97em;}
+  /* 标题前的短横线拉开一点距离，别和首字抢位置 */
+  h2.h::before{margin-right:15px;width:18px;opacity:.85;}
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 专题 01</p>
+  <h1>选题从哪来</h1>
+  <div class="meta">
+    <span>取材：6 节直播回放，最早 2026.4.26，最近 2026.11.21</span>
+    <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>这一篇把整套课里讲到「选题」的地方接成了一条线：先怎么找，怎么筛掉，怎么让 AI 陪你辩一轮，最后怎么定下来、怎么写。文中右上角的数字是出处编号，对应的课程槽号、完整课名和回看分钟数统一汇总在文末。</p>
+  <p>---</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">选题不是想出来的，是筛出来的</a></li>
+    <li><a href="#s2">先用雷达扫一遍，别用手指头刨</a></li>
+    <li><a href="#s3">够熟就马上拍，不够熟就开选题会</a></li>
+    <li><a href="#s4">选题会就是你当主编，AI 当记者</a></li>
+    <li><a href="#s5">辩的过程本身，就是文案的料</a></li>
+    <li><a href="#s6">动笔之前，先拿四把尺子过一遍</a></li>
+    <li><a href="#s7">一句话收口</a></li>
+    <li><a href="#refs">出处：引了哪 6 节课</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+
+  <h2 class="h">选题不是想出来的，是筛出来的</h2>
+
+  <p>他每次打开选题工具，屏幕上先出来二三十条候选，然后一条条往下砍。砍的理由很具体：这个太深，那个离老百姓太远，这个过了今天就没意义了。</p>
+
+  <p>有一段他砍得很干净。候选里有「OpenAI 前沿治理框架」，他的评价是「这个太深了，也不是这么好选题」；有「CodeX 文档中未提及的所有可配置」，他说「这也不是好选题」；还有一条「午休的白领正在把商场 B1 变成午睡房」，他却停了半天，说这个有点意思，因为它是对一种现实状况的深度解读，职场人会有共鸣。<sup class="fn"><a href="#n1" id="r1">1</a></sup></p>
+
+  <p>反过来，他觉得好的那条是「开源大模型中国已经悄悄拿走半壁江山」。理由是——我们内心深处有个倾向，希望中国在这场 AI 竞赛里能赢，这是民族情怀，每个人心里都有。选题踩到这个点上，就特别容易起来。</p>
+
+  <p>同一个标准也用来判死过一条听起来很硬的：「中国缺的不是一张 GPU，是一整座 AI 工业体系」，他说这个可能太难了；「GPU 租金两个月涨了 48%，算力变成比石油还贵的资源」，他的判断是离老百姓有点远、讲得不通俗。<sup class="fn"><a href="#n2" id="r2">2</a></sup></p>
+
+  <p>所以选题的第一道关口不是「好不好」，是「跟看的人有没有关系」。</p>
+
+</section>
+
+<section id="s2">
+
+  <h2 class="h">先用雷达扫一遍，别用手指头刨</h2>
+
+  <p>他做视频的流程一共六步，第一步不是写，是拿工具扫一遍。</p>
+
+  <p>他自己有两个 skill：热点雷达和选题雷达，都在他公开的 66 个技能包里。用法也很直白——先拿来用，再慢慢改成适合你自己的口径，因为他的需求不等于你的需求。<sup class="fn"><a href="#n3" id="r3">3</a></sup></p>
+
+  <p>扫的时间窗也很短。他的说法是「近 6 个小时、最多近 12 个小时的热点」，第一时间看到就别犹豫了，直接拿起手机都能拍。<sup class="fn"><a href="#n4" id="r4">4</a></sup></p>
+
+</section>
+
+<section id="s3">
+
+  <h2 class="h">够熟就马上拍，不够熟就开选题会</h2>
+
+  <p>这是他自己划的那条线。</p>
+
+  <p>如果是你非常熟悉的内容，不用等，马上拍。如果是个大热点但你不熟，那就别硬上，马上开线上选题会。<sup class="fn"><a href="#n5" id="r5">5</a></sup></p>
+
+  <p>「选题会」这个词是这套课里出现频率最高的方法之一，它的定义他讲过好几遍：核心是你能否跟你的多个 agent 对话，然后形成一套你比较固定、而且能迭代的做内容方法。<sup class="fn"><a href="#n6" id="r6">6</a></sup></p>
+
+</section>
+
+<section id="s4">
+
+  <h2 class="h">选题会就是你当主编，AI 当记者</h2>
+
+  <p>他打了个比方，把这件事说得最清楚。</p>
+
+  <p>以前编辑部每天开会：五个记者回来，各自说今天我觉得这个该上头条、那个该上头条，互相辩论，最后变来变去，变出一个大家都认的头条，主编拍板说就它了，其他人去做二版三版四版五版。<sup class="fn"><a href="#n7" id="r7">7</a></sup></p>
+
+  <p>现在这场会里，记者是 AI，主编是你。</p>
+
+  <p>流程上：先用选题工具生成 20 到 30 张选题卡片，全部摆到这张虚拟的选题桌上讨论，从二三十个慢慢收敛到两三个，最后定出谁是头条。<sup class="fn"><a href="#n8" id="r8">8</a></sup></p>
+
+</section>
+
+<section id="s5">
+
+  <h2 class="h">辩的过程本身，就是文案的料</h2>
+
+  <p>这一层是他反复强调、但最容易被忽略的。</p>
+
+  <p>选题会有两个好处。第一个是优中选优，真能筛出好内容；第二个是——在讨论的过程里，你会表达很多自己的想法，而这些想法最后会变成文案里最核心的输入。<sup class="fn"><a href="#n9" id="r9">9</a></sup></p>
+
+  <p>换句话说，他跟 AI 吵的那几分钟，吵出来的口头表达会被融进文案，整个视频就不那么有 AI 味了。<sup class="fn"><a href="#n10" id="r10">10</a></sup></p>
+
+</section>
+
+<section id="s6">
+
+  <h2 class="h">动笔之前，先拿四把尺子过一遍</h2>
+
+  <p>到第五十课，他把这套东西收成了课件上的两张表。</p>
+
+  <p>第一张叫《一条爆款，先做四项筛选》，动笔前逐条问：① 正在发生吗（不是旧闻）② 与我何干（影响钱、机会还是风险）③ 我有新判断吗（把新闻删掉，还剩不剩一句话）④ 能试一次吗（能演示过程、结果和限制）。<strong>四项里有两项不通过，直接淘汰。</strong><sup class="fn"><a href="#n11" id="r11">11</a></sup></p>
+
+  <p>第二张是选题会的五维框架，写清楚五件事再让 AI 动笔：写给谁、这一篇只讲什么、我的判断是什么、最强的反方观点是什么、还缺什么。后面附了可以直接复制的 Prompt 原文。<sup class="fn"><a href="#n12" id="r12">12</a></sup></p>
+
+</section>
+
+<section id="s7">
+
+  <h2 class="h">一句话收口</h2>
+
+  <p>这套课里，选题从来不是「灵感」那一步，它是三道闸门：雷达扫出二三十条 → 四项尺子砍到两三条 → 选题会上辩一轮，剩下的才是文案。而辩的那一轮不是准备工作，它本身就是稿子的一部分。</p>
+
+</section>
+
+<section id="refs">
+
+  <h2 class="h">出处：引了哪 6 节课</h2>
+
+  <p>这套课里不同模块有重名的课号，比如「第一课」在两套体系里各有一节，前后加起来有十几组重名。所以下面按课程的唯一槽号排列，正文里的上标编号就对应到下面这张表和逐条注释。表里左边是槽号，下面一行小字就是这节课的日期，课名里的日期前缀省掉了，免得同一行出现两次。同一件事隔几个月他会给不同答案，不是笔误，每条注释都标了课程日期，看到两条说法打架时先看日期，靠后的那条是他后来的口径。</p>
+
+  <table class="tbl">
+
+    <thead><tr><th>槽号</th><th>完整课名</th></tr></thead>
+
+    <tbody>
+
+      <tr><td class="slot">003<span class="d">2026.11.21</span></td><td>第五十课：用 AI 做爆款， anthropic 上市，2027 前景分析</td></tr>
+
+      <tr><td class="slot">004<span class="d">2026.11.14</span></td><td>第四十九课：爆款的诞生，用 AI 和 AI 博弈</td></tr>
+
+      <tr><td class="slot">011<span class="d">2026.9.19</span></td><td>第四十三课：用ai agent写文案和进行创作的流程方法</td></tr>
+
+      <tr><td class="slot">012<span class="d">2026.9.12</span></td><td>第四十二课：用ai agent写爆款文案的方法和步骤</td></tr>
+
+      <tr><td class="slot">025<span class="d">2026.4.26</span></td><td>第二十九课：用ai agent真正干活的一些关键思考和设置</td></tr>
+
+      <tr><td class="slot">058<span class="d">2026.5.30</span></td><td>第十六课：AI时代做内容流量的一些核心方法（下）</td></tr>
+
+    </tbody>
+
+  </table>
+
+  <h2 class="h" style="margin-top:34px">逐条注释</h2>
+
+  <p>每条前面的槽号对应上面那张表，后面的分钟数是在那一节回放里的位置，课件页数照屏幕上的标号。</p>
+
+  <ol class="notes">
+
+    <li id="n1">[058] 2026.5.30 · 第十六课 66:26–67:16（砍选题的具体理由：太深、太远、没共鸣）。 <a href="#r1" class="back">↩</a></li>
+
+    <li id="n2">[025] 2026.4.26 · 第二十九课 77:05（好选题踩中民族情怀，太硬或离老百姓远的一律判死）。 <a href="#r2" class="back">↩</a></li>
+
+    <li id="n3">[011] 2026.9.19 · 第四十三课 50:03（做视频六步、热点雷达与选题雷达 skill）。 <a href="#r3" class="back">↩</a></li>
+
+    <li id="n4">[004] 2026.11.14 · 第四十九课 1:02（近 6–12 小时热点时间窗）。 <a href="#r4" class="back">↩</a></li>
+
+    <li id="n5">[004] 2026.11.14 · 第四十九课 1:02–1:23（熟就马上拍，不熟开线上选题会）。 <a href="#r5" class="back">↩</a></li>
+
+    <li id="n6">[004] 2026.11.14 · 第四十九课 1:23（选题会的定义：跟多个 agent 对话形成固定且可迭代的方法）。 <a href="#r6" class="back">↩</a></li>
+
+    <li id="n7">[012] 2026.9.12 · 第四十二课 60:31（五人编辑部与主编拍板的比喻）。 <a href="#r7" class="back">↩</a></li>
+
+    <li id="n8">[011] 2026.9.19 · 第四十三课 50:51（20–30 张选题卡片收敛到两三个定头条）。 <a href="#r8" class="back">↩</a></li>
+
+    <li id="n9">[012] 2026.9.12 · 第四十二课 60:54–61:16（讨论中表达的想法变成文案最核心的输入）。 <a href="#r9" class="back">↩</a></li>
+
+    <li id="n10">[011] 2026.9.19 · 第四十三课 51:19（跟 AI 吵出来的口头表达融进文案，去掉 AI 味）。 <a href="#r10" class="back">↩</a></li>
+
+    <li id="n11">[003] 2026.11.21 · 第五十课 86:42，课件 24/35（《一条爆款，先做四项筛选》，两不过即淘汰）。 <a href="#r11" class="back">↩</a></li>
+
+    <li id="n12">[003] 2026.11.21 · 第五十课 88:00，课件 25/35（选题会五维框架与可复制 Prompt）。 <a href="#r12" class="back">↩</a></li>
+
+  </ol>
+
+</section>
+
+<div class="note">
+  <h3>关于这份专题</h3>
+  <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
+  <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
+  <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+</div>
+
+<footer>专题整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k_topic01_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function scrollToEl(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-16;
+    var from=window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(function(){
+      if(from!==y && window.pageYOffset===from) window.scrollTo(0,y);
+    },400);
+  }
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('sup.fn a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      document.querySelectorAll('ol.notes li.hl').forEach(function(li){ li.classList.remove('hl'); });
+      t.classList.add('hl');
+      scrollToEl(t);
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  document.querySelectorAll('ol.notes a.back').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToEl(t);
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>
