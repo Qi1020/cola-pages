@@ -63,11 +63,52 @@
   .fontrow button:active{background:var(--paper-2);}
   .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
 
-  h2.sec{
-    font-size:.8em;letter-spacing:.14em;color:var(--ochre);font-weight:600;
-    margin:36px 0 0;
+  .cat{
+    margin:18px 0 0;
+  }
+  .cat:first-of-type{
+    margin-top:28px;
+  }
+  .cat-hd{
+    width:100%;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 0 14px;
+    margin:0;
+    border:0;
     border-bottom:1px solid var(--rule);
-    padding:0 0 12px;
+    background:transparent;
+    color:var(--ochre);
+    font-family:inherit;
+    font-size:.86em;
+    letter-spacing:.12em;
+    font-weight:600;
+    text-align:left;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cat-hd:active{background:var(--paper-2);}
+  .cat.open .cat-hd{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--paper);
+    border-bottom-color:var(--ochre-soft);
+    padding-top:calc(14px + env(safe-area-inset-top));
+  }
+  .cat-meta{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:.86em;font-weight:400;letter-spacing:.04em;
+    color:var(--ochre-soft);flex-shrink:0;
+  }
+  .cat-ico{
+    width:14px;height:14px;display:block;
+    transition:transform .16s ease;
+  }
+  .cat.open .cat-ico{
+    transform:rotate(180deg);
+  }
+  .cat:not(.open) .cat-body{
+    display:none;
   }
 
   ul.list{list-style:none;margin:0;padding:0;}
@@ -128,8 +169,12 @@
   <button id="plus" aria-label="放大字号">A+</button>
 </div>
 
-<h2 class="sec">一 · 专题长文</h2>
-
+<section class="cat" data-cat="topics">
+  <button class="cat-hd" type="button" aria-expanded="false">
+    <span>一 · 专题长文</span>
+    <span class="cat-meta"><span class="cat-lbl" data-closed="7 篇">7 篇</span><svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></span>
+  </button>
+  <div class="cat-body">
 <ul class="list">
   <li>
     <a href="../yizhou-topic-xuanti/">
@@ -181,9 +226,15 @@
     </a>
   </li>
 </ul>
+  </div>
+</section>
 
-<h2 class="sec">二 · 单课笔记</h2>
-
+<section class="cat" data-cat="lessons">
+  <button class="cat-hd" type="button" aria-expanded="false">
+    <span>二 · 单课笔记</span>
+    <span class="cat-meta"><span class="cat-lbl" data-closed="4 篇">4 篇</span><svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></span>
+  </button>
+  <div class="cat-body">
 <ul class="list">
   <li>
     <a href="../yizhou-51ke/">
@@ -214,9 +265,15 @@
     </a>
   </li>
 </ul>
+  </div>
+</section>
 
-<h2 class="sec">三 · 动手前对照</h2>
-
+<section class="cat" data-cat="manual">
+  <button class="cat-hd" type="button" aria-expanded="false">
+    <span>三 · 动手前对照</span>
+    <span class="cat-meta"><span class="cat-lbl" data-closed="1 篇">1 篇</span><svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></span>
+  </button>
+  <div class="cat-body">
 <ul class="list">
   <li>
     <a href="../workbuddy-manual/">
@@ -226,6 +283,8 @@
     </a>
   </li>
 </ul>
+  </div>
+</section>
 
 <div class="note">
   <h3>小提醒</h3>
@@ -248,6 +307,59 @@
   apply();
   document.getElementById('plus').onclick=function(){ size+=1; apply(); };
   document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+
+  var CAT_KEY='k_index_open_cat';
+  var cats=Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  function setOpen(sec, open){
+    sec.classList.toggle('open', open);
+    var btn=sec.querySelector('.cat-hd');
+    var lbl=sec.querySelector('.cat-lbl');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lbl.textContent=open ? '收起' : lbl.getAttribute('data-closed');
+  }
+  function saveOpen(id){
+    try{
+      if(id) sessionStorage.setItem(CAT_KEY, id);
+      else sessionStorage.removeItem(CAT_KEY);
+    }catch(e){}
+  }
+  cats.forEach(function(sec){
+    var btn=sec.querySelector('.cat-hd');
+    btn.addEventListener('click', function(){
+      var wasOpen=sec.classList.contains('open');
+      if(wasOpen){
+        var topBefore=sec.getBoundingClientRect().top;
+        setOpen(sec, false);
+        saveOpen('');
+        if(topBefore < 0){
+          var y=sec.getBoundingClientRect().top + window.pageYOffset - 12;
+          window.scrollTo(0, Math.max(0, y));
+        }
+        return;
+      }
+      var hadOtherOpen=false;
+      cats.forEach(function(other){
+        if(other !== sec && other.classList.contains('open')){
+          setOpen(other, false);
+          hadOtherOpen=true;
+        }
+      });
+      setOpen(sec, true);
+      saveOpen(sec.getAttribute('data-cat'));
+      if(hadOtherOpen){
+        var y2=sec.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo(0, Math.max(0, y2));
+      }
+    });
+  });
+  try{
+    var saved=sessionStorage.getItem(CAT_KEY);
+    if(saved){
+      cats.forEach(function(sec){
+        if(sec.getAttribute('data-cat') === saved) setOpen(sec, true);
+      });
+    }
+  }catch(e){}
 })();
 </script>
 </body>
