@@ -114,32 +114,36 @@
   ul.list{list-style:none;margin:0;padding:0;}
   ul.list li{border-bottom:1px solid var(--rule);}
   ul.list a{
-    display:block;padding:20px 26px 20px 0;position:relative;
+    display:block;padding:18px 0 16px;position:relative;
     color:var(--ink);text-decoration:none;
     -webkit-tap-highlight-color:transparent;
   }
   ul.list a:active{background:var(--paper-2);}
   ul.list a::after{
-    content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);
-    color:var(--ochre-soft);font-size:1.5em;line-height:1;
+    content:"›";position:absolute;right:0;top:17px;
+    color:var(--ochre-soft);font-size:1.35em;line-height:1.3;
+  }
+  .hd{
+    display:flex;align-items:baseline;gap:.5em;
+    margin:0 0 6px;padding-right:20px;
   }
   .no{
-    font-size:.72em;letter-spacing:.08em;color:var(--ochre);
-    font-weight:500;display:block;margin:0 0 4px;
-    font-variant-numeric:tabular-nums;
+    flex:0 0 auto;
+    font-size:.84em;letter-spacing:.02em;color:var(--ochre);
+    font-weight:600;font-variant-numeric:tabular-nums;
   }
   .tt{
+    flex:1;
     font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
-    font-size:1.06em;line-height:1.55;font-weight:600;display:block;
-    margin:0 0 6px;
+    font-size:1.06em;line-height:1.5;font-weight:600;
   }
   .mm{
     font-size:.82em;color:var(--ink-2);line-height:1.7;display:block;
   }
   .sub{
-    font-size:.70em;color:rgba(75,67,53,.52);line-height:1.5;
-    letter-spacing:.02em;display:block;margin:8px 0 0;
-    font-variant-numeric:tabular-nums;
+    font-size:.68em;color:rgba(75,67,53,.48);line-height:1.4;
+    letter-spacing:.03em;display:block;margin:8px 0 0;
+    text-align:right;font-variant-numeric:tabular-nums;
   }
 
   .note{
@@ -183,58 +187,51 @@
 <ul class="list">
   <li>
     <a href="../yizhou-topic-xuanti/">
-      <span class="no">专题 01</span>
-      <span class="tt">选题从哪来</span>
+      <span class="hd"><span class="no">01</span><span class="tt">选题从哪来</span></span>
       <span class="mm">做视频前怎么找热门话题、怎么把没用的候选一条条删掉，再让 AI 陪着挑出最值得拍的那条。</span>
-      <span class="sub">取材 6 节课 · 2026.4–2026.11</span>
+      <span class="sub">6 课 · 26.4–11</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-workbuddy/">
-      <span class="no">专题 02</span>
-      <span class="tt">WorkBuddy 与个人代理实操</span>
+      <span class="hd"><span class="no">02</span><span class="tt">WorkBuddy 与个人代理实操</span></span>
       <span class="mm">腾讯的 WorkBuddy 怎么替你读写文件、定时干活，哪些活现在能放心交给它，哪些坑先别踩。</span>
-      <span class="sub">取材 10 节课 · 2026.7–2026.11</span>
+      <span class="sub">10 课 · 26.7–11</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-knowledge/">
-      <span class="no">专题 03</span>
-      <span class="tt">知识库怎么搭</span>
+      <span class="hd"><span class="no">03</span><span class="tt">知识库怎么搭</span></span>
       <span class="mm">怎么把自己的旧资料整理进电脑文件夹让 AI 越用越懂你，顺便讲清腾讯 ima 和付费会员值不值得买。</span>
-      <span class="sub">取材 10 节课 · 2025.1–2026.11</span>
+      <span class="sub">10 课 · 25.1–26.11</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-skill/">
-      <span class="no">专题 04</span>
-      <span class="tt">自己造 Skill</span>
+      <span class="hd"><span class="no">04</span><span class="tt">自己造 Skill</span></span>
       <span class="mm">把你平时反复叮嘱 AI 的做法存成固定模板，以后开口就照着干；附怎么挑现成模板，以及装太多变慢怎么办。</span>
-      <span class="sub">取材 10 节课 · 2026.3–2026.11</span>
+      <span class="sub">10 课 · 26.3–11</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-traffic/">
-      <span class="no">专题 05</span>
-      <span class="tt">流量机制与算法</span>
+      <span class="hd"><span class="no">05</span><span class="tt">流量机制与算法</span></span>
       <span class="mm">抖音、视频号、小红书各自怎么推流，为什么拍太短反而没流量，以及不想露脸可以试试的公众号贴图号。</span>
-      <span class="sub">取材 9 节课 · 2024.12–2026.11</span>
+      <span class="sub">9 课 · 24.12–26.11</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-positioning/">
-      <span class="no">专题 06</span>
-      <span class="tt">账号定位与 IP</span>
+      <span class="hd"><span class="no">06</span><span class="tt">账号定位与 IP</span></span>
       <span class="mm">做个人账号前先想清流量来了卖什么，怎么找到让人记住的标签，以及拍视频时哪些红线碰不得。</span>
-      <span class="sub">取材 10 节课 · 2024.12–2026.10</span>
+      <span class="sub">10 课 · 24.12–26.10</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-topic-models/">
-      <span class="no">专题 07</span>
-      <span class="tt">国产模型实操</span>
+      <span class="hd"><span class="no">07</span><span class="tt">国产模型实操</span></span>
       <span class="mm">DeepSeek、Kimi、智谱、千问、混元、豆包这六家各自适合干什么活，普通人怎么用最省事，费用怎么省下来。</span>
-      <span class="sub">取材 14 节课 · 2026.5–2026.11</span>
+      <span class="sub">14 课 · 26.5–11</span>
     </a>
   </li>
 </ul>
@@ -250,34 +247,30 @@
 <ul class="list">
   <li>
     <a href="../yizhou-51ke/">
-      <span class="no">第五十一课</span>
-      <span class="tt">从会聊天到替你上班，先养一个自己的个人代理</span>
+      <span class="hd"><span class="no">51</span><span class="tt">从会聊天到替你上班，先养一个自己的个人代理</span></span>
       <span class="mm">手机上用蚂蚁灵光管生活杂事，电脑上用腾讯 WorkBuddy 干正经工作，再讲放手让 AI 动手前必须设好的安全限制。</span>
-      <span class="sub">2026.11.28 · 99 分钟</span>
+      <span class="sub">26.11.28 · 99 分</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-50ke-r7/">
-      <span class="no">第五十课</span>
-      <span class="tt">用 AI 做爆款，Anthropic 上市，2027 前景分析</span>
+      <span class="hd"><span class="no">50</span><span class="tt">用 AI 做爆款，Anthropic 上市，2027 前景分析</span></span>
       <span class="mm">刷到热搜为什么不能照着念、自己平时怎么攒素材，顺带聊了 Anthropic 上市和 2027 年的几个方向。</span>
-      <span class="sub">2026.11.21 · 96 分钟</span>
+      <span class="sub">26.11.21 · 96 分</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-49ke/">
-      <span class="no">第四十九课</span>
-      <span class="tt">让两个 AI 互辩一轮，爆款才出得来</span>
+      <span class="hd"><span class="no">49</span><span class="tt">让两个 AI 互辩一轮，爆款才出得来</span></span>
       <span class="mm">别只问一个 AI，让两个 AI 互相挑刺再拍板；还演示了怎么趁夜里让电脑自己跑完一批活。</span>
-      <span class="sub">2026.11.14 · 96 分钟</span>
+      <span class="sub">26.11.14 · 96 分</span>
     </a>
   </li>
   <li>
     <a href="../yizhou-48ke/">
-      <span class="no">第四十八课</span>
-      <span class="tt">三份旧稿建好知识库，3.9 亿字账单只花十三块四</span>
+      <span class="hd"><span class="no">48</span><span class="tt">三份旧稿建好知识库，3.9 亿字账单只花十三块四</span></span>
       <span class="mm">新手拿三份自己的旧稿就能把知识库搭起来，顺带拆了他怎么把原本很贵的模型费用压到十几块钱。</span>
-      <span class="sub">2026.11.7 · 94 分钟</span>
+      <span class="sub">26.11.07 · 94 分</span>
     </a>
   </li>
 </ul>
@@ -293,8 +286,7 @@
 <ul class="list">
   <li>
     <a href="../workbuddy-manual/">
-      <span class="no">上手手册</span>
-      <span class="tt">WorkBuddy 上手手册</span>
+      <span class="hd"><span class="tt">WorkBuddy 上手手册</span></span>
       <span class="mm">从用哪个微信登录、文件夹建在哪、权限怎么选，到发给它的第一句话怎么说，一步步照着点就行。</span>
     </a>
   </li>
