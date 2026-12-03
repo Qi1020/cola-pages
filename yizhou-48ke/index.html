@@ -341,7 +341,7 @@
   <p>为了让所有项目都能拿到 90% 以上的缓存命中，他做了一份《AI 缓存优化执行手册（WorkBuddy / Codex 实战版）》，直接拖进编程助手里让 AI 照着改代码。手册里的五条铁律是：第一，静态规则和参考资料全部前置，时间戳、UUID、状态等动态变量统统挪到最末尾；第二，冻结工具链（Tools / Functions）的顺序与描述，消除动态无序加载；第三，上下文改为会话追加模式，绝不每轮重写前文；第四，核查统计口径，别把缓存 Token 重复算进分母；第五，输出修改 Diff 与三轮缓存验证代码。</p>
   <figure class="slide">
     <img src="./assets/005-screen-15-缓存优化手册.jpg" alt="课上内部文档：AI 缓存优化执行手册（WorkBuddy / Codex 实战版）" loading="lazy">
-    <figcaption><em>课上内部文档</em>《AI 缓存优化执行手册》原件，把文档拖进 WorkBuddy 或 Codex 直接发那段架构师指令就能自动重构。点一下图片，再点一下画面可以放大看清全文。</figcaption>
+    <figcaption><em>课上内部文档</em>《AI 缓存优化执行手册》原件，把文档拖进 WorkBuddy 或 Codex 直接发那段架构师指令就能自动重构（点击图片可放大）。</figcaption>
   </figure>
   <p>云端省了文字钱，视频 B-roll 和插画如果全走云端还是贵。他点开那台顶配 Mac Studio 的本地 <strong>models</strong> 文件夹给人看，里面常驻三个主力模型，合计约 <strong>184.9 GB</strong>：一是 <strong>MiniMax-H3（144 GB）</strong>，用 h3.c 原生 Metal 方案编译，通过 1,768 项无模型自检，专门啃高画质文生视频与首尾帧控制（官方许可排除了美、欧、英、韩，中国大陆可合规本地部署）；二是 <strong>LTX-2.3-MLX-Q8（29.75 GB）</strong>，快速迭代主力，实测生成一条 5 秒双帧视频只要 <strong>58.33 秒</strong>，峰值内存占用 <strong>27.10 GiB</strong>；三是 <strong>Gemma-3-12B-MLX-4bit（8.07 GB）</strong>。旁边还测过 Wan2.1-14B（184.9G）、HunyuanVideo（144G）、Mochi-1（96.5G）、OpenSora-1.2（38.6G）、CogVideoX-5B（16.2G）。</p>
   <p>他们测商品视频时踩出一个很实在的经验：纯文字让 LTX 生成耳机容易出现结构变形，但<strong>“先拿商品实拍图或 Image2 生成首尾帧定型，再让本地模型做图生视频动镜头”</strong>，外形稳得多。为此他立了一份《本地视频优化项目计划书 v1》，每晚 <strong>21:00 到次日 05:00</strong> 自动跑：21:00–21:30 从爆款原创脚本库（工作日）或短剧分镜库（周末）挑 1 个真实案例，拆成 4–6 张镜头卡（写清用途、主体、唯一动作、相机行为、固定关系、失败条件）；21:30 起先用 Image2 生首尾帧，再串行跑本地 LTX 和 H3。最狠的是审片规矩：以前审片只抽三张截图就敢打通过，现在强制改成<strong>全帧序列审片</strong>——把每一帧都抽出来按时间顺序查，六维评分和硬失败原因分开存，绝不把“文件生成成功”当成“画面可用”。</p>
@@ -364,7 +364,7 @@
   <p>第三份是内部站 <strong>sanguosha.yizhou.chat</strong> 上的《四种工具，常见的 8 件事该交给谁？》。他把团队同时在跑的四套 Agent 工具按日常八件事拉了一张矩阵表，原则就一句：<strong>不用争谁最强，你已有的工作流不必全换，缺哪一段就补哪一段。</strong></p>
   <figure class="slide">
     <img src="./assets/005-screen-25-四工具八件事矩阵.jpg" alt="课上内部站：Hermes、OpenClaw、Grok Bot、Jev 四种工具常见 8 件事分工矩阵" loading="lazy">
-    <figcaption><em>课上内部站</em>把 Hermes（办公室）、OpenClaw（回消息）、Grok Bot（做草稿）、Jev（做判断）按日常 8 件事逐行对比。点一下图片，再点一下画面可以放大到两倍多慢慢看。</figcaption>
+    <figcaption><em>课上内部站</em>把 Hermes（办公室）、OpenClaw（回消息）、Grok Bot（做草稿）、Jev（做判断）按日常 8 件事逐行对比（点击图片可放大）。</figcaption>
   </figure>
   <p>四套工具在他们本机上的真实分工是这样的：<strong>Hermes（坐镇办公室的总管）</strong>攒了 <strong>223 个历史会话</strong>，带 <strong>6 个专业分身</strong>（研究、内容、分发、复盘、财务、运维），专跑几小时的长任务，每周六 15:00 自动做调研写周报已经连跑 8 周，主脑用 GPT-5.6 Sol，断了自动切 DeepSeek 顶上（微信通道已在 8 月 19 日移交 Trae Work）；<strong>OpenClaw（守在前台的通讯员）</strong>管着 <strong>10 个 Telegram 机器人</strong>长期在线，专职收发消息；<strong>Grok Bot（跑外勤的草稿员）</strong>在桌面和手机端接活，跨应用做研究、拉表格、交第一版可验收草稿，跑稳的 Skill 可以设成 Routine 定时触发；<strong>Jev（派单前的冷静守门员）</strong>不接消息也不聊天，只接收当次状态，专门输出 <strong>Noul / Choice / Score</strong> 三个判断原语和置信度，在定时流程动手前判断这件活值不值得派、该派给谁、风险高不高。</p>
   <p>最后十分钟他还顺手点开了三个自建内部站：一是<strong>《Rx 创新药 × mRNA × AI 医疗观察站 v1.1》</strong>，设成每 3 天自动循环更新（3-DAY LOOP），追踪个体化癌症 mRNA 疗法 V940 三期双终点与 AI 蛋白设计，按 L1 原料卖水人、L2 递送、L3 设备、L4 CRO/CDMO、L5 平台、L6 临床资产六层拆解，专门立了“防混淆清单”和“证据边界”（提醒有产品线不等于拿到订单）；二是<strong>《技能舟 SkillBoat（~/yizhou-skills）》</strong>，把自动发小红书、公众号全流程自动化、视频号分析、短视频脚本工坊、知识宫殿等全部封成一键可下载（<code>$ 下载 --pack</code>）的技能包；三是<strong>《斩杀线之下，大模型按任务选》</strong>，坚持“三周更新：先换候选，再换生产主力”的换模型纪律。</p>
