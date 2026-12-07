@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="李一舟《一舟一课3.0》第五十二课笔记：同一小时里跑通外贸工厂商业计划书、引流爆款稿和茶品牌技能包三件真活，人只在提需求和拍板两处露面，附机检复核清单与国产模型的看板成本。">
+<title>一节课同时开三个真活，人只在两处露面</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{
+    position:fixed;top:0;left:0;right:0;height:3px;
+    background:transparent;z-index:40;
+  }
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.62em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{
+    margin:26px 0 0;font-size:1em;color:var(--ink);
+  }
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  .quote{
+    margin:1.3em 0 0;padding:2px 0 2px 16px;
+    border-left:2px solid var(--ochre-soft);
+    color:var(--ink-2);font-style:normal;
+  }
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{
+    margin:1.7em 0 1.4em;padding:0;
+  }
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{
+    height:100%;background:#b8a58d;border-radius:2px;
+  }
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{
+    max-width:none;max-height:none;width:210%;cursor:zoom-out;
+  }
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  details.ts{
+    margin:36px 0 0;border-top:1px solid var(--rule);padding-top:18px;
+  }
+  details.ts summary{
+    cursor:pointer;font-size:.9em;color:var(--ochre);list-style:none;
+  }
+  details.ts summary::-webkit-details-marker{display:none;}
+  details.ts summary::after{content:" ＋";}
+  details.ts[open] summary::after{content:" －";}
+  details.ts ul{margin:14px 0 0;padding:0 0 0 2px;list-style:none;}
+  details.ts li{
+    font-size:.9em;color:var(--ink-2);line-height:1.8;
+    padding:7px 0;border-bottom:1px dotted var(--rule);
+  }
+  details.ts code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.92em;
+    color:var(--ochre);margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 第五十二课</p>
+  <h1>一节课同时开三个真活，<br>人只在两处露面</h1>
+  <div class="meta">
+    <span>课程：2026 年 12 月 5 日直播回放，约 92 分钟</span>
+    <span>这是一份听课笔记，观点属于讲课人，文末单独写了提醒</span>
+  </div>
+</header>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>上节课把个人代理拆成了工具选型和四步安全规矩，这节课一开场，讲课人几乎把幻灯片扔到了一边。整堂九十二分钟不到三页课件，剩下的时间全在真实桌面上同时开三个活，一份外贸工厂的三年商业计划书、一篇绕开违规线的引流爆款、一套给茶商用的品牌视觉技能包加网页看板。三个项目在后台一起跑，他一边切窗口拍板、改方向、盯成本，把「任务、自动化、循环」三个词当场演了一遍。</p>
+  <p>如果你平时用 AI 还停在开一个对话框一问一答，这节课最值得看的是两件事。他把人留在了整条流水线的哪两个位置上；以及模型跑偏、算错数、装不上工具的时候，他自己动手做了什么，又把什么推回给了机器。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">人只出手两次，提需求就占了九成</a></li>
+    <li><a href="#s2">三个模型编成小队，一个项目一个文件夹</a></li>
+    <li><a href="#s3">那家陶瓷厂，方案自己改了三次</a></li>
+    <li><a href="#s4">一篇不许违规的爆款稿怎么磨出来</a></li>
+    <li><a href="#s5">只用国产工具，九十分钟也交出看板</a></li>
+    <li><a href="#s6">顺带答的四个问题，条条关乎花钱</a></li>
+    <li><a href="#s7">能带走的四件事</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="h">人只出手两次，提需求就占了九成</h2>
+  <p>开场前七分钟他先定调子，借的是经济学里那个老问题，公司为什么存在。一件反复发生的活，每次都去外面零散找人，沟通和试错太贵，所以才要搭起一家公司养固定团队。放到个人工作上道理一样，大多数人每天干的事有七八成几乎没变化，真正会变的只有两三成，工作越来越像一圈接一圈的循环，把固定环节交给助理顺理成章。</p>
+  <p>接着他重新拉出上节课那张多模型协作图，把整条线压成一句话。查资料、两个模型各自出方案、汇总对比、定接口、写代码、交叉审查、自动测试，一直到合并发布、核实线上，中间所有活都在陆续交给智能体，真人只在两个地方露面，开头说出来要干什么，中间看方案拍板。</p>
+  <p>这套分工反过来把人逼到一个很尴尬的角落。既然执行越来越便宜，值钱的只剩挑对问题。他在课上给了个很重的判断，在眼下的商业活动里，发现并说清一个有价值的需求，权重已经占到 <strong>九成</strong>。提一个没意义的需求，后面花再多钱买算力、挂再多工具，也只是高射炮打蚊子。</p>
+  <p>为了讲清怎么找需求，他搬出自己学工业设计和汽车设计时的老本行，人因工程。当年设计汽车前脸、门把手和内饰，连关门的声音都要专门调，奔驰大 G 关门像枪栓上膛，雷克萨斯关门像保险箱合上，听着厚重踏实，声音直接影响这台车卖不卖得上价。落到今天用 AI 做事，好需求绕不开三样东西，盯住人的真实感受，顾及美感，再想一想两三年甚至五年以后它还会不会过时。</p>
+  <p class="aside"><b>他自己怎么找需求。</b>课上的演示全从弹幕里随手抽行业，还专挑自己完全没干过的，外贸陶瓷厂、封闭式减肥训练营、茶品牌，理由是不熟的行当才演得出真实反应，熟悉的业务容易取巧。</p>
+</section>
+
+<section id="s2">
+  <h2 class="h">三个模型编成小队，一个项目一个文件夹</h2>
+  <p>正式动手前他先亮了工具习惯。在 Codex 里开新活只选构建模式，几乎不用聊天窗口，因为聊天聊完就散了，真干活必须落进硬盘，一个项目建一个独立文件夹，进度文档、检索证据、最终成品全堆在同一目录下。</p>
+  <p>贯穿全课的核心技能叫「御三家」，也是技能舟里新上架的第 <strong>74</strong> 个免费技能包。做法很直白，三个主力模型各干最顺手的活。Claude Opus 5.5 坐镇总控，管拆解和验收；GPT 系列的 Astra 6.2 干脏活累活，跑数据、算财务表；Gemini 4 Neon 负责视觉设计、信息收集和正文写作。用不了海外三家也没关系，他同时做了一套 WorkBuddy 上的国内替代分工，智谱 GLM 5.4 当总控，Kimi K3.1 管视觉和设计，DeepSeek V4.1 Flash 因为便宜量大，专门扛资料搜集和长程执行。</p>
+  <p>有学员问他以前爱用命令行，这节课怎么换成 Claude 桌面客户端了。他解释了两个入口的区别，两者调的是同一套模型和工具，差别只在项目周期。要连着跑两三天、得随时看进度和上下文用量的长期活，放客户端里管着省心，右边那栏会实时亮出 100 万上下文的占用量；当天开、当天写完就收摊的单次活，比如写一篇文案，直接对着文件夹开终端更快。</p>
+  <p>他还顺手教了个装技能包的省事办法。技能舟上挂着九大类共 74 个免费技能，用不着一个个点下载再手动配，直接把网址甩进 WorkBuddy，让它读出来装进本地环境就行，让 AI 去替你打理 AI。</p>
+</section>
+
+<section id="s3">
+  <h2 class="h">那家陶瓷厂，方案自己改了三次</h2>
+  <p>第一个真活是从评论区随手抽的，一家做外贸的陶瓷工厂。提需求时他不写工整的长提示词，直接对着麦克风口述，假设是一家景德镇二十年老厂，靠来单加工，年销售额约 <strong>1500 万</strong>，利润不到百万，第一年想冲到 2000 万销售额、守住 10% 纯利，手头预算只有 <strong>20 万到 50 万</strong>。</p>
+  <p>第一轮方案回来得很快。AI 先替工厂算了一笔账，利润要从大约 90 万涨到 200 万、翻 2.2 倍，收入却只涨 33%，继续多接来单根本算不过来，只能改单价结构。于是它给的方向叫「景德镇设计实验室」，瞄准海外餐厅、精品酒店、咖啡馆、室内设计师和独立品牌，接 100 到 500 件小批量定制，30 天出样，靠原有 1500 万代工按 5% 保底挣 75 万，再靠新增 500 万定制按 25% 净贡献挣 125 万。预算也拆得克制，10 万到 18 万做海外获客，8 万到 15 万搭快速打样小线，2 万到 5 万上轻量管理系统，明确不买大窑炉，不上重型 ERP。</p>
+  <p>最关键的一幕出现在流程停下来等他拍板。小批量定制他认了，但方案里写着先收一笔设计开发费，他当场否掉。理由很现实，眼下海内外客户手头都紧，上来就收设计费大概率把人吓跑。他换了条路，从预算里匀出 10 万到 20 万帮厂长做海外加微信的自媒体，先把专业形象立起来；设计费不单独收，用 AI 低成本先出三五套方案给客户挑，成交后再把这笔时间成本揉进订单价格里。</p>
+  <p>把这两条指令喂回去，AI 没有一味顺从，反而自己补了两条风险报上来。老板账号通常要跑 <strong>6 到 12 个月</strong>才出询单，第一年冲 2000 万不能指望它扛大梁，财务表得把存量订单和自媒体新客分开算；AI 画出来的陶瓷效果图常带着现实窑炉根本烧不出来的釉色和器型，发给客户前必须由懂行设计师把关。</p>
+  <p>顺着市场检索往下挖，数据又逼着方案改了一轮。海外客户联系主力是 WhatsApp、Instagram 和邮件，微信只适合华人买手和国内中间商；欧盟反倾销税在 13% 到 36%，英国和美国关税都在三成以上，加上 2026 年 4 月 1 日起建筑陶瓷出口退税取消，日用瓷退税一旦有变还会少掉 81 万净利。主攻市场于是改成了关税只有 <strong>5%</strong> 的中东，辅以澳洲、日韩和美国高端客户。</p>
+  <p>到下课前第一批成果已经落盘。老板人设放弃了生硬的英语脱口秀路线，改成强视觉、弱口播、配双语字幕的制造合伙人，附 30 条选题规划；管理系统不写代码，直接拿飞书多维表格搭 7 张表试跑两周；财务模型算清第一年实际投入 32 万，同时点出整个计划的命门在于「20 家客户每家下 4 单定制」，定制单价跌两成，净利就掉到 114 万。最后做汇报幻灯片时他特意避开昂贵的 Opus，让 Gemini 和 GPT 一起干，用网页形式先出三套不同风格的 5 页样稿，选定再扩成完整版。</p>
+  <p class="aside"><b>钱是当场念出来的。</b>两个大活跑到中段，他看了一眼接口余额，从 12 美元掉到 6 美元，约合人民币 42 元。早年带团队做一套商业咨询报告要磨一个月、花 10 万到 15 万，如今一个下午出初版，三天修完，算力成本落在几十到两百元。</p>
+</section>
+
+<section id="s4">
+  <h2 class="h">一篇不许违规的爆款稿怎么磨出来</h2>
+  <p>第二个活在终端里同步开的，给一家封闭式减肥训练营写引流爆款。他挑这个行业也是故意上难度，减肥类内容在平台上极容易踩线，轻则暗中限流，重则封号，他反复提醒学员可以不爆款，但千万别违规。</p>
+  <p>绕行的办法很干脆，正文完全不提减肥和训练营，改成盯住近七天的健康生活与民生热点，面向 35 到 55 岁一二三线城市女性，先站在她们的处境里把话说透。分工照旧，Opus 5.5 主持选题会，Astra 6.2 去外部热榜翻 <strong>541 条</strong>健康女性相关线索、拼事实卡和逻辑链，定稿写作交给 Gemini 4 Neon。</p>
+  <p>中途出了个小插曲。模型一上来先去翻他电脑本地的知识库和旧爆款库，他立刻喊停，明说别碰本地隐私文件，只查外部高级信息源里的近期热搜。很快第一轮选题清单吐了出来，Astra 跑了 268 秒、输出 8378 个词元，筛出 <strong>13 个</strong>选题，P0 四个、P1 五个、P2 四个。所有选题围着同一句总主张转，35 岁以后女人身材走样，很少怪嘴馋或懒，根子在于每天饭最后吃、觉最晚睡，从来没把自己排进日程里。能进 P0 的稿子要同时过五道槛，本周热度还在、有官方或一手来源、戳中目标人群处境、能自然通到总主张，而且合规风险可控。</p>
+  <p>流程又一次停在拍板节点。他从四个 P0 里勾了两个，一个是热搜里麦琳独居瘦了近 40 斤，另一个是中餐申遗成功与家里常年做饭的女人。选完没有马上出稿，而是进了「选题会深度辩论」，AI 一轮只抛一个问题，逼着人把自己的真态度说出来。它甚至当场唱反调，指出 35 到 55 岁女性恰恰是当年在节目里骂麦琳最凶的一批人，拿她开头会不会让人直接划走。</p>
+  <p>他口述回了三轮。一不躲争议，正反交锋才出流量，只认她确实瘦下来了这个可见结果；二不鼓吹普通人离家出走，换成每天给自己留五分钟、十分钟，或者下午半小时独处喝茶看书；三在结尾不站道德高地评判谁对谁错，只做共情，让读者读完觉得轻松。</p>
+  <p>辩论结束，写作转到后台交给 Gemini 4 Neon，思考深度特意设成中等。他在问答环节也亮了选写作模型的底牌，单论中文文笔 Gemini 4 Carbon 最好但太贵，综合效果和成本最划算的是 Neon，想有人情味选中等思考，想偏理性分析就切高思考；只用国内模型的话 Kimi K3.1 Pro 写得不错，DeepSeek 眼下在文章质感上还差一截。</p>
+  <figure class="slide">
+    <img src="./assets/103-screen-18-机检长句占比与成本.jpg" alt="终端界面：初稿机检复核清单，标出长句占比 48%、爆款区间 18 到 33%，以及底部显示上下文与费用 10.21 元的状态栏" loading="lazy">
+    <figcaption><em>课程实操画面 89:31</em>初稿回来之后自动跑的复检清单，最底下一行是本单的真实开销（点击图片可放大）</figcaption>
+  </figure>
+  <p>这张终端截图是整节课最值得停下来细看的画面。初稿 <strong>154 秒</strong>就交回来了，但流程没直接交卷，而是自动跑了一遍去 AI 味复检。终端报出四处硬伤，长句占比高达 <strong>48%</strong>，而他们测出来的爆款稿安全区间是 18% 到 33%；删掉两处假互动和导航句；B 站两条视频播放量合计明明是 8.1 万，稿子里随手写成了七八万；再砍两句空话。</p>
+  <p>这里有个容易做错的细节。发现毛病以后，主控模型自己不动手重写，而是把修改清单打回给原写作模型做局部修补，免得换个模型把原本顺手的文风改碎。屏幕最底下一行状态栏把这单活的成本记在明面上，Opus 5.5 占了 28% 上下文，输入 281.2K、输出 82，总共 <strong>10.21 元</strong>。</p>
+</section>
+
+<section id="s5">
+  <h2 class="h">只用国产工具，九十分钟也交出看板</h2>
+  <p>演示完两套海外旗舰组合，弹幕里不少同学问，手头只有腾讯 WorkBuddy、只用国内模型行不行。他当场点开 WorkBuddy 开了第三个活，替做绿茶、白茶、岩茶、黑茶的学员造一个可复用的「采茶人」技能包，要求生成品牌档案、Logo、口号、核心人群、店面装修和市场大盘六个模块，还要自带一个本地浏览器看板，边聊边把素材画出来。</p>
+  <p>启动第一步就撞了个小墙，当前环境的 WorkBuddy 找不到御三家的技能文件。他压根没自己去翻目录配环境，切回另一边的 Codex 下了句指令，把技能文件拷到桌面并修好 WorkBuddy 的调用配置。过了一会儿切回来，WorkBuddy 已经自己接上国产三模型组合，一路把六个模块跑完了，到下课前共消耗 <strong>555.47 积分</strong>。</p>
+  <figure class="slide">
+    <img src="./assets/103-screen-19-云岭茶事VI看板.jpg" alt="本地网页看板：云岭茶事品牌 VI 六个模块全部完成，下方列出市场大盘的五项变化与不同机构口径差异提醒" loading="lazy">
+    <figcaption><em>课程实操画面 91:35</em>WorkBuddy 只用国产模型做出来的品牌看板，六个模块全上板，表格下面还留了一条口径警告（点击图片可放大）</figcaption>
+  </figure>
+  <p>看板在本地浏览器打开时，完成度已经显示六个模块全部上板，右上角挂着导出单文件和打印。市场大盘那一块没有泛泛喊口号，直接排出五件带出处的变化。传统茶叶内销额在 2022 年见顶 <strong>3395 亿</strong>后连跌三年，2025 年落到 3099 亿；新茶饮增速从 6.4% 降到 5.7%，2026 年预计只剩 3.1%，2025 年全国门店净减 2.93 万家，霸王茶姬同店销售额连续四个季度为负；2025 年 3 月 1 日施行的茶叶包装新规把层数卡在 3 层以内，200 元以上产品若包装成本超过售价 15%，禁用贵金属和红木。</p>
+  <p>更让人放心的是表格底下专门留了一条口径警告。同样叫新茶饮市场规模，2025 年红餐报 <strong>1957 亿</strong>、灼识报 3600 亿、艾媒报 3749 亿，不同机构差出快一倍，协会内部的茶叶内销额也有两个版本。看板明文提醒对外引用时只认一家并注明出处，不能混着拼。</p>
+  <p>看到第一版已经像模像样，他又顺手演了一次循环迭代。直接追一句新要求，让这套技能以后每个月自动刷新一次市场数据，再把茶百道这类热门新茶饮品牌的特点、营收和能借用的做法补进看板里。</p>
+</section>
+
+<section id="s6">
+  <h2 class="h">顺带答的四个问题，条条关乎花钱</h2>
+  <p>三个项目在后台来回切屏的间隙，他顺带答了几个高频问题，每条都直接关系到省钱和避坑。</p>
+  <p><strong>要不要为了学 AI 先买一堆会员。</strong>动手能力一般、刚入门的同学不必急着折腾海外账号和美元信用卡。买一个每月 <strong>100 到 300 元</strong>的 WorkBuddy 套餐，里面已经打包了混元、智谱、Kimi、DeepSeek、MiniMax 和小米等主流模型，用现成技能跑出来的文案和方案，应付多数日常业务够用。</p>
+  <p><strong>订阅了海外工具，用量漏得太快。</strong>有同学反映每月 30 美元的 Grok Bot 还没怎么干活就耗掉四成。他当场打开自己的界面支招，后台装了二十多个分身，藏起 17 个不常用的，只把最常用的 5 到 7 个留在顶上；而且不用人手工整理，直接吩咐里面的「船长」按使用频率动态排布、少用的藏起来少调用。</p>
+  <p><strong>能不能用 AI 理财和炒股。</strong>他态度很坚决，至少未来半年内不建议，更别加杠杆。一边是近来市场波动太剧烈，一边是拿一个自己还没摸透的新工具去碰高风险的真金白银，大概率是亏钱，先把工具练熟，在业务里省人力、挣确定性的钱更稳妥。</p>
+  <p><strong>一百多节课，从哪儿开始补。</strong>整套课累计已超过 100 节，按每节一个半小时算差不多 9000 分钟，从头补根本看不完。最省力的顺序是先看圈子里的置顶贴和模型对照网站，往前只追最近 5 到 10 节 AI 实操课，再挑 3 到 5 节自己要做的那类流量平台课跟着上手。工具熟了，回头看今天这种多线并发的演示，所有环节自然就接上了。</p>
+</section>
+
+<section id="s7">
+  <h2 class="h">能带走的四件事</h2>
+  <ol class="take">
+    <li>开工之前先想清楚需求值不值得做。模型和算力现在都不贵，贵的是把力气花在一件没人要看的事上，三个演示能跑通，靠的全是需求本身立得住。</li>
+    <li>一个项目一个文件夹，让它把所有过程和证据落进盘里，别在聊天窗口里跑大活。这样你随时能回头看它查了什么、算错在哪一步。</li>
+    <li>发现文案有毛病，让总控模型出清单，把修改打回给原来那个写作模型去改。<strong>换一个模型重写，风格会散。</strong></li>
+    <li>对外引用数据只认一家口径并注明出处。新茶饮规模三家差出快一倍这件事，AI 自己都会在页脚提醒你，但前提是你在提示里要求它标清来源。</li>
+  </ol>
+</section>
+
+<details class="ts">
+  <summary>如果听了原课，这几处值得再听一遍</summary>
+  <ul>
+    <li><code>05:20</code> 拿汽车关门声音举例讲人因工程，以及好需求要看的三件事</li>
+    <li><code>11:24</code> 御三家的分工讲法，以及 WorkBuddy 上的国内替代版怎么排</li>
+    <li><code>14:34</code> 对着麦克风口述一份完整的商业计划书需求，没写一句工整提示词</li>
+    <li><code>34:55</code> 方案里那句利润从 90 万到 200 万怎么算出来的，单价结构为什么必须改</li>
+    <li><code>37:59</code> 否掉先收设计费，换成给老板做自媒体并把设计成本打进订单</li>
+    <li><code>49:12</code> AI 自己补的两条风险，老板账号见效慢、效果图烧不出来</li>
+    <li><code>55:16</code> 关税和退税怎么把主攻市场从欧美改到中东澳洲日韩</li>
+    <li><code>67:51</code> 选题会深度辩论，AI 一轮只问一题，还会主动唱反调</li>
+    <li><code>89:31</code> 机检复核清单，长句占比 48% 是怎么被判不合格的</li>
+    <li><code>91:35</code> 国产模型跑出来的茶品牌看板，以及页脚那条口径警告</li>
+  </ul>
+</details>
+
+<div class="note">
+  <h3>关于这份笔记</h3>
+  <p>文里的判断、数字和工具看法都出自讲课人，不代表整理者的看法。价格、模型档位、积分消耗都属于上课那天（二〇二六年十二月五日）的情况，隔一两周就可能变，动手前以官网为准。</p>
+  <p>原声里有几个词被听岔了，比如把御三家听成「玉三加」、把 Gemini 听成「JM9」、把 Astra 听成「Ostras」、把 WorkBuddy 听成「workbody」、把选题会听成「选题会/竹字稿」，文里照屏幕上的原字改回来了。另外课上口述的现有利润被听成 180 万，屏幕上那份计划书写的是约 90 万，这里按屏幕原数字写。</p>
+</div>
+
+<footer>笔记整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='k52_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+</body>
+</html>
