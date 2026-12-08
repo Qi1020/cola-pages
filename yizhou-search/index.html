@@ -89,7 +89,6 @@ var catEl = document.getElementById('cat');
 var statEl = document.getElementById('stat');
 var slidesLoaded = {}, slidesLoading = {};
 
-function fmtDur(s){ if(!s) return ''; var m=Math.round(s/60); return m+' 分钟'; }
 function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
 function hl(text, q){
   var t = esc(text);
@@ -114,7 +113,7 @@ function render(){
       '<button class="hd" aria-expanded="false">' +
         '<div class="line"><span class="no">' + idx + '</span>' +
         '<span class="tt">' + hl(d.title, q) + '</span></div>' +
-        '<div class="meta">' + (d.date || '') + (d.dur ? ' · ' + fmtDur(d.dur) : '') + '</div>' +
+        '<div class="meta">' + (d.date || '') + '</div>' +
       '</button>' +
       '<div class="body">' +
         '<div class="f"><span class="fl">讲了什么</span><p class="fp">' + hl(d.what, q) + '</p></div>' +
