@@ -293,6 +293,24 @@
   /* 标题前的短横线拉开一点距离，别和首字抢位置 */
   h2.h::before{margin-right:15px;width:18px;opacity:.85;}
 </style>
+<!-- site-meta:begin -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="流量机制与算法">
+<meta property="og:description" content="流量机制与算法：平台如何排座次、三个算法误区、视频号慢热推流与贴图号红利。">
+<meta property="og:url" content="https://qi1020.github.io/cola-pages/yizhou-topic-traffic/">
+<meta property="og:image" content="https://qi1020.github.io/cola-pages/yizhou-topic-traffic/assets/057-11.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a4f2b'/%3E%3Cpath d='M7 21h18M10.5 21c0-5.5 2.6-9 5.5-9s5.5 3.5 5.5 9' stroke='%23f7f2e7' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- site-meta:end -->
+/* site-nav-css:begin */
+.site-back{margin:14px 0 0;font-size:.84em;line-height:1.8}
+.site-back a,.site-nav a{color:var(--ochre,#8a4f2b);text-decoration:none}
+.site-back a:hover,.site-nav a:hover{text-decoration:underline}
+.site-nav{margin:36px 0 0;padding:18px 0 0;border-top:1px solid var(--rule,#e0d6c2);
+  font-size:.86em;line-height:2;color:var(--ink-2,#5d5346)}
+.site-nav p{margin:0 0 6px}
+.site-nav .sn-rel span{color:var(--ochre-soft,#b08a63);letter-spacing:.06em;margin-right:10px}
+.site-nav .sn-rel a{margin-right:14px;white-space:nowrap}
+/* site-nav-css:end */
 </head>
 <body>
 <div class="bar"><em id="prog"></em></div>
@@ -305,6 +323,7 @@
     <span>文中所有原话、数字与时间点，均已回查原始文字稿和课件截图</span>
   </div>
 </header>
+<p class="site-back"><a href="../yizhou-notes/">← 全部笔记</a></p>
 
 <div class="fontrow">
   <span>觉得字小？</span>
@@ -571,6 +590,7 @@
   <p>这一篇不是某一节课的笔记，是把多节课里讲同一件事的地方接起来，所以会有同一段话里出现两个不同月份的情况，那是讲课人在不同课上反复讲同一件事。</p>
   <p>文里的判断、数字和产品看法都出自讲课人，不代表整理者的看法。价格、模型档位、订阅优惠、平台规则都属于上课那几天的行情，隔一两周就可能变，动手前以官网为准。</p>
   <p>录音转写里有几个词被听岔了，比如把 WorkBuddy 听成「workbody」、把技能舟听成「技能周」、把昇腾听成「升腾」。引用时已经照屏幕上的原字改回来，凡是没能在画面上核实的，宁可写得保守，也没替他把话补全。</p>
+  <p>本篇的平台推流规则、限流口径和获客成本数字都出自课程当天（取材 2024 年 12 月到 2026 年 11 月）。平台没有公开算法，这些无法逐条核对，实操前以平台最新公告和自家后台数据为准。</p>
 </div>
 
 <footer>专题整理 · 2026 年 12 月</footer>
@@ -585,7 +605,7 @@
 
 <script>
 (function(){
-  var root=document.documentElement, KEY='k_topic05_font';
+  var root=document.documentElement, KEY='yizhou_font';
   var size=parseInt(localStorage.getItem(KEY)||'20',10);
   var fz=document.getElementById('fz');
   function apply(){
@@ -672,5 +692,9 @@
   lb.addEventListener('click',closeLb);
 })();
 </script>
+<nav class="site-nav" id="site-nav">
+<p class="sn-home"><a href="../yizhou-notes/">← 全部笔记</a></p>
+<p class="sn-rel"><span>接着看</span><a href="../yizhou-topic-positioning/">账号定位与 IP</a><a href="../yizhou-topic-xuanti/">选题从哪来</a><a href="../yizhou-50ke-r7/">第五十课：用 AI 做爆款</a></p>
+</nav>
 </body>
 </html>

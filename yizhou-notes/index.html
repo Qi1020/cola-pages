@@ -63,6 +63,18 @@
   .fontrow button:active{background:var(--paper-2);}
   .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
 
+  .recent{
+    margin:28px 0 0;
+  }
+  .recent h2{
+    margin:0 0 4px;
+    padding:0 0 14px;
+    border-bottom:1px solid var(--rule);
+    color:var(--ochre);
+    font-size:.86em;
+    letter-spacing:.12em;
+    font-weight:600;
+  }
   .cat{
     margin:18px 0 0;
   }
@@ -162,6 +174,24 @@
     body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
   }
 </style>
+<!-- site-meta:begin -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="一舟一课 3.0 · 听课笔记与专题">
+<meta property="og:description" content="李一舟《一舟一课 3.0》听课笔记和主题合集，手机上打开直接看。">
+<meta property="og:url" content="https://qi1020.github.io/cola-pages/yizhou-notes/">
+<meta property="og:image" content="https://qi1020.github.io/cola-pages/yizhou-topic-traffic/assets/057-11.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a4f2b'/%3E%3Cpath d='M7 21h18M10.5 21c0-5.5 2.6-9 5.5-9s5.5 3.5 5.5 9' stroke='%23f7f2e7' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- site-meta:end -->
+/* site-nav-css:begin */
+.site-back{margin:14px 0 0;font-size:.84em;line-height:1.8}
+.site-back a,.site-nav a{color:var(--ochre,#8a4f2b);text-decoration:none}
+.site-back a:hover,.site-nav a:hover{text-decoration:underline}
+.site-nav{margin:36px 0 0;padding:18px 0 0;border-top:1px solid var(--rule,#e0d6c2);
+  font-size:.86em;line-height:2;color:var(--ink-2,#5d5346)}
+.site-nav p{margin:0 0 6px}
+.site-nav .sn-rel span{color:var(--ochre-soft,#b08a63);letter-spacing:.06em;margin-right:10px}
+.site-nav .sn-rel a{margin-right:14px;white-space:nowrap}
+/* site-nav-css:end */
 </head>
 <body>
 
@@ -178,10 +208,40 @@
   <button id="plus" aria-label="放大字号">A+</button>
 </div>
 
-<section class="cat" data-cat="topics">
-  <button class="cat-hd" type="button" aria-expanded="false">
+<section class="recent">
+  <h2>最近更新</h2>
+  <ul class="list">
+    <li>
+      <a href="../yizhou-52ke/">
+        <span class="hd"><span class="no">52</span><span class="tt">个人助理的高级用法，怎么同时跑通三个真项目</span></span>
+        <span class="sub">单课 · 26.12.05</span>
+      </a>
+    </li>
+    <li>
+      <a href="../yizhou-51ke/">
+        <span class="hd"><span class="no">51</span><span class="tt">从会聊天到替你上班，先养一个自己的个人代理</span></span>
+        <span class="sub">单课 · 26.11.28</span>
+      </a>
+    </li>
+    <li>
+      <a href="../yizhou-topic-models/">
+        <span class="hd"><span class="no">07</span><span class="tt">国产模型实操</span></span>
+        <span class="sub">专题 · 取材到 26.11.28</span>
+      </a>
+    </li>
+    <li>
+      <a href="../yizhou-topic-skill/">
+        <span class="hd"><span class="no">04</span><span class="tt">自己造 Skill</span></span>
+        <span class="sub">专题 · 取材到 26.11.28</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="cat open" data-cat="topics">
+  <button class="cat-hd" type="button" aria-expanded="true">
     <span>一 · 专题长文</span>
-    <span class="cat-meta"><span class="cat-lbl" data-closed="7 篇">7 篇</span><svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></span>
+    <span class="cat-meta"><span class="cat-lbl" data-closed="7 篇">收起</span><svg class="cat-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></span>
   </button>
   <div class="cat-body">
 <ul class="list">
@@ -320,14 +380,14 @@
 
 <div class="note">
   <h3>小提醒</h3>
-  <p>里面写的都是李一舟在课上讲的方法和判断。软件价格、优惠活动、模型版本和平台规则隔一阵就会变，真要掏钱或实操之前，先看一眼官网最新页面；专题里容易过期的价格，都标了核对日期。</p>
+  <p>里面写的都是李一舟在课上讲的方法和判断。软件价格、优惠活动、模型版本和平台规则隔一阵就会变，真要掏钱或实操之前，先看一眼官网最新页面。专题里涉及价格的篇目（02、03、07）标了核对日期；04 和 05 讲的是平台规则，文末写明了哪些核过、哪些平台没公开只能按上课当天理解。</p>
 </div>
 
 <footer>笔记与专题整理 · 2026 年 12 月</footer>
 
 <script>
 (function(){
-  var root=document.documentElement, KEY='k_index_font';
+  var root=document.documentElement, KEY='yizhou_font';
   var size=parseInt(localStorage.getItem(KEY)||'19',10);
   var fz=document.getElementById('fz');
   function apply(){
@@ -388,7 +448,7 @@
     var saved=sessionStorage.getItem(CAT_KEY);
     if(saved){
       cats.forEach(function(sec){
-        if(sec.getAttribute('data-cat') === saved) setOpen(sec, true);
+        setOpen(sec, sec.getAttribute('data-cat') === saved);
       });
     }
   }catch(e){}
