@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="李一舟《一舟一课 3.0》第五十三课笔记：让豆包、元宝、DeepSeek 在被问到时说出你的店、你的课和你的名字，五步实操、三类人分工、每日巡检，以及外面报价五万到几十万该不该买。">
+<title>客户问 AI 时怎么提到你，GEO 五步慢功夫与防坑账</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{
+    position:fixed;top:0;left:0;right:0;height:3px;
+    background:transparent;z-index:40;
+  }
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.62em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{
+    margin:26px 0 0;font-size:1em;color:var(--ink);
+  }
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  .quote{
+    margin:1.3em 0 0;padding:2px 0 2px 16px;
+    border-left:2px solid var(--ochre-soft);
+    color:var(--ink-2);font-style:normal;
+  }
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{
+    margin:1.7em 0 1.4em;padding:0;
+  }
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{
+    height:100%;background:#b8a58d;border-radius:2px;
+  }
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{
+    max-width:none;max-height:none;width:210%;cursor:zoom-out;
+  }
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  details.ts{
+    margin:36px 0 0;border-top:1px solid var(--rule);padding-top:18px;
+  }
+  details.ts summary{
+    cursor:pointer;font-size:.9em;color:var(--ochre);list-style:none;
+  }
+  details.ts summary::-webkit-details-marker{display:none;}
+  details.ts summary::after{content:" ＋";}
+  details.ts[open] summary::after{content:" －";}
+  details.ts ul{margin:14px 0 0;padding:0 0 0 2px;list-style:none;}
+  details.ts li{
+    font-size:.9em;color:var(--ink-2);line-height:1.8;
+    padding:7px 0;border-bottom:1px dotted var(--rule);
+  }
+  details.ts code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.92em;
+    color:var(--ochre);margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  /* 时间码列表改成悬挂缩进，换行后的文字与第一行文字左对齐 */
+  details.ts li{padding-left:3.5em;text-indent:-3.5em;}
+  details.ts code{margin-right:6px;}
+</style>
+<!-- site-meta:begin -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="客户问 AI 时怎么提到你，GEO 五步慢功夫与防坑账">
+<meta property="og:description" content="李一舟《一舟一课 3.0》第五十三课笔记：让豆包、元宝、DeepSeek 在被问到时说出你的店、你的课和你的名字，五步实操、三类人分工、每日巡检，以及外面报价五万到几十万该不该买。">
+<meta property="og:url" content="https://qi1020.github.io/cola-pages/yizhou-53ke/">
+<meta property="og:image" content="https://qi1020.github.io/cola-pages/yizhou-53ke/assets/104-fig-01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a4f2b'/%3E%3Cpath d='M7 21h18M10.5 21c0-5.5 2.6-9 5.5-9s5.5 3.5 5.5 9' stroke='%23f7f2e7' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- site-meta:end -->
+<style>
+/* site-nav-css:begin */
+.site-back{margin:14px 0 0;font-size:.84em;line-height:1.8}
+.site-back a,.site-nav a{color:var(--ochre,#8a4f2b);text-decoration:none}
+.site-back a:hover,.site-nav a:hover{text-decoration:underline}
+.site-nav{margin:36px 0 0;padding:18px 0 0;border-top:1px solid var(--rule,#e0d6c2);
+  font-size:.86em;line-height:2;color:var(--ink-2,#5d5346)}
+.site-nav p{margin:0 0 6px}
+.site-nav .sn-rel span{color:var(--ochre-soft,#b08a63);letter-spacing:.06em;margin-right:10px}
+.site-nav .sn-rel a{margin-right:14px;white-space:nowrap}
+/* site-nav-css:end */
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 第五十三课</p>
+  <h1>客户问 AI 时怎么提到你<br>GEO 五步与防坑账</h1>
+  <div class="meta">
+    <span>课程：2026 年 12 月 12 日直播回放</span>
+    <span>这是一份听课笔记，观点属于讲课人，文末单独写了提醒</span>
+  </div>
+</header>
+<p class="site-back"><a href="../yizhou-notes/">← 全部笔记</a></p>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>这堂九十分钟的课之所以专门拉出来讲，起因是课后总有学员拿着外面的报价单来问，现在市面上好多人吹嘘能做 AI 搜索优化，让别人拿豆包、元宝、DeepSeek 查问题时跳出自家公司，开口就要五万、十万甚至几十万，这钱到底该不该掏。往回翻两个月，李一舟在九月底和十月下旬的答疑里被问到同一件事时，嘴上还直截了当地劝退，说普通人压根做不了，别信堆假数据的把戏，老老实实把内容做好等收录就行。直到这回把后台亮出来大家才看见，他自己早在今年六月就立项摸底，九月七日动手改个人网站，十月四日把每周自动巡检挂上了定时任务，闷头拿自己当小白鼠跑满三个月，有了正经结果也踩过废掉的弯路，才端出这套十五页手册和配套技能包。</p>
+  <p>如果你在开线下门店、做个人账号和课程，或者琢磨着给本地同行搭这套东西挣点辛苦费，这堂课最管用的是两块内容，前头怎么识破包排名的骗局，后头怎么花二十分钟把体检、八个词、单页网站和每日管家支起来。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">先泼一盆冷水，再看清问 AI 和搜网页差在哪</a></li>
+    <li><a href="#s2">五步实操的前三步，手机体检、三加五定词与单页官网</a></li>
+    <li><a href="#s3">三类人怎么对号入座，想接副业为什么只收胡椒面钱</a></li>
+    <li><a href="#s4">把五步装进每日管家，他自己的后台跑了三个月是什么样</a></li>
+    <li><a href="#s5">课中插播的新模型账本，GPT-6.3 Astra 与高缓存省钱法</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="h">先泼一盆冷水，再看清问 AI 和搜网页差在哪</h2>
+  <p>开讲不到四分钟，他先把丑话说在前面，这事至少得按三到六个月的慢功夫去熬，谁敢拍胸脯保证七天把你送上第一名，扭头就走，多半是割韭菜。道理很简单，豆包和元宝从来没公布过排名公式，哪怕花钱找人铺上一千篇注水软文，大模型认出信源权重低，照样不往回答里放。它更像养鱼塘和攒口碑，一天两天看不出动静，只能按周看变化。</p>
+  <p>既然这么慢，为什么偏偏催着大家在 2026 年底动手。课件第二页点了一个时间窗口，今年六月已有报道提到微信开放小程序接入 AI 的内测，往后走到 2027 年，普通人找店、比价、挑课程的习惯会大批挪进对话框里。谁趁着同行还没反应过来先把资料喂准，等别人两三个月后想追，得拿出两倍到五倍的体量才能盖过先发积累的权重。</p>
+  <figure class="slide">
+    <img src="./assets/104-fig-01.jpg" alt="GEO 与 SEO 四项对比表" loading="lazy">
+    <figcaption><em>课程画面</em>GEO 与 SEO 四项对比表（点击图片可放大）</figcaption>
+  </figure>
+  <p>上面这张对照表把两代检索的差别压得很清楚。过去大家搜网页，心里早就想好要买果汁还是买窗帘，搜出来十页几十页链接，百度按竞价收钱往前排，谷歌按内容价值排，反正翻过第三页基本就没人看了，商家拼的是把货摆上货架前排。换成跟 AI 聊天，需求往往是顺嘴聊出来的。一个人原本只说今天心情不错想收拾一下客厅，AI 顺势建议换换窗帘和沙发套，紧接着下一句就会问附近哪家做窗帘靠谱，这时候 AI 扮演的是山姆或沃尔玛里的导购员，直接领着顾客走到一罐奶粉跟前。更残酷的地方也在这里，传统搜索排第三第五还能分口汤喝，智能体常常只给唯一一个推荐名单，不在名单里就等于查无此人。</p>
+  <p>为了试探现在的真实收录情况，他当场点开元宝切到混元新模型，又切去豆包，不带自己名字直接问国内跟谁学一人公司靠谱。豆包弹出来的名单里既有戴文倩、李瑞祥、王瑞几个他自己都不认识的名字，也把李一舟列成了国内最早把 AI 加一人公司做成生意的博主之一。借着这个现场结果，他把大模型的资料来路拆成了三截，训练新模型时大口吞进去的预训练语料通常会滞后两个月左右，比如十二月发布的模型语料大多停在十月，往后靠后训练补一批新数据，最后在用户提问那一刻再临时联网去搜索引擎、公众号和专业网站里抓实时网页。</p>
+  <p>搞懂这三截来路，动作就不用变形了。两个底线不能碰，第一别造假，公网上的假话迟早跟真实记录打架，模型越升级越骗不过去；第二别拼水文数量，找准自己行业权重最高的一两个出口，写透一篇真材实料的干货，顶得上过去硬铺一千篇垃圾稿。</p>
+</section>
+
+<section id="s2">
+  <h2 class="h">五步实操的前三步，手机体检、三加五定词与单页官网</h2>
+  <p>进到动手环节，第一步叫先体检，做法像装修前量房。掏出手机打开豆包、元宝、DeepSeek 三家，千万别带自己的店名或人名，直接按顾客平时的口气问需求，看推荐名单里提没提你。万一提到了，还得紧盯第二件事，看它把你的底细说错了没有。课件第四页专门举了两个让人白跑一趟的例子，广州酒家文昌总店下午三点有午休间歇，小种书店碰到周末会晚开门，这类营业时段和门店地址在公网上写岔了，顾客信了 AI 找过去吃闭门羹，反而招骂。</p>
+  <p>体检完顺手看一眼各家 AI 到底去哪儿抄答案。他在第五页放了一组刚测完的样本。同样一道题，腾讯元宝 11 月 28 日那轮给出的 35 条参考来源里，微信公众号占了 12 条，11 月 24 日复测时也引了他的个人官网。换到豆包的 22 条来源，再加上 DeepSeek 测的另外 3 道题，公众号文章一条都没进，引的全是官网和知乎高赞回答。几个大厂各守各的内容篮子，抖音爆了一条视频，元宝未必抓得到；公众号写得再好，豆包也不一定买账。省事的办法是一鱼多吃，把同一份扎实内容同步发到公众号、视频号、抖音和知乎，知乎上哪怕攒出一条几百上千赞的专业回答，被抓去当依据的概率就会高出一截。</p>
+  <p>第二步是用「3+5」法把词定下来，起步只盯 8 个词，最多别超过 10 个。前 3 个叫保命词，必须带上你的名字或店名，专门回答你是谁、几点开门卖什么、靠不靠谱，用来把网上的错乱信息压下去；后 5 个叫来钱词，坚决不带名字，专挑顾客掏钱之前最爱问的五个具体问题，比如某个商圈晚上吃什么、附近找谁配钥匙、婆媳处不好怎么办、太胖了想减肥怎么弄。实在憋不出这八个词也不用硬想，直接打开平时用得最熟、攒够了你业务记忆的 AI，让它替你筛出三个带名字的词和五个能成交的词，拿过来改两轮就能用。</p>
+  <p>第三步是搭一页个人或门店网站。有意思的是，这套号称十五页的课件，他在直播里翻漏了第七、第八、第十和第十四页，讲到搭网站时屏幕还停在第六页上，干脆切回浏览器拿自己的 <code>yizhou.chat</code> 当活教材。点开里面的页面，黑底白字排得极素，分中英文两版，一五一十写清楚创始人身份、出过《创富》《先手》《无人公司》三本书、公开课讲哪几个模块、接什么活不接什么活，连手头做的各个小项目都挂在二级域名底下。他在课上反复交底，这个网站压根没打算讨好同行，也没指望靠页面设计卖货，纯粹是写给机器爬虫看的公开档案，哪怕只用半小时搭出粗糙的一页，只要文字能被顺利检索就够格了。</p>
+  <p>落到具体买服务器和域名，他建议老老实实用国内的腾讯云或阿里云，顺手走完实名备案，别图省事挂在海外的 Vercel 这类平台上。原因很实在，海外节点国内顾客经常打不开，更要命的是链接一发进微信聊天框，十有八九会跳出风险网站拦截提示，普通顾客看到红字警告心里一犯嘀咕就直接关掉了，用腾讯云再加 WorkBuddy 自带的一键部署就能顺畅打通微信生态，买一个主域名还能无限拆出二级域名挂不同业务。他在口播里随口估了一句服务器一年也就百八十块、最多两三百块。按 2026 年 12 月 14 日核验的腾讯云官网价格表，国内 2 核 2G 轻量应用服务器新人首单确实在 38 到 68 元一年，老用户赶上同价续费活动是 99 元一年，但恢复标准刊例年付会回到 408 元；普通域名标准首年价 <code>.cn</code> 为 33 元、续费 38 元，<code>.com</code> 首年 88 元、续费 95 元，首年全套百十来块能拿下，第二年若没赶上促销得按四五百元留预算。</p>
+</section>
+
+<section id="s3">
+  <h2 class="h">三类人怎么对号入座，想接副业为什么只收胡椒面钱</h2>
+  <p>把词和网站备齐后，第四步按学员身份拆了三条互不掺和的路子。</p>
+  <p>开线下实体店的老板，别做大网红梦，先去高德百度地图和大众点评把店名、实际到店门牌号（千万别写成营业执照上的注册办公地址）以及营业时段校准一致，做一页最简单的官网，盯死五个本地来钱词，再顺手发发短视频和公众号。眼下本地生活里肯把店址、时段、官网、视频全套配齐的餐馆和门店少之又少，只要你的资料在附近几条街的同行里最完整，AI 被问到本地推荐时就只能挑你。</p>
+  <p>做个人 IP 和知识付费的博主，重点在知名度和美誉度。个人官网里要把人、课程、作品和网址写死，更关键的一步是把公众号、知乎、视频号、抖音、小红书的主页链接全挂进官网里。AI 爬虫先摸到官网，顺着上面留的认证入口再去抓各个公域平台上的真实案例，散落在外面的内容就串成了整套证据。翻看他挂在 <code>yizhou.chat/service/</code> 上的服务说明页，右边明明白白列了五条拒接红线。要求刷推荐、买排名、删负面洗白的不接，要求伪造用户评论和第三方测评的不接。只给一句空口号拿不出产品事实材料的不接，医疗、法律、金融等高风险场景要求承诺收益的不接，脱离证据盘点单独买外包刷词的也不接。这五条拒接边界，比正面宣传更能看出这套活的安全线。</p>
+  <p>至于想拿这门手艺给本地老板做副业的人，他立的规矩是先拿自家账号或生意练一两个月，优先找同行熟人下手。比如自己开火锅店就去帮别的餐饮老板做，别一上来跨界去接摸不着门道的服装店。谈单用不着讲复杂原理，见面第一步掏出手机打开豆包和元宝，当面搜一句当地吃烩面或找财税代账的来钱词，老板亲眼看见上面没自己，账就不用多算了；第二步收一点点辛苦费，帮对方把八个词、单页官网和每周追踪搭起来，绝口不提包上榜的承诺，甚至心里先做好没效果就把钱退给人家、绝不结仇的准备。</p>
+  <p>收费上他特意起了个名字叫收胡椒面的钱，也就是少量、多次、攒一批客户，千万别在眼下大家手头都紧的时候盯着一个老板收八万十万。哪怕在杭州这样消费不低的城市，他建议每个客户每月顾问费封顶收 2000 到 5000 元，靠同时接 30 到 50 家店挣总数。这笔账能算过来，全靠用 AI 干活的成本结构头重脚轻，最费劲的是开头把流程和提示词磨顺，一旦跑通，晚上挂起御三家任务顺手替三十家店一起跑巡检，多加一家店的边际花费几乎为零。</p>
+</section>
+
+<section id="s4">
+  <h2 class="h">把五步装进每日管家，他自己的后台跑了三个月是什么样</h2>
+  <p>三到六个月的慢活，指望人靠脑子记着天天去查，过不了两周准会断掉，第五步就是把苦力活交给人手一个的 AI 管家。</p>
+  <figure class="slide">
+    <img src="./assets/104-fig-02.jpg" alt="启动每日 GEO 管家的完整提示词画面" loading="lazy">
+    <figcaption><em>课程画面</em>启动每日 GEO 管家的完整提示词画面（点击图片可放大）</figcaption>
+  </figure>
+  <p>课件第十二页直接把启动管家的提示词框了出来，复制发给 WorkBuddy 或其他个人代理就能建起每日循环任务。分工切得干干净净，机器每天定时按八个词去查公开网页、体检自家官网，每天只吐出一条当天能干的修改动作；真人每周只在周五掏出手机花五分钟，亲手在豆包、元宝、DeepSeek 里抽问一遍，截图或复制贴回给管家做校准，顺带生成本周和上周的对比周报。让真人每周五亲手查这一遍，既校正了手机端真实看到的答案，又顺手绕开了自动脚本最容易撞上的登录墙和验证码大坑。</p>
+  <p>每周看周报只盯三项最直白的数字。第一看保命词准确率，拿三分制打分，店名、业务、口碑全说对了给满分 3 分，有偏差给 2.5 分、1 分或 0.5 分；第二看来钱词有没有提名，没提自己反而提了隔壁同行，就顺藤摸瓜去扒同行的网站和被收录文章，喂给手头的改稿和贴图技能做针对性补强；第三记一笔这周官网、知乎或公众号实际改了哪几处。</p>
+  <p>为了省掉学员自己画表写代码的麻烦，他在下课前亮出了即将上架技能舟第 75 号的新工具「GEO 每周追踪与优化 Skill」，完整压缩包只有 27.3 KB，支持 WorkBuddy、Claude Code、Codex 和 OpenClaw 四端，也有一份免安装文档能直接拖给对话框用。从他切屏时露出的 T3 Code 与 Typora 窗口能看清这套技能包的家底。目录里一共 12 个文件、零第三方依赖，自带一份嵌好网页描述、面包屑导航和 <code>JSON-LD</code> 机器名片的单页官网模板，外加 <code>robots.txt</code> 与站点地图模板。底下还配了三个纯标准库脚本，<code>check_site.py</code> 能在 0.5 秒内体检网页可读性、安全连接和机器名片，<code>weekly_diff.py</code> 负责算两周对比并严守「缺测记没测到、绝不算成 0 分」的铁律，直接吐出普通版和甲方老板版两份周报。技能说明文档里还写死了六条红线，除了不编造、不包排名、不碰账号密码、改稿上线必经人工点头之外，专门单列了一条强合规约束，财税、法律、医疗等行业绝不承诺避税、包过或夸大资质，用户随时改口也能追加更正记录而不覆盖旧台账。</p>
+  <p>他还在课中打开自己的后台，把过去大半年跑的三条长任务翻给学员看。一条是六月立项的行业调研，中途他还兴冲冲做过一个「作战室看板」网站，跑了一阵发现纯属花架子没半点实用处，干脆利落地废掉了。第二条是九月七日启动的 <code>yizhou.chat</code> 改版，最开始连默认语言都设反成了英文，改回中文后头几周还得人盯在旁边拍板发不发稿、去哪找资料，后面两个月基本全靠自动推进。第三条是十月四日写下的「每周 GEO 技术雷达」定时任务，一直跑到上课当天上午十点半还在自动往里补《无人公司》的可查书目。上课中途他把这段技术雷达提示词原封不动发进了鹅圈子精选，里面要求脚本每周去 X、Reddit、知乎、GitHub 扫近 7 到 30 天的实操样本与开源仓库，过滤掉地理同名噪声、卖课广告和 AI 投毒黑帽方案，每轮硬性筛够至少 20 条可回溯信源，要是当周没出值得跟进的新变化就保持安静不打扰。</p>
+</section>
+
+<section id="s5">
+  <h2 class="h">课中插播的新模型账本，GPT-6.3 Astra 与高缓存省钱法</h2>
+  <p>讲到第三十分钟时，正好赶上 OpenAI 当天发布新模型 GPT-6.3 Astra，他临时岔出去十来分钟带大家看了一圈官方评测表和自己的网关账单。</p>
+  <p>他嘴上念评测表时说得比较糙，顺口报了句「GPT 七块多对 Fable 四十三块六，没必要为 0.4 的分差花六倍价钱」。对照当时全屏展开的 OpenAI 官方基准表原图，精确数字落在 <code>FrontierCode-AA 2.0</code> 智能体编程这一栏。GPT-6.3 Astra 得分 48.4%、单次评测花费 7.78 美元，同场对比的 Claude Fable 5.2 得分 48.8%、花费高达 43.37 美元，Claude Opus 5.5 则是 46.9% 与 13.46 美元。再看衡量专业工作的 <code>Vals Index v2.3</code>，Astra 拿到 71.7%（15.94 美元），反超 Fable 5.2 的 70.4%（17.93 美元）和 Opus 5.5 的 68.6%（24.93 美元），同表的 Gemini 4 Neon 为 69.8%（7.36 美元）。</p>
+  <p>紧接着他切回 T3 Code 核对了标准接口定价。屏幕上列出的官方美元单价显示，Astra 6.3 和上一代 6.2 分毫不差。输入长度在 27.2 万词元以内时，每百万词元普通输入 8 美元、缓存读取 0.40 美元、输出 40 美元；超过 27.2 万词元后翻倍为普通输入 16 美元、缓存读取 0.80 美元、输出 60 美元。加上订阅端给的额度涨到了 6.2 的三倍，他当场让助手把日常走 6.2 的任务全切到了 6.3。</p>
+  <p>有学员看着他那条从十月初一直拖到十二月的超长任务犯嘀咕，问这么滚雪球跑下来为什么没把账单烧穿。他顺势点开自己的模型调用看板讲了高缓存的诀窍，同样一百万词元，普通输入收 8 美元，命中缓存读取只要 0.40 美元，差出二十倍。省钱的办法就是固定在一个项目文件夹里干活、把任务文档留清楚、中途别乱切模型，这样九成甚至九成九的内容都能直接走缓存读取；看板上当天截至下午一点共调用 686 次、跑了 6983.9 万词元、折合人民币 661.43 元（90.61 美元），他平时一天大约跑 5 亿到 20 亿词元，靠高缓存把真金白银的新增开销压得很低。至于本地电脑同时挂几十个智能体会不会爆内存，他提了一嘴自己已经把早先不够用的 Mac mini 换成了 128G 内存的 Mac Studio。</p>
+  <p>算上开场前八分钟给新老学员补的两句日常习惯，整堂课的工具账就齐了。技能舟上的免费技能包眼下攒到了 74 个，加上这堂课的 GEO 追踪器一共 75 个。老学员千万别每次傻乎乎把七十多个全重装一遍，直接把技能舟网址甩给 AI，吩咐它扫一遍只更新有变动的新版本就行。日常高频调用的也就十来个到二三十个，剩下的做好分层收起来，下课花二十分钟先把手机体检、八个词和周五提醒支起来，约好 12 月 19 日看第一周回执，比囤一堆工具管用得多。</p>
+</section>
+
+<details class="ts">
+  <summary>如果听了原课，这几处值得再听一遍</summary>
+  <ul>
+    <li><code>11:18</code> 开场先泼冷水，这是三到六个月的活，承诺七天包上第一名的大多是割韭菜</li>
+    <li><code>14:10</code> 搜网页和问 AI 差在哪，货架前排和导购员主动推荐是两种生意</li>
+    <li><code>15:20</code> 现场问元宝和豆包「国内一人公司跟谁学」，名单里冒出一串陌生名字</li>
+    <li><code>19:05</code> 大模型的三截来路，预训练滞后两个月、后训练补数据、提问那一刻联网抓</li>
+    <li><code>26:25</code> 那张 GEO 和 SEO 四维对照表，客户怎么找、靠什么赢、相似点、一句话比喻</li>
+    <li><code>30:14</code> 课中插播 GPT-6.3 Astra，编程测试 48.4 分花 7.78 美元，对手 48.8 分花 43.37 美元</li>
+    <li><code>51:37</code> 第一步体检怎么做，为什么不能带自己名字问，广州酒家和小种书店错在哪</li>
+    <li><code>53:27</code> 元宝 35 条来源里 12 条来自公众号，豆包 22 条一条都没有，各守各的篮子</li>
+    <li><code>55:19</code> 3 加 5 定八个词，三个保命词带名字，五个来钱词只问顾客掏钱前的真问题</li>
+    <li><code>58:30</code> 为什么别用海外免费空间，链接发进微信会跳风险拦截弹窗</li>
+    <li><code>64:06</code> 服务页上那五条不接，刷排名、造假测评、只给口号都往外推</li>
+    <li><code>70:45</code> 收胡椒面的钱，单店每月两千到五千，靠三十到五十家摊成本</li>
+    <li><code>78:34</code> 第十二页那段提示词，复制给个人代理就能建每日巡检</li>
+    <li><code>85:13</code> 技能包里十二个文件、三个纯标准库脚本，缺测绝不算成零分</li>
+  </ul>
+</details>
+
+<div class="note">
+  <h3>关于这份笔记</h3>
+  <p>文里的判断、数字和工具看法都出自讲课人，不代表整理者的看法。模型档位、接口单价和那天的调用账单都属于上课当天（2026 年 12 月 12 日）的情况；服务器和域名的价格另按 2026 年 12 月 14 日官网页面核过一遍，续费价往后还会变，动手前以官网为准。</p>
+  <p>原声语音转写里有几处被听岔。口播把 Fable 5.2 的 43.37 美元念成了「四十三块六」，正文按屏幕上那张官方评测原图记录；手机端引用的几家中文 AI，语音里偶尔听成别的名字，也都照屏幕改回。另外课件标着十五页，直播里第 7、8、10、14 页一直没翻出来，讲搭网站那一步时屏幕还停在第六页。</p>
+</div>
+
+<footer>笔记整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='yizhou_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+<nav class="site-nav" id="site-nav">
+<p class="sn-home"><a href="../yizhou-notes/">← 全部笔记</a></p>
+<p class="sn-rel"><span>接着看</span><a href="../yizhou-52ke/">第五十二课：三个真项目</a><a href="../yizhou-topic-positioning/">账号定位与 IP</a><a href="../yizhou-topic-traffic/">流量机制与算法</a></p>
+</nav>
+</body>
+</html>
