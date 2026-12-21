@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="李一舟《一舟一课 3.0》第五十四课笔记：拿一家鸡腿饭档口演练十轮追问，怎么用一段提示词逼出两千块试卖死线、看清三十页报告里的保本账，以及 WorkBuddy 里哪几个开关必须改。">
+<title>交三万块房租前先让 AI 盘十轮，WorkBuddy 实操与调教账</title>
+<style>
+  :root{
+    --paper:#f7f2e7;
+    --paper-2:#f1e9da;
+    --ink:#1c1811;
+    --ink-2:#4b4335;
+    --ochre:#8a4f2b;
+    --ochre-soft:#b9805a;
+    --rule:#d6c8b2;
+    --base:20px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(192,138,99,.10), transparent 45%),
+      radial-gradient(circle at 88% 26%, rgba(154,91,52,.07), transparent 40%),
+      radial-gradient(circle at 30% 78%, rgba(192,138,99,.08), transparent 42%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--base);
+    line-height:1.95;
+    letter-spacing:.01em;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    padding:0 20px calc(76px + env(safe-area-inset-bottom));
+  }
+  .bar{
+    position:fixed;top:0;left:0;right:0;height:3px;
+    background:transparent;z-index:40;
+  }
+  .bar em{display:block;height:100%;width:0;background:var(--ochre-soft);transition:width .12s linear;}
+
+  header{padding:38px 0 6px;}
+  .kicker{
+    font-size:.78em;letter-spacing:.14em;color:var(--ochre);
+    font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.62em;line-height:1.45;margin:0 0 18px;font-weight:600;
+    letter-spacing:.01em;text-wrap:balance;
+  }
+  .meta{
+    font-size:.84em;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:13px 0;margin:0 0 8px;
+  }
+  .meta span{display:block;}
+  .lead{
+    margin:26px 0 0;font-size:1em;color:var(--ink);
+  }
+  .lead p{margin:0 0 1.25em;}
+
+  nav.toc{
+    margin:32px 0 0;padding:20px 0 26px;
+    border-top:1px solid var(--rule);
+  }
+  nav.toc h2{
+    font-size:.82em;letter-spacing:.14em;color:var(--ochre);
+    margin:0 0 12px;font-weight:600;font-family:inherit;
+  }
+  nav.toc ol{list-style:none;margin:0;padding:0 0 0 2px;counter-reset:toc;}
+  nav.toc li{counter-increment:toc;margin:0 0 2px;}
+  nav.toc a{
+    display:block;padding:13px 24px 13px 36px;position:relative;
+    color:var(--ink);text-decoration:none;font-size:.96em;line-height:1.65;
+    border-bottom:1px dotted var(--rule);
+  }
+  nav.toc a::before{
+    content:counter(toc);position:absolute;left:0;top:13px;
+    color:var(--ochre);font-size:.86em;font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  nav.toc a::after{
+    content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    color:var(--ochre-soft);font-size:1.25em;line-height:1;
+  }
+  nav.toc a:active{background:var(--paper-2);}
+
+  section{margin:34px 0 0;scroll-margin-top:18px;}
+  h2.h{
+    font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
+    font-size:1.2em;line-height:1.55;font-weight:600;
+    margin:0 0 6px;padding:0 0 12px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.h::before{
+    content:"";display:inline-block;width:22px;height:2px;
+    background:var(--ochre);vertical-align:.28em;margin-right:12px;
+  }
+  section p{margin:1.25em 0 0;text-align:left;}
+  section p:first-of-type{margin-top:1.3em;}
+  strong{font-weight:700;color:#1a1611;}
+  .quote{
+    margin:1.3em 0 0;padding:2px 0 2px 16px;
+    border-left:2px solid var(--ochre-soft);
+    color:var(--ink-2);font-style:normal;
+  }
+  .aside{
+    margin:1.4em 0 0;padding:15px 16px;
+    background:var(--paper-2);border-radius:3px;
+    font-size:.94em;color:var(--ink-2);line-height:1.9;
+  }
+  .aside b{color:var(--ochre);font-weight:600;}
+
+  figure.slide{
+    margin:1.7em 0 1.4em;padding:0;
+  }
+  figure.slide img{
+    display:block;width:100%;height:auto;border-radius:2px;
+    cursor:zoom-in;
+  }
+  figure.slide figcaption{
+    margin-top:11px;font-size:.86em;line-height:1.75;color:var(--ink);
+  }
+  figure.slide figcaption em{
+    font-style:normal;color:var(--ochre);margin-right:6px;font-weight:700;
+  }
+
+  .viz{
+    margin:1.65em 0 1.3em;padding:18px 0 20px;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .viz-head{
+    font-size:.88em;letter-spacing:.06em;color:var(--ochre);
+    font-weight:700;margin:0 0 14px;
+  }
+  .viz-row{margin:0 0 16px;}
+  .viz-row:last-of-type{margin-bottom:0;}
+  .viz-label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:.94em;line-height:1.55;margin:0 0 7px;
+  }
+  .viz-label span{color:var(--ink-2);}
+  .viz-label strong{
+    color:var(--ink);font-weight:700;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .viz-row.accent .viz-label strong{color:var(--ochre);}
+  .viz-track{
+    width:100%;height:12px;background:var(--paper-2);border-radius:2px;overflow:hidden;
+  }
+  .viz-fill{
+    height:100%;background:#b8a58d;border-radius:2px;
+  }
+  .viz-row.accent .viz-fill{background:var(--ochre);}
+  .viz-foot{
+    margin:15px 0 0;font-size:.88em;line-height:1.85;color:var(--ink-2);
+  }
+
+  #lb{
+    position:fixed;inset:0;background:rgba(20,17,12,.96);
+    display:none;flex-direction:column;
+    padding:58px 10px 18px;z-index:100;
+  }
+  #lb.open{display:flex;}
+  #lb-scroll{
+    flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #lb img{
+    display:block;max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:2px;cursor:zoom-in;
+  }
+  #lb.zoomed #lb-scroll{align-items:flex-start;justify-content:flex-start;}
+  #lb.zoomed img{
+    max-width:none;max-height:none;width:210%;cursor:zoom-out;
+  }
+  #lb p{
+    color:#efe6d7;font-size:.84em;line-height:1.6;text-align:center;
+    margin:12px auto 0;max-width:520px;flex:none;
+  }
+  #lb button{
+    position:fixed;top:14px;right:14px;
+    min-width:74px;height:42px;padding:0 16px;
+    border:1px solid rgba(239,230,215,.45);border-radius:999px;
+    background:rgba(20,17,12,.85);color:#f7f2e7;
+    font-size:15px;font-family:inherit;font-weight:600;
+  }
+
+  ol.take{margin:1.2em 0 0;padding:0;list-style:none;counter-reset:tk;}
+  ol.take li{
+    counter-increment:tk;position:relative;
+    padding:0 0 18px 36px;line-height:1.9;
+  }
+  ol.take li::before{
+    content:counter(tk);position:absolute;left:0;top:.15em;
+    width:22px;height:22px;line-height:22px;text-align:center;
+    font-size:.72em;color:#fff;background:var(--ochre);border-radius:50%;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.take li:last-child{padding-bottom:0;}
+
+  details.ts{
+    margin:36px 0 0;border-top:1px solid var(--rule);padding-top:18px;
+  }
+  details.ts summary{
+    cursor:pointer;font-size:.9em;color:var(--ochre);list-style:none;
+  }
+  details.ts summary::-webkit-details-marker{display:none;}
+  details.ts summary::after{content:" ＋";}
+  details.ts[open] summary::after{content:" －";}
+  details.ts ul{margin:14px 0 0;padding:0 0 0 2px;list-style:none;}
+  details.ts li{
+    font-size:.9em;color:var(--ink-2);line-height:1.8;
+    padding:7px 0;border-bottom:1px dotted var(--rule);
+  }
+  details.ts code{
+    font-family:ui-monospace,Menlo,monospace;font-size:.92em;
+    color:var(--ochre);margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+
+  .note{
+    margin:40px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);
+    font-size:.88em;color:var(--ink-2);line-height:1.95;
+  }
+  .note h3{font-size:1em;margin:0 0 8px;color:var(--ink);font-weight:600;}
+  .note p{margin:0 0 .8em;}
+
+  footer{
+    margin:34px 0 0;text-align:center;
+    font-size:.76em;color:var(--ochre-soft);letter-spacing:.06em;
+  }
+
+  .fontrow{
+    display:flex;align-items:center;gap:12px;
+    margin:18px 0 0;padding:0;
+    font-size:.85em;color:var(--ink-2);
+  }
+  .fontrow span{letter-spacing:.04em;}
+  .fontrow button{
+    min-width:60px;height:40px;padding:0 16px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(255,255,255,.4);color:var(--ochre);
+    font-size:17px;font-family:inherit;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fontrow button:active{background:var(--paper-2);}
+  .fontrow em{font-style:normal;color:var(--ochre);font-variant-numeric:tabular-nums;}
+
+  #top{
+    position:fixed;right:6px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:1px solid var(--rule);background:rgba(247,242,231,.94);
+    color:var(--ochre);font-size:14px;line-height:1;
+    box-shadow:0 1px 6px rgba(36,31,24,.10);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+  @media (min-width:560px){
+    body{max-width:600px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  }
+
+  /* 时间码列表改成悬挂缩进，换行后的文字与第一行文字左对齐 */
+  details.ts li{padding-left:3.5em;text-indent:-3.5em;}
+  details.ts code{margin-right:6px;}
+</style>
+<!-- site-meta:begin -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="交三万块房租前先让 AI 盘十轮，WorkBuddy 实操与调教账">
+<meta property="og:description" content="李一舟《一舟一课 3.0》第五十四课笔记：拿一家鸡腿饭档口演练十轮追问，怎么用一段提示词逼出两千块试卖死线、看清三十页报告里的保本账，以及 WorkBuddy 里哪几个开关必须改。">
+<meta property="og:url" content="https://qi1020.github.io/cola-pages/yizhou-54ke/">
+<meta property="og:image" content="https://qi1020.github.io/cola-pages/yizhou-54ke/assets/105-fig-01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a4f2b'/%3E%3Cpath d='M7 21h18M10.5 21c0-5.5 2.6-9 5.5-9s5.5 3.5 5.5 9' stroke='%23f7f2e7' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- site-meta:end -->
+<style>
+/* site-nav-css:begin */
+.site-back{margin:14px 0 0;font-size:.84em;line-height:1.8}
+.site-back a,.site-nav a{color:var(--ochre,#8a4f2b);text-decoration:none}
+.site-back a:hover,.site-nav a:hover{text-decoration:underline}
+.site-nav{margin:36px 0 0;padding:18px 0 0;border-top:1px solid var(--rule,#e0d6c2);
+  font-size:.86em;line-height:2;color:var(--ink-2,#5d5346)}
+.site-nav p{margin:0 0 6px}
+.site-nav .sn-rel span{color:var(--ochre-soft,#b08a63);letter-spacing:.06em;margin-right:10px}
+.site-nav .sn-rel a{margin-right:14px;white-space:nowrap}
+/* site-nav-css:end */
+</style>
+</head>
+<body>
+<div class="bar"><em id="prog"></em></div>
+
+<header>
+  <p class="kicker">一舟一课 3.0 · 第五十四课</p>
+  <h1>交三万块房租前<br>先让 AI 盘十轮</h1>
+  <div class="meta">
+    <span>课程：2026 年 12 月 19 日直播回放</span>
+    <span>这是一份听课笔记，观点属于讲课人，文末单独写了提醒</span>
+  </div>
+</header>
+<p class="site-back"><a href="../yizhou-notes/">← 全部笔记</a></p>
+
+<div class="fontrow">
+  <span>觉得字小？</span>
+  <button id="minus" aria-label="缩小字号">A−</button>
+  <em id="fz">20</em>
+  <button id="plus" aria-label="放大字号">A+</button>
+</div>
+
+<div class="lead">
+  <p>冲着「把每天的生活和工作交给 AI 整理」这个题目点进回放，大概率会扑个空。整堂九十六分钟直播既没讲日程收纳，也没碰生活琐事，连备好的十五页幻灯片都只翻到第二页就撂在了一边。李一舟开场先念了鹅圈子里的反馈。不少新进群的同学看他前几周轮番调海外模型，眼花缭乱之余自己连网络都配不通，越看越心慌。这回他干脆收起海外全家桶，全程只拿免配网的腾讯 WorkBuddy 演一件事，假扮巷口小馆老板老陈，盘算要不要先掏三万块租档口卖二十五元一份的鸡腿饭。封面原本列了商业顾问、海报设计、门店会计和老板 IP 四场戏，光第一场访谈外加软件调教就吃光了整堂课，海报和审美留到了下周。</p>
+  <p>如果你手头也在看铺面、算新业务，或者装好 WorkBuddy 却总觉得问出一堆客套废话，这堂课最管用就两块。前一块演示怎么拿十来行提示词逼着 AI 一句句问出两千块试卖死线，后一块交代软件里哪几个开关必须改、哪几处说法得留神核对。</p>
+</div>
+
+<nav class="toc">
+  <h2>往下看</h2>
+  <ol>
+    <li><a href="#s1">智力变成资本要素以后，开一家小店先盯哪四笔账</a></li>
+    <li><a href="#s2">三万块押金先捂住，十轮追问怎么逼出两千块试卖线</a></li>
+    <li><a href="#s3">三十页报告算细账，顺带撞破自动切模型的实情</a></li>
+    <li><a href="#s4">把 WorkBuddy 调顺手的几处开关，还有一个容易摸错的网址</a></li>
+    <li><a href="#s5">十二月中旬的模型账本，新出的 Helium 与多端总控台</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="h">智力变成资本要素以后，开一家小店先盯哪四笔账</h2>
+  <p>动手建文件夹之前，他先花了二十多分钟讲为什么现在连开快餐档口都得换算法。早年他在北京创业十年，办过好几家公司。那时候每次找投资人拿钱都得先憋厚厚的商业计划书，大谈未来三年五年的技术壁垒、盈利预测乃至上市退出；放到眼下，他把好生意的标准压成具体而微四个字，听着玄乎的大摊子一概别碰。</p>
+  <p>为了说明外面的变化有多急，他点开一份整理好的 WPS 文档。里面收着《黑神话》制作人冯骥于 2026 年 11 月 27 日发的八千四百字长文《后 AI 时代最重要的问题》，连同 12 月 12 日评新模型的微博共一万零三十二字。他挑了两段念给直播间听。过去一项新技术铺开要磨二三十年，慢到足够一代人熬到退休、下一代从容改行；如今哪怕刚冒出提示词工程或智能体管理这类新饭碗，只要操作路径留在屏幕上变成训练数据，模型迭代一两个版本就会把大半精华吸进默认能力里。门外的 AI 几个月重写一代自己，门里他家八岁读二年级的孩子还在走小学、中学到大学整整二十年培养周期，人还没上场，原来的终点已经没了。另一句更扎人，过去石匠带徒弟靠手把手言传身教，经验长在人身上，如今智力在几百年来头一回脱离肉身，从劳动要素变成了资本要素，谁肯花钱调全球最好的大模型，谁就能拿到同一档智力。</p>
+  <p>既然大家花点钱都能调出差不多的聪明劲，人与人还靠什么拉开身位。他先翻出几张自己早期用 AI 建模捏出来的杭州街景和人物，放大看衣服折痕发糊、边缘起块、人脸发假，接着放了一段博主数字生命卡兹克花好几天用代码跑出来的圆明园复原视频。画面里荷花与建筑很稳，两侧树影摆动明显生硬，为了省渲染开销也没放人物，可单凭一个人写出整片园林已经足够惊艳。随后他又切出自己刚用 Midjourney 跑的西湖三潭印月和拱宸桥晚清意象，趁势落下一句判断，工具用得生疏可以找人帮、慢慢改，但两张图摆在面前认不出哪张糙、哪张好，工具再强也白搭。</p>
+  <p>顺着这个话头，他把做好一家线下店或小生意拆成四件事。头一件是拿 AI 当高级商业顾问，先摸清客人痛点和方向，省下外面几万到几十万咨询费。第二件靠审美，把海报、网页和图文做成同行里最顺眼的一档。第三件是门店会计，眼里只认纯利润，头三周到头三个月必须老板亲手把账算顺了再喂给 AI 学，公司里照样得留专业财务，毕竟银行流水和工资单这些底账 AI 拿不到。第四件是老板自己做 IP，给本行手艺加上 AI 产内容的能力；全靠花钱买流量的自媒体纯利润率做到 10% 到 15% 就顶天了，自己能持续产出精准流量，纯利润率能抬到 30% 到 50%。</p>
+</section>
+
+<section id="s2">
+  <h2 class="h">三万块押金先捂住，十轮追问怎么逼出两千块试卖线</h2>
+  <p>铺垫完四笔账，直播进到正菜。他在电脑桌面新建了一个叫餐饮门店优化的空文件夹，打开 WorkBuddy 新建任务，把工作目录指过去并勾上允许完全访问，模型选定 <code>DeepSeek-V4.1-Flash</code>。</p>
+  <figure class="slide">
+    <img src="./assets/105-fig-01.jpg" alt="跟练手册里的商业顾问首轮访谈提示词" loading="lazy">
+    <figcaption><em>课程画面</em>跟练手册里的商业顾问首轮访谈提示词（点击图片可放大）</figcaption>
+  </figure>
+  <p>上面这张跟练手册截图里的黑框文字，是整节课最值得存下来的起手模板。平时很多人问 AI 能开店吗，机器上来就吐三千字选址装修套话；这段提示词一开头就把机器的手捆住了，交代清楚自己是巷口小馆老陈、想交 3 万元租午餐档口卖鸡腿饭，紧接着定下三条死规矩，第一先不接受必须租铺面这个前提，退回到客人眼下中午怎么解决午饭；第二每次只许问一个短问题，问完立刻停下等人回答，顺着答案往下追；第三把事实、假设和待核项分开列，第一轮只许问第一句，不许给建议，更不许写计划书。</p>
+  <p>第一问跳出来很干脆，问客人现在中午这顿饭从哪买、怎么到手。李一舟顺口编起小老板的处境，说看中了一个商圈底商，主打南方重口味鸡腿饭，二十来分钟吃完，跟隔壁沙县小吃差不多，自家优势是每天拿真骨头熬例汤白送，吃着不干涩，老客稳但新客少，自己又玩不转复杂的团购券。AI 立刻揪住漏洞追出第二问，问这套上菜快配骨头汤的说法是在哪验证过的，到底已经在卖还是纯属想象。他赶紧找补，说以前在别处开过，看这边人流大想挪过来，还没掏钱签铺子。</p>
+  <p>走到第三问旧档口卖得不错为什么不续租，他特意放下鼠标拿起手机，现场演示双端同步。点开手机上的 WorkBuddy 应用，同一个任务对话实时躺在里面，按住语音键直接拿嘴答，说旧店房租涨了三成，从每月一万五直奔两万，加上听说那片要拆迁改建，自己又信奉树挪死人挪活，想换个旺地试试。话音刚落，电脑屏幕上已经同步跳出了这段文字。第四到第六问一路往钱上逼，问出旧店日均卖 120 份、好日子冲到 200 份、客单价 22 到 28 元，问到那 3 万块到底算押金、转让费还是预付房租时，他故意耍赖说记不清了，让 AI 先按行业常规估算继续往下推。</p>
+  <p>第七问到了分岔口，AI 问在掏这 3 万块之前，有没有办法花小钱先试卖几天测人流。换成平时，顺口答一句你教我怎么测就滑过去了，他在这里特意停下来教了一招追问话术，直接命令 AI 别瞎编道理，必须找真实商业案例，要么来自公开文章和帖子，要么来自正经新闻报道。<code>DeepSeek-V4.1-Flash</code> 当场联网翻了 19 个来源，耗掉 2.53 积分，端出四条带出处的路子。</p>
+  <p>第一条是借别人中午闲置的铺面分时拼租。《中国商报》和《央视新闻》都报过现成例子，一对叫环姐的夫妻每月只掏 6000 元租下晚市店的午晚档卖猪脚饭和白切鸡，北京赵铭夫妻月付 1.4 万元只租早间时段，同一间铺面早中晚三家轮流干。AI 还顺手补了一句律师提醒，这种拼租容易踩一地一证的食品安全红线，动手前得找本身已有午市经营许可的店谈合作。第二条是找招租空窗期做短租快闪，举了香港铜锣湾牛排店 Flat Iron Steak 趁新租户四个月后才进场的空档签约四天就开门试水温，以及洛杉矶 Da Prato 谈下三个月试营业租约、伦敦 Bao 去新加坡先开两个月快闪再定去留的报道。第三条是借共享厨房按实价先卖 40 份，引了美国餐饮验证机构 Masterestaurant 自述花 4000 到 1.2 万美元试菜，把菜单从 34 道砍到 19 道、食材成本率从 38% 压到 31%，但 AI 自己在底下泼了冷水，指出这条路在国内挂外卖平台只能测出有人愿不愿意买你的饭，测不出新铺面的堂食人流。第四条是零成本蹲点三天加查周边三公里月售 3000 单以上的外卖同行，AI 同样标明这只是选址模板文章里的经验值，只能排除明显死铺，回答不了换成你开能不能活。</p>
+  <p>第八到第十问顺势收网。AI 问目标商圈里有没有中午闲着只做晚市的店，他说同一条动线上正好有一家晚上卖酒的汉堡店中午冷清，AI 立刻反问那家店中午没客人到底是品类不对还是整条街中午就没人；最后他拍板预算只给 2000 块、最多测一个星期，要求给一句见血的痛快话，能开还是不能开。</p>
+  <p>这一轮只花了 0.47 积分，屏幕弹出来的结论干脆利落，凭眼下掌握的信息不能开，除非用这七天和两千块把数字测达标。具体动作和死线全写死了，周二先找那家汉堡酒吧谈借午市五天，按每天 200 到 300 元或按份数分成签一页纸，顺手每天午市前后在门口站半小时数五米内经过和停下的人；五天里只卖鸡腿饭配例汤，定价守住 22 到 28 元不改，必须同时跨过三条线才准谈租约，五天日均出餐满 100 份（旧店八成）、每份毛利不少于 15 元（毛利率六成）、五天攒够 15 到 20 张回头客熟脸。按一万五月租和六成毛利粗算，老板自己干每天卖 50 到 55 份保本，多请一个人就得抬到 65 份左右，最后还附了一句扎心提醒，树挪死人挪活只是你想干的原因，算不上能干成的证据，这一周测出来算赢，测不出来正好省下三万块。他在直播间看着这句否定连声叫好，说多数人问别人或问 AI 总盼着听一句肯定，可最能替你省下几年冤枉钱的，往往是这种把前提卡死的否定。</p>
+</section>
+
+<section id="s3">
+  <h2 class="h">三十页报告算细账，顺带撞破自动切模型的实情</h2>
+  <p>拿到十轮问答的底稿后，他想演示怎么在同一条任务里调自己写的御三家技能包，让多模型接力生成一份二三十页的网页版商业咨询幻灯片。刚好前几分钟有老学员在弹幕里提醒，说 WorkBuddy 里切换模型必须人手去点，没法由技能自动切，他决定当众试一把真假。</p>
+  <p>他先把窗口右下角的模型手动切成 <code>Kimi-K3.1-Pro-Highspeed</code>，吩咐它调用御三家把报告做成 HTML 幻灯片放到桌面。十八秒后屏幕跳出回复，头两行写着已启用御三家分工，智谱 GLM 管总控、Kimi 管设计、DeepSeek 管实现与验证，紧接着列出了第一步切换到 GLM 发送交接单。李一舟扫了一眼头两行就高兴地喊「太好了你看它会切模型的」，等往下读到末尾才愣住，Kimi 明明白白写着当前会话没有程序化切换模型的工具，不能把同一个模型扮演三个角色冒充成三模型协作，请用户先手动切模型或改由当前单模型直接做。他不死心，又追发了一句要求自动调用多个模型直接制作，结果一分二十三秒后 Kimi 把话挑得更直白，写明当前环境没法自动切换 GLM、Kimi 和 DeepSeek，绝不伪称三家已分别执行，只会老老实实按任务单、设计、实现、验收四步流程单干完。看到这行字，他当场认账，直说学员讲得对，WorkBuddy 眼下确实只能手动切，转头又开了一条新提问让 AI 去全网和 GitHub 翻有没有自动切模型的办法。</p>
+  <figure class="slide">
+    <img src="./assets/105-fig-02.jpg" alt="三十页咨询报告的财务假设表与左侧摘要" loading="lazy">
+    <figcaption><em>课程画面</em>三十页咨询报告的财务假设表与左侧摘要（点击图片可放大）</figcaption>
+  </figure>
+  <p>虽然没能自动摇人，单靠 <code>Kimi-K3.1-Pro-Highspeed</code> 跑了两分三十九秒、消耗 173.68 积分吐出来的这份《老陈鸡腿饭档口商业咨询报告.html》（48.6 KB，共 30 页），还是把前面的粗账算细了一层。对照上面这张第 17 页的财务模型画面就能看出差别，前面聊天时说 50 到 55 份保本，只算了 15000 元月租；落成正式测算表后，月固定成本把房租 15000 元、水电燃气 2000 元、一名帮工 5000 元、杂费耗材 1000 元、设备与开办摊销 1000 元全摆上了桌面，合计每月固定支出 24000 元。按客单价 25 元、单份食材包材变动成本 10 元（贡献毛利 15 元）、每月营业 26 天重算，每天的实际保本线抬到了 62 份，卖够 80 份才进安全谈判线，日均 100 份对应月经营利润约 1.5 万元。表格底下还留了一行小字兜底，这笔数还没扣老板本人工资、所得税、外卖平台佣金、一次性转让费和突发维修，要是把老板自己每月 5000 元人工算进去，各档月利润还得再往下砍 5000 元。嫌第一版网页配色不够出彩，他又在收摊前演示了调用 <code>OpenDesign</code> 技能，让 AI 先挑两三个视觉模板回来改版。</p>
+</section>
+
+<section id="s4">
+  <h2 class="h">把 WorkBuddy 调顺手的几处开关，还有一个容易摸错的网址</h2>
+  <p>整堂课穿插在鸡腿饭案例中间的，还有一整套给零基础学员看的 WorkBuddy 调教细活，照着改能少踩不少暗坑。</p>
+  <p>先订正一处他口播说岔了的下载入口。课上答苹果电脑用户提问时，他随口报了 <code>workbuddy.ai</code> 让大家去下载安装。按腾讯官方页面核对，<code>workbuddy.ai</code> 其实是面向海外用户的国际版官网，国内免配网、直接用微信扫码登录和人民币套餐的入口在 <code>workbuddy.cn</code>（或从 <code>codebuddy.cn/work</code> 进入）。至于套餐花费，他打开自己的账号后台亮了底，标准版连续包月约 70 元一月（原价 99 元，含 4000 积分），高级版约 140 元一月（原价 199 元，含 9000 积分），他自己这个演示号买的就是标准版，平时干杂活甚至切去限时免费的混元 4 Flash 白嫖，普通人完全够用。</p>
+  <p>想在出门时拿手机接着干活，有两条路可走。如果办公室或家里的电脑常开，把鼠标移到 WorkBuddy 左下角的小电脑图标上点开允许移动设备远程连接，手机装好 WorkBuddy 应用后点左上角两条横杠，就能切到这台电脑实时同步所有对话。为了防止苹果电脑锁屏断联，他演示了直接发话让 WorkBuddy 手把手教改系统能耗与屏保，更省事的办法是在 WorkBuddy 左下角设置里的通用一栏，勾上允许锁屏运行和运行时防止系统休眠，屏幕正常熄灭省电，后台任务和手机远程照常跑；要是家里电脑关机带不走，新建任务时直接选腾讯免费的云电脑，关了本地机器照样在云端接着跑。</p>
+  <p>设置面板里还有四处关键勾选。点进个性化，他明确劝大家避开天马行空这类花哨风格，只选高效务实（最少文字最大信息量）、直言不讳或专业严谨，并在自定义说明里补一句回答尽量简洁；点进记忆与进化，把长期记忆全打开；点进智能体，开启智能体团队管理，但务必<strong>关掉底下的经济模式</strong>，一旦贪省积分打开压缩，长对话很容易忘掉前头定好的条件；再往下把 Beta 版的电脑应用操控和浏览器插件全部点亮，授权后 AI 才能替你点桌面软件、读窗口和抓网页。</p>
+  <p>碰到内置模型不够用，可以在设置里的模型页点添加模型，协议选 OpenAI 兼容接口，支持接腾讯云、智谱、Kimi、MiniMax、深度求索或自定义第三方地址。这里他专门拦了一个高频误区，你在 Kimi 官网买的个人包月网页会员，拿过来是填不进自定义接口的，必须去开放平台单独买按量计费的 API 密钥才能调通。另外有学员问跑 Codex 时老撞上 <code>429</code> 报错怎么办，他给了两步排查法，先点继续试一次，要是立刻又断，要么是撞上了五小时或单周额度上限，要么是调用方式异常触发了风控，这时候老老实实去后台看账单或歇一会儿再试，千万别连点几十上百次硬撞，否则极易被官方直接封号。</p>
+</section>
+
+<section id="s5">
+  <h2 class="h">十二月中旬的模型账本，新出的 Helium 与多端总控台</h2>
+  <p>每次讲到选模型和买订阅，他都会特意咬死上课当天的日期，因为这行隔一两周就会变天。以下排序和价格都按 2026 年 12 月 19 日这堂课的实况与官方页面记账。</p>
+  <p>只用国内模型干活，他在 WorkBuddy 里排了明确的三顺位，而且反复叮嘱不管选谁，上下文窗口一律拉满到最大的 100 万，思考强度选高档性价比最稳。第一顺位是五天前（12 月 14 日）刚更新的 <code>DeepSeek-V4.1-Flash-1214</code>，由英伟达 GPU 和华为昇腾 950DT 联合训练，他当场点开官方更新日志念了成绩单，<code>Terminal Bench 4.1</code> 拿到 61.1 分，<code>OSWorld V2.1</code> 官方无网 82 题子集拿到 83.3 分，清华大学 <code>THU-ResearchMath</code> 拿到 65.7 分，更关键的是头一回原生支持自动电脑操作（旧版 1017 和 V4-Pro 均未专门训练此能力），响应极快，API 价格大约只有 Kimi K3.1 Pro 的六分之一。第二顺位是智谱 <code>GLM-5.4</code>（与 5.3 同价，强在写代码，单价略贵）；第三顺位是 <code>Kimi-K3.1-Pro</code> 高速档，留着对付长图和幻灯片排版。</p>
+  <p>如果网络和账号都打通了海外模型，长程工程和代码直出动画首选 <code>GPT-6.3 Astra</code>，深度商业推演选 <code>Claude Opus 5.5</code>（思考同样开高，别开太贵的极致档），中文长文写作按他挂在斩杀线网站（<code>zhanshaxian.yizhou.chat</code>）12 月 1 日的实测榜，暂列第一的仍是 <code>Gemini 4 Neon</code>，用 <code>Opus 5.5</code> 和 <code>Kimi K3.1 Pro</code> 做对照。上课当天正好赶上谷歌头一天（12 月 18 日）全球上线新模型 <code>Gemini 4 Helium</code>，他切去 Codex 后台看了一眼实时核回来的底细，每百万词元输入 1.50 美元、输出 7.50 美元，费率直降四成，支持 100 万上下文和五档思考，在 AA v5.1 榜单跑出 55 分、单次任务成本仅 3.80 美元（同期头部 Fable 5.2 Max 为 62 分、GPT-6.3 Astra Max 为 61 分、Gemini 4 Neon xhigh 为 59 分），拿来做 PPT 尤为顺手。</p>
+  <p>海外订阅掏哪家的钱，他也给了痛快话。只订一家就闭眼买 Google AI Pro 套餐，全系模型啥活都能顶；实在不够用再升 5 倍额度的 Ultra（月费 99.99 美元），千万别订 20 倍那档（月费 199.99 美元），根本用不完。这里顺手核一笔他嘴快算岔的小账。他在课上惋惜大家错过了黑五 99.99 美元包年价，说如今恢复到 199.99 美元一年，「一个月合七八十块钱人民币」；其实月均人民币六十来块是黑五半价（折合每月 8.33 美元）时的数，按 199.99 美元原价年付折算，每月约 16.67 美元，合人民币差不多 120 元。</p>
+  <p>讲到心态和设备门槛时，他举了头一天晚上刚看的一位转型博主。那人三个月前还是做传统家具的，后来每天就拿一部手机拍自己怎么在家里折腾 AI 工作流，直播间场观虽然只有五百来人，但三个月里视频号涨了 10 万粉、全网涨了 20 万粉；全部家当只是两台老掉牙的苹果笔记本，一台 2018 款、一台 2021 款，两台二手合一块儿还不到 5000 元，连部新 iPhone 都买不起，一台留给自己日常用，另一台专供 AI 昼夜跑任务，把订阅配齐就干起来了。</p>
+  <p>临下课前八分钟，他亮了亮下周要讲的两样新东西。一样是他拿 <code>T3 Code</code> 结合归藏工作流做出来的可交互三维网页，西湖三潭印月精修版里能鼠标拖动环视、点水泛波、点石塔掌灯或熄灯，拱宸桥场景里小船能穿桥而过，还有一套刚搭出街市雏形的晚清电报局发报房。另一样就是管着这一堆智能体的开源总控台 <code>T3 Code</code>（<code>t3.codes</code>，GitHub 已超 10.4 万星），能在一个界面里同时调度 Codex、Claude Code、Grok Build 和谷歌 Antigravity，不用在十几个黑框之间来回切；同类里另一款大火的 <code>Orca</code>（<code>stablyai/orca</code>，约 12.4 万星）他试完明确劝退，嫌配置太绕不适合普通学员。课上还顺带露面了两个配套站点，一个是还没彻底完工的 WorkBuddy 实战研习社（<code>workbuddy.yizhou.chat</code>），另一个是刚补进 Dario Amodei 接受 CBS《60 分钟》访谈纪要与冯骥长文的 AI Native 组织观察站（<code>ai-native.yizhou.chat</code>）；这堂名为整理生活、实为小店防坑与工具摸底的周六直播就收在了这儿。</p>
+</section>
+
+<details class="ts">
+  <summary>如果听了原课，这几处值得再听一遍</summary>
+  <ul>
+    <li><code>00:42</code> 开场先念学员的焦虑，这回收起海外全家桶，只用免配网的腾讯 WorkBuddy</li>
+    <li><code>05:08</code> 冯骥那篇万字长文，技术老本越磨越快，智力从劳动要素变成资本要素</li>
+    <li><code>11:41</code> 早期建模和圆明园复原视频摆在一起，认得出哪张糙比会用工具更要紧</li>
+    <li><code>22:42</code> 口播的下载域名说岔了，国际版 workbuddy.ai，国内入口是 workbuddy.cn</li>
+    <li><code>30:10</code> 首轮访谈提示词，先不接受必须租铺面，一次只问一句，头一轮不许给建议</li>
+    <li><code>38:40</code> 第三问拿起手机语音答，电脑那端同步跳出同一段话</li>
+    <li><code>53:42</code> 第七问追着要真实商业案例，联了 19 个来源端出四条先试卖的路子</li>
+    <li><code>60:20</code> 十问收网只花 0.47 积分，先给一句不能开，再给七天两千块的三条死线</li>
+    <li><code>81:45</code> 拿 Kimi 当众测御三家，头两行看着像成了，往下读完才发现它不肯冒名切模型</li>
+    <li><code>85:46</code> 三十页报告第 17 页，加上帮工水电摊销，保本线从 55 份抬到 62 份</li>
+    <li><code>49:25</code> 设置面板四处必改，尤其经济模式要关掉，不然长对话会忘掉前头的条件</li>
+    <li><code>53:18</code> Kimi 个人包月网页会员填不进自定义接口，得去开放平台另买 API 密钥</li>
+    <li><code>67:05</code> 十二月中旬国内三顺位，新版 DeepSeek 拿了几分，上下文统一开满一百万</li>
+    <li><code>66:08</code> Google AI Pro 年费口播算岔了一笔，按 199.99 美元原价折算每月约 120 元</li>
+    <li><code>92:18</code> T3 Code 多智能体总控台，顺便亮了下周要讲的交互三维网页</li>
+  </ul>
+</details>
+
+<div class="note">
+  <h3>关于这份笔记</h3>
+  <p>文里的判断、数字和工具看法都出自讲课人。模型排位、订阅价和积分账单都是上课当天（2026 年 12 月 19 日）屏幕上的实况，这行隔一两周就变，动手前以官网当天的页面为准；WorkBuddy 的官方入口另按 2026 年 12 月官网页面核过一遍。</p>
+  <p>原声转写里几处听岔和口播笔误，都照屏幕和官网改回来了：下载域名口播说成国际版 workbuddy.ai，国内免配网入口是 workbuddy.cn；Google AI Pro 从黑五半价恢复到 199.99 美元包年后，他在课上的月均折算沿用了半价那套账，按原价算每月约 16.67 美元。</p>
+</div>
+
+<footer>笔记整理 · 2026 年 12 月</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="课件大图">
+  <button id="lb-close" aria-label="关闭大图">关闭</button>
+  <div id="lb-scroll"><img id="lb-img" src="" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='yizhou_font';
+  var size=parseInt(localStorage.getItem(KEY)||'20',10);
+  var fz=document.getElementById('fz');
+  function apply(){
+    size=Math.min(26,Math.max(16,size));
+    root.style.setProperty('--base',size+'px');
+    fz.textContent=size;
+    localStorage.setItem(KEY,size);
+  }
+  apply();
+  document.getElementById('plus').onclick=function(){ size+=1; apply(); };
+  document.getElementById('minus').onclick=function(){ size-=1; apply(); };
+  var topBtn=document.getElementById('top');
+  topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  document.querySelectorAll('nav.toc a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-14,behavior:'smooth'});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('figure.slide img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;
+      lbImg.alt=img.alt;
+      var cap=img.parentNode.querySelector('figcaption');
+      lbCap.textContent=(cap?cap.textContent:'')+' · 点画面放大，再点一下还原';
+      lb.classList.add('open');
+      lb.classList.remove('zoomed');
+    });
+  });
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    lb.classList.toggle('zoomed');
+  });
+  document.getElementById('lb-scroll').addEventListener('click',function(e){ e.stopPropagation(); });
+  function closeLb(){ lb.classList.remove('open','zoomed'); }
+  document.getElementById('lb-close').onclick=closeLb;
+  lb.addEventListener('click',closeLb);
+})();
+</script>
+<nav class="site-nav" id="site-nav">
+<p class="sn-home"><a href="../yizhou-notes/">← 全部笔记</a></p>
+<p class="sn-rel"><span>接着看</span><a href="../yizhou-53ke/">第五十三课：GEO 搜索优化</a><a href="../yizhou-topic-workbuddy/">WorkBuddy 与个人代理实操</a><a href="../workbuddy-manual/">WorkBuddy 上手手册</a></p>
+</nav>
+</body>
+</html>
